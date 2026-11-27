@@ -204,8 +204,9 @@ function Update-SlotsAndPorts($m, $boards) {
 # @brief Pictures of the device card and the query steps; returns Images (rendered, written later)
 function New-CardImages($m, $boards) {
   # device card pictures (logo, badge, QR code + caption): rendered with the text outputs, written after them
-  $m.InfoGroups = Get-InfoGroups $m $boards
-  $m.Marks = Get-CardMarks $m $boards
+  # computed here unless the caller did (picture cache): Get-CardMarks warns, and only once per run
+  if ($null -eq $m.InfoGroups) { $m.InfoGroups = Get-InfoGroups $m $boards }
+  if ($null -eq $m.Marks) { $m.Marks = Get-CardMarks $m $boards }
   $images = @()
   if ($m.Info) {
     $infoDir = [System.IO.Path]::Combine([System.IO.Path]::GetDirectoryName($m.Outputs["share"]), "Baggages", ($m.Prefix + "Info"))

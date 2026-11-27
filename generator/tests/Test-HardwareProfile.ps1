@@ -332,6 +332,61 @@ Add-Test "board-cache" (T "Board cache: a second run reuses the boards and their
   Assert-NoOut $r 'cache, inputs unchanged' (T "board cache: a changed manifest must read the boards")
 }
 
+# @brief CRC32 of a PNG chunk (type + data), for a test logo whose content changes at the same length
+function Get-TestPngCrc([byte[]]$B, [int]$Offset, [int]$Count) {
+  $crc = [uint32]::MaxValue
+  for ($i = $Offset; $i -lt $Offset + $Count; $i++) {
+    $crc = $crc -bxor $B[$i]
+    for ($k = 0; $k -lt 8; $k++) { if ($crc -band 1) { $crc = ($crc -shr 1) -bxor [uint32]3988292384 } else { $crc = $crc -shr 1 } }
+  }
+  return ($crc -bxor [uint32]::MaxValue)
+}
+
+Add-Test "picture-cache" (T "Picture cache: a second run reuses the pictures; a logo with other content or another output folder renders again") {
+  $d = Copy-Base "picture-cache"
+  [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($d, ".pio"))
+  $mf = [System.IO.Path]::Combine($d, "HardwareManifest.xml")
+  $logo = [System.IO.Path]::Combine($d, "logo.png")
+  Copy-Item -LiteralPath ([System.IO.Path]::Combine($RepoDir, "include", "HardwareConfig", "OpenKNX", "logo.png")) -Destination $logo
+  # a <Logo> that matches no board: its warning must appear once per run, with and without the cache
+  Edit-File $mf '</HardwareManifest>' ('  <Page />' + "`n" + '  <InfoImage style="card" define="HW_INFO_URL" logo="logo.png"><Logo board="TST_NOPE" file="logo.png" /></InfoImage>' + "`n</HardwareManifest>")
+  $once = { param($r, $what) if (([regex]::Matches($r.Out, 'matches no board')).Count -ne 1) { throw (T "picture cache: the warning must appear once ({0})" $what) } }
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-NoOut $r 'pictures reused' (T "picture cache: the first run must render")
+  & $once $r "1"
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-Out $r 'pictures reused' (T "picture cache: the second run must reuse the pictures")
+  Assert-Out $r 'Write the files[^\r\n]*unchanged' (T "picture cache: the outputs changed")
+  & $once $r "2"
+  # same length and write time, other content (one byte of a tEXt chunk, CRC fixed): rendered again
+  $t0 = (Get-Item -LiteralPath $logo).LastWriteTimeUtc
+  $b = [System.IO.File]::ReadAllBytes($logo); $pos = 8; $done = $false
+  while ($pos -lt $b.Length -and -not $done) {
+    $len = ([int]$b[$pos] -shl 24) -bor ([int]$b[$pos + 1] -shl 16) -bor ([int]$b[$pos + 2] -shl 8) -bor [int]$b[$pos + 3]
+    $type = [System.Text.Encoding]::ASCII.GetString($b, $pos + 4, 4)
+    if ($type -ceq "tEXt" -and $len -gt 1) {
+      $i = $pos + 8 + $len - 1; $b[$i] = [byte]($b[$i] -bxor 1)
+      $crc = Get-TestPngCrc $b ($pos + 4) ($len + 4); $c = $pos + 8 + $len
+      $b[$c] = [byte](($crc -shr 24) -band 255); $b[$c + 1] = [byte](($crc -shr 16) -band 255); $b[$c + 2] = [byte](($crc -shr 8) -band 255); $b[$c + 3] = [byte]($crc -band 255)
+      $done = $true
+    }
+    $pos += 12 + $len
+  }
+  Assert-True $done (T "picture cache: the test logo has no tEXt chunk")
+  [System.IO.File]::WriteAllBytes($logo, $b); (Get-Item -LiteralPath $logo).LastWriteTimeUtc = $t0
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-NoOut $r 'pictures reused' (T "picture cache: a changed logo must render again")
+  # another output folder: rendered again, the pictures land next to the new share file
+  [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($d, "src", "sub"))
+  Edit-File $mf 'share="src/T.share.xml"' 'share="src/sub/T.share.xml"'
+  Edit-File ([System.IO.Path]::Combine($d, "src", "T.xml")) 'share="T.share.xml"' 'share="sub/T.share.xml"'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-NoOut $r 'pictures reused' (T "picture cache: another output folder must render again")
+  $info = [System.IO.Path]::Combine($d, "src", "sub", "Baggages", "TSTInfo")
+  Assert-True (@(Get-ChildItem -LiteralPath $info -Filter "*.png" -File -ErrorAction SilentlyContinue).Count -gt 0) (T "picture cache: no pictures in {0}" $info)
+  $r = Invoke-Generator $d @("-NoCache"); Assert-Exit $r 0; Assert-NoOut $r 'pictures reused' "-NoCache"
+}
+
 Add-Test "bits-insert" (T "Bit order: new capability in front, every bit stays") {
   $d = Copy-Base "bits-insert"; $slots = [System.IO.Path]::Combine($d, "HardwareManifest.slots")
   $before = @((Read-Text $slots) -split "`n" | Where-Object { $_ -match '^(cap|val) ' })

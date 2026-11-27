@@ -311,8 +311,27 @@ try {
   $slotFile = Update-SlotsAndPorts $m $boards
   Complete-Phase
   Start-Phase (T "Pictures of the device card")
-  $images = (New-CardImages $m $boards).Images
-  Complete-Phase (T "{0} picture(s)" (@($images).Count))
+  # picture cache next to the board cache: rendering (QR codes, logos) is skipped while none of its inputs changed
+  $imgCached = $null; $imgPath = $null; $imgKey = $null
+  if ($cachePath) {
+    $m.InfoGroups = Get-InfoGroups $m $boards
+    $m.Marks = Get-CardMarks $m $boards
+    $imgPath = $cachePath -replace '\.boards\.xml$', '.images.xml'
+    $imgKey = Get-CardImageCacheKey $m
+    $imgCached = Read-CardImageCache $imgPath $imgKey
+  }
+  if ($imgCached) {
+    foreach ($w in $imgCached.Warnings) { Write-Warn $w }
+    $images = $imgCached.Images
+    Complete-Phase ((T "{0} picture(s)" (@($images).Count)) + " " + (T "(pictures reused, inputs unchanged)"))
+  }
+  else {
+    $script:WarnCapture = New-Object System.Collections.Generic.List[string]
+    $images = (New-CardImages $m $boards).Images
+    $imgWarnings = @($script:WarnCapture); $script:WarnCapture = $null
+    if ($imgPath -and -not $DryRun) { Save-CardImageCache $imgPath $imgKey $images $imgWarnings }
+    Complete-Phase (T "{0} picture(s)" (@($images).Count))
+  }
   Start-Phase (T "Build the application and the firmware header")
   $out = New-ProductOutputs $m $boards
   $rendered = $out.Rendered; $ownOutputs = $out.OwnOutputs

@@ -12,7 +12,8 @@ FILEPATH: OGM-HardwareConfig/generator/core/BoardCache.ps1
 .DESCRIPTION
     Part of Build-HardwareProfile.ps1, dot-sourced into its script scope (uses its constants and $script: state).
     Functions: Get-PioProjectConfigText, Get-BoardCachePath, Get-FileStamp, Add-BoardCacheInput, Get-BoardCacheKey,
-    Read-BoardCache, Save-BoardCache, ConvertFrom-CachedValue.
+    Read-BoardCache, Save-BoardCache, ConvertFrom-CachedValue, Get-CardImageCacheKey, Get-CardImageFileKey,
+    Read-CardImageCache, Save-CardImageCache (the same scheme for the pictures of the device card).
     The key lists every input of the step: manifest, slot file, imports, generator and include files, board table
     headers (path, size, write time each), the output of "pio project config", the PlatformIO packages and platforms,
     the switches, the preprocessor found. Files the step reads outside these folders (board manifests and Arduino variant
@@ -181,4 +182,69 @@ function Save-BoardCache([string]$Path, [string]$Key, $Found, [string[]]$Warning
     @{ Key = $Key; Boards = @($Found.Boards); EnvCount = $Found.EnvCount; Warnings = @($Warnings); Inputs = $stamps } | Export-Clixml -LiteralPath $Path -Depth 30
   }
   catch { Write-Warn (T "board cache not written ({0}): {1}" $Path $_.Exception.Message) }
+}
+
+# ------------------------------------------------------------------------------------------------
+# Pictures of the device card: rendered from the QR groups, the logos and the steps picture
+# ------------------------------------------------------------------------------------------------
+$script:CardImageCacheVersion = "1"
+
+# @brief Key text of the picture step: generator code and fonts, <InfoImage> settings, QR groups, logo and steps files
+function Get-CardImageCacheKey($M) {
+  $sb = New-Object System.Text.StringBuilder
+  [void]$sb.AppendLine("version " + $script:CardImageCacheVersion + " " + $SCRIPT_VERSION + " ps " + $PSVersionTable.PSVersion.ToString() + " language " + $Language)
+  foreach ($f in @("helpers/QrCode.ps1", "helpers/PngImage.ps1", "core/Generate.ps1", "core/AppModule.ps1", "core/BoardCache.ps1", "core/Messages.de.psd1")) {
+    [void]$sb.AppendLine((Get-FileStamp ([System.IO.Path]::Combine($script:GeneratorDir, $f))))
+  }
+  $fonts = [System.IO.Path]::Combine($script:GeneratorDir, "assets", "fonts")
+  if (Test-Path -LiteralPath $fonts -PathType Container) {
+    foreach ($f in @(Get-ChildItem -LiteralPath $fonts -File -Recurse | Sort-Object FullName)) { [void]$sb.AppendLine((Get-FileStamp $f.FullName)) }
+  }
+  if ($M.Info) {
+    foreach ($k in @($M.Info.Keys | Sort-Object)) {
+      $v = $M.Info[$k]
+      if ($v -is [byte[]]) { $v = ($v | ForEach-Object { "{0:X2}" -f $_ }) -join "" }
+      [void]$sb.AppendLine("info " + $k + "=" + $v)
+    }
+  }
+  # output folder of every picture (Info and Steps): share folder and prefix
+  if ($M.Outputs["share"]) { [void]$sb.AppendLine("dir " + [System.IO.Path]::GetDirectoryName($M.Outputs["share"]) + " prefix " + $M.Prefix) }
+  foreach ($g in @($M.InfoGroups)) { [void]$sb.AppendLine("group " + $g.Url + " | " + $g.File + " | " + $g.Num) }
+  foreach ($k in @($M.Marks)) {
+    $urls = @($k.Boards | ForEach-Object { "$($_.InfoUrl)" } | Sort-Object) -join ","
+    [void]$sb.AppendLine("mark " + $k.Name + " padded " + $k.Padded + " boards " + $urls + " | " + (Get-CardImageFileKey $k.File))
+  }
+  if ($M.Page -and $M.Page.ImageFile) { [void]$sb.AppendLine("steps " + (Get-CardImageFileKey $M.Page.ImageFile)) }
+  return $sb.ToString()
+}
+
+# @brief Path and content of a picture file (base64 of the whole file: a replacement that keeps size and write time is seen too)
+function Get-CardImageFileKey([string]$Path) {
+  if ($Path -and (Test-Path -LiteralPath $Path -PathType Leaf)) { return ([System.IO.Path]::GetFullPath($Path) + " " + (Get-FileContentHash $Path)) }
+  return ("none " + $Path)
+}
+
+# @brief Cached pictures for this key, else $null: @{ Images; Warnings }
+function Read-CardImageCache([string]$Path, [string]$Key) {
+  if (-not $Path -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $null }
+  try { $c = Import-Clixml -LiteralPath $Path }
+  catch { return $null }
+  if ($null -eq $c -or "$($c.Key)" -cne $Key) { return $null }
+  # read as deserialized, not through ConvertFrom-CachedValue: a function returning a byte[] unrolls it to object[]
+  $imgs = @($c.Images)
+  $ws = @($c.Warnings | ForEach-Object { "$_" })
+  # a picture without its pixels (truncated or edited file) is no hit
+  foreach ($i in @($imgs)) { if (-not ($i.Image.Pixels -is [byte[]])) { return $null } }
+  return @{ Images = $imgs; Warnings = $ws }
+}
+
+# @brief Stores the pictures with their key (a failed write only costs the next run its time)
+function Save-CardImageCache([string]$Path, [string]$Key, $Images, [string[]]$Warnings) {
+  if (-not $Path) { return }
+  try {
+    $dir = [System.IO.Path]::GetDirectoryName($Path)
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { [void](New-Item -ItemType Directory -Path $dir -Force) }
+    @{ Key = $Key; Images = @($Images); Warnings = @($Warnings) } | Export-Clixml -LiteralPath $Path -Depth 30
+  }
+  catch { Write-Warn (T "picture cache not written ({0}): {1}" $Path $_.Exception.Message) }
 }
