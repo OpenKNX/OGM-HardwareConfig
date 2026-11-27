@@ -11,7 +11,7 @@ FILEPATH: OGM-HardwareConfig/generator/core/Boards.ps1
 
 .DESCRIPTION
     Part of Build-HardwareProfile.ps1, dot-sourced into its script scope (uses its constants and $script: state).
-    Functions: Invoke-BoardTablePreprocessor, Get-BoardTableValues, Split-PioFlagLine, ConvertFrom-PioFlagLine, Get-PioBoardJson, Get-PioMcuName, ConvertTo-PioSections, Get-PioCommand, Get-PlatformIOBoards, Get-VariantPinConstants, Resolve-VariantPin, Resolve-Board, Set-BoardMaps.
+    Functions: Invoke-BoardTablePreprocessor, Get-BoardTableValues, Split-PioFlagLine, ConvertFrom-PioFlagLine, Get-PioDefineKey, Get-PioBoardJson, Get-PioMcuName, ConvertTo-PioSections, Get-PioCommand, Get-PlatformIOBoards, Get-VariantPinConstants, Resolve-VariantPin, Resolve-Board, Set-BoardMaps.
 
 .NOTES
     AUTHOR : Erkan Colak
@@ -115,14 +115,15 @@ function Split-PioFlagLine([string]$Line) {
 }
 # one build_flags element -> list of defines "NAME" / "NAME=VALUE" (without -D); other options are ignored
 # -Lenient: a flag that cannot be evaluated is left out instead of stopping the run (excluded envs only)
-function ConvertFrom-PioFlagLine([string]$Line, [string]$EnvName = "", [switch]$Lenient) {
+# -KeepBackslash: a value ending in a backslash is kept (build_unflags: only compared, never a #define line)
+function ConvertFrom-PioFlagLine([string]$Line, [string]$EnvName = "", [switch]$Lenient, [switch]$KeepBackslash) {
   $defs = @()
   $tok = Split-PioFlagLine $Line
   for ($i = 0; $i -lt $tok.Count; $i++) {
     $t = $tok[$i]
     if ($t -eq "-D" -and $i + 1 -lt $tok.Count) { $i++; $t = "-D" + $tok[$i] }
     if ($t -cmatch '^-D([A-Za-z_][A-Za-z0-9_]*)(=.*)?$') {
-      if ($Matches[2] -and $Matches[2].EndsWith([string][char]92)) {
+      if ($Matches[2] -and $Matches[2].EndsWith([string][char]92) -and -not $KeepBackslash) {
         # legal for gcc, but as a #define line it would swallow the next line; a dropped define could change a capability
         if ($Lenient) { continue }
         Stop-WithError (T "env {0}: build flag {1} ends with a backslash and cannot be evaluated; leaving it out could change a capability (e.g. a feature flag) - change the flag or leave the env out (<Boards exclude=...>)" $EnvName $t)
@@ -131,6 +132,24 @@ function ConvertFrom-PioFlagLine([string]$Line, [string]$EnvName = "", [switch]$
     }
   }
   return ,$defs
+}
+# @brief A define "NAME=V" as PlatformIO compares it (piobuild.py ParseFlagsExtended): digits as an exact int, digits with one
+#        dot as a float, which equals an int of the same value (01, 1 and 1.0 are equal; an overflow is inf); other values as text
+function Get-PioDefineKey([string]$Def) {
+  $p = $Def -split '=', 2
+  if ($p.Count -lt 2) { return $Def }
+  $v = $p[1]
+  if ($v -match '^[0-9]+\z') {
+    $v = $v.TrimStart('0'); if (-not $v) { $v = "0" }
+  }
+  elseif ($v -match '^[0-9]*\.[0-9]*\z' -and $v -match '[0-9]') {
+    $inv = [System.Globalization.CultureInfo]::InvariantCulture
+    $d = 0.0
+    if (-not [double]::TryParse($v, [System.Globalization.NumberStyles]::Float, $inv, [ref]$d) -or [double]::IsInfinity($d)) { $v = "inf" }
+    elseif ($d -eq [Math]::Floor($d)) { $v = ([bigint]$d).ToString() } # the exact int of a whole float
+    else { $v = $d.ToString("R", $inv) }
+  }
+  return $p[0] + "=" + $v
 }
 # @brief Board manifest <id>.json (project boards folder, then the installed platforms), read once per board:
 #        Mcu = build.mcu, Memory = build.arduino.memory_type or build.memory_type, Extra = build.extra_flags, Variant = build.variant
@@ -217,7 +236,9 @@ function Get-PlatformIOBoards($M, [string]$EnvPattern, [string]$ProjectDir, [str
     $excluded = (@($Exclude | Where-Object { $envName -like $_ }).Count -gt 0)
     $defs = @()
     $pioBoard = ""; $pioMcu = ""; $pioMemory = ""; $pioMemoryArduino = ""; $pioVariant = ""; $pioExtra = $null; $flagText = ""
+    $unflagLines = @()
     foreach ($kv in $sec[1]) {
+      if ([string]$kv[0] -eq "build_unflags") { $unflagLines += @($kv[1]) }
       if ([string]$kv[0] -eq "board") { $pioBoard = [string]$kv[1] }
       if ([string]$kv[0] -eq "board_build.mcu") { $pioMcu = [string]$kv[1] }
       # memory type as the espressif32 platform reads it: board_build.memory_type, else board_build.arduino.memory_type
@@ -253,6 +274,24 @@ function Get-PlatformIOBoards($M, [string]$EnvPattern, [string]$ProjectDir, [str
           Stop-WithError (T "env {0}: build_flags line '{1}' cannot be parsed ({2}); leaving its defines out could change a capability - fix the line or leave the env out (<Boards exclude=...>)" $envName $fl $_.Exception.Message)
         }
       }
+    }
+    # build_unflags as PlatformIO applies them (ProcessUnFlags): "-D NAME" drops NAME with or without a value, "-D NAME=V" only NAME=V
+    # (values compared as PlatformIO stores them, see Get-PioDefineKey)
+    if ($unflagLines.Count -gt 0) {
+      $unDefs = @()
+      foreach ($ul in $unflagLines) {
+        # as a build_flags line: a line that cannot be read is tolerated only in an excluded env
+        try { $unDefs += (ConvertFrom-PioFlagLine ([string]$ul) $envName -Lenient:$excluded -KeepBackslash) }
+        catch {
+          if ($excluded) { continue }
+          Stop-WithError (T "env {0}: build_unflags line '{1}' cannot be parsed ({2}); leaving it out could change a capability - fix the line" $envName $ul $_.Exception.Message)
+        }
+      }
+      $defs = @($defs | Where-Object {
+          $d = [string]$_; $dName = ($d -split '=', 2)[0]
+          $dKey = Get-PioDefineKey $d
+          -not @($unDefs | Where-Object { $u = [string]$_; ((Get-PioDefineKey $u) -ceq $dKey) -or (-not $u.Contains('=') -and $u -ceq $dName) }).Count
+        })
     }
     # the board is the define of a header block with DEVICE_HW_ID (not a build flag like DEVICE_DISPLAY_MODULE);
     # an alias define is accepted when the env resolves to an ID

@@ -100,6 +100,7 @@
   'pio project config failed in {0}: {1}' = 'pio project config in {0} gescheitert: {1}'
   'Env {0}/{1}  {2}' = 'Env {0}/{1}  {2}'
   'env {0}: excluded by <Boards exclude=...>, but build_flags line ''{1}'' cannot be parsed ({2}) and names {3}' = 'env {0}: von <Boards exclude=...> ausgeschlossen, aber die build_flags-Zeile ''{1}'' lässt sich nicht lesen ({2}) und nennt {3}'
+  'env {0}: build_unflags line ''{1}'' cannot be parsed ({2}); leaving it out could change a capability - fix the line' = 'env {0}: build_unflags-Zeile ''{1}'' lässt sich nicht lesen ({2}); sie wegzulassen könnte eine Fähigkeit ändern - die Zeile korrigieren'
   'env {0}: build_flags line ''{1}'' cannot be parsed ({2}); leaving its defines out could change a capability - fix the line or leave the env out (<Boards exclude=...>)' = 'env {0}: build_flags-Zeile ''{1}'' lässt sich nicht lesen ({2}); ihre Defines wegzulassen könnte eine Fähigkeit ändern - die Zeile korrigieren oder das Env auslassen (<Boards exclude=...>)'
   'env {0}: excluded by <Boards exclude=...>, but it builds board {1}' = 'env {0}: von <Boards exclude=...> ausgeschlossen, baut aber das Board {1}'
   'env {0}: two boards ({1})' = 'env {0}: zwei Boards ({1})'
@@ -872,4 +873,8 @@
   '<Boards platformio>: no platformio.ini in {0} - project= is relative to the manifest (manifest in src/: project="..")' = '<Boards platformio>: keine platformio.ini in {0} - project= gilt relativ zum Manifest (Manifest in src/: project="..")'
   'version guard warning after the move' = 'Warnung der Versionswache nach dem Umzug'
   'the slot file holds no board lines to compare' = 'die Slot-Datei hat keine Board-Zeilen zum Vergleichen'
+  'Boards: build_unflags removes defines like PlatformIO, -D NAME=V only that value, a broken line stops' = 'Boards: build_unflags nimmt Defines heraus wie PlatformIO, -D NAME=V nur genau diesen Wert, eine kaputte Zeile bricht ab'
+  'unflags: TST_OFF_A must be gone on 4129 only' = 'unflags: TST_OFF_A muss nur auf 4129 fehlen'
+  'unflags: TST_VAL must be gone on 4611 only, -D TST_VAL=2 keeps TST_VAL=1' = 'unflags: TST_VAL muss nur auf 4611 fehlen, -D TST_VAL=2 lässt TST_VAL=1 stehen'
+  'unflags: -D TST_NUM=01 must remove TST_NUM=1.0 as PlatformIO does' = 'unflags: -D TST_NUM=01 muss TST_NUM=1.0 herausnehmen wie PlatformIO'
 }

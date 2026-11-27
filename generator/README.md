@@ -309,7 +309,10 @@ Target abschaltet), stehen damit auch im ETS-Skript.
 
 - Je Env (bzw. je `<Board>`-Zeile ohne Env) läuft der Präprozessor wie für die Fähigkeiten, mit demselben Compiler. Er
   sieht genau: die `-D`-Flags des Envs (bzw. `flags` der `<Board>`-Zeile), die `ARDUINO_ARCH_*`-Defines der MCU,
-  `HardwareConfig.h`, danach `header` (Pfad relativ zum Manifest). Nicht dabei: `build_unflags`, `-include`, Header des
+  `HardwareConfig.h`, danach `header` (Pfad relativ zum Manifest). `build_unflags` nimmt Defines heraus wie PlatformIO
+  (`-D NAME` mit und ohne Wert, `-D NAME=V` nur diesen Wert; Zahlen wie PlatformIO als Zahl, `01`, `1` und `1.0` sind gleich).
+  Auf `board_build.extra_flags` und die PSRAM-Erkennung (`BOARD_HAS_PSRAM`) wendet der Generator `build_unflags` nicht an,
+  PlatformIO schon. Nicht dabei: `-include`, Header des
   Frameworks oder der sdkconfig und `knxprod.h` (beim Lauf in Build-Release gibt es sie noch nicht). Der Header muss also
   allein übersetzbar sein; scheitert der Präprozessor, nennt der Abbruch Board, `name`, `header` und den ersten
   Compiler-Fehler.

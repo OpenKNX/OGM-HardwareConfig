@@ -482,6 +482,26 @@ Add-Test "fixes-notcap" (T "Fixes: capability=`"!Name`" fixes the boards without
   Assert-True (-not $f.Contains('4129') -and -not $f.Contains('4130')) (T "!Lan: the LAN boards 4129 and 4130 must not get the value")
 }
 
+Add-Test "boards-unflags" (T "Boards: build_unflags removes defines like PlatformIO, -D NAME=V only that value, a broken line stops") {
+  $d = Copy-Base "boards-unflags"
+  $mf = [System.IO.Path]::Combine($d, "HardwareManifest.xml")
+  Write-Text $mf ((Read-Text $mf) -replace '  <Board define="[A-Z0-9_]+" />\r?\n', '')
+  Edit-File $mf '</HardwareManifest>' ('  <Boards platformio="tst_*" />' + "`n" + '  <Capability name="OffA" text="A" expr="defined(TST_OFF_A)" />' + "`n" + '  <Capability name="Val" text="V" expr="defined(TST_VAL)" />' + "`n" + '  <Capability name="Num" text="N" expr="defined(TST_NUM)" />' + "`n</HardwareManifest>")
+  $ini = [System.IO.Path]::Combine($d, "platformio.ini")
+  Write-Text $ini (@(
+    '[env:tst_tp]', 'build_flags = -D DEVICE_REG1_LAN_TP_BASE -D TST_OFF_A -D TST_VAL=1', 'build_unflags = -D TST_OFF_A'
+    '[env:tst_lan]', 'build_flags = -D DEVICE_REG1_LAN_BASE -D TST_OFF_A -D TST_VAL=1 -D TST_NUM=1.0', 'build_unflags = -D TST_VAL=2 -D TST_NUM=01'
+    '[env:tst_tas]', 'build_flags = -D DEVICE_UP1_TAS_4X -D TST_VAL=1', 'build_unflags = -D TST_VAL'
+  ) -join "`n")
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $conf = Read-Text ([System.IO.Path]::Combine($d, "src", "T.conf.xml"))
+  Assert-True ($conf.Contains('<op:config name="%TST_NOCAP_OffA%" value="4129 4611" />')) (T "unflags: TST_OFF_A must be gone on 4129 only")
+  Assert-True ($conf.Contains('<op:config name="%TST_NOCAP_Val%" value="4611" />')) (T "unflags: TST_VAL must be gone on 4611 only, -D TST_VAL=2 keeps TST_VAL=1")
+  Assert-True ($conf.Contains('<op:config name="%TST_NOCAP_Num%" value="4129 4130 4611" />')) (T "unflags: -D TST_NUM=01 must remove TST_NUM=1.0 as PlatformIO does")
+  Edit-File $ini 'build_unflags = -D TST_OFF_A' 'build_unflags = -D "TST_OFF_A'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'build_unflags line' (T "stop message")
+} "pio"
+
 Add-Test "page-cardfeatures" (T "Page: cardFeatures lists the features of the selected board under the card, boards with the same lines share a when") {
   $d = Copy-Base "page-cardfeatures"
   Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) '</HardwareManifest>' "  <Page features=`"Lan`" cardFeatures=`"true`" />`n</HardwareManifest>"
