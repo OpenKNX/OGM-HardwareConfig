@@ -407,6 +407,11 @@ einen festen Wert:
   mehr greift), „nicht gewählt“ zeigt es. Die Fähigkeit am besten aus der Bedingung nehmen, mit der die Firmware das Modul
   hinzufügt (`openknx.addModule` im `main.cpp` der OAM). Ein Board, dessen Envs sich unterscheiden: mit `merge` any (Standard)
   zählt es als „hat“ (nie ausgeblendet); mit `merge="all"` als „hat nicht“, sobald ein Env die Fähigkeit nicht hat.
+  Setzt ein `<Fix>` (gleich mit welchem `show`, `capability` oder `valueMacro`) eine Modul-Checkbox auf mindestens einem
+  Board auf 0, schreibt der Generator in die conf-Datei `%BASE_ShowModuleHwNote%` = 1
+  und `%BASE_ModuleHwNote%` (Text); OGM-Common zeigt ihn dann unter der Modulliste („Die Geräteauswahl schaltet Module aus,
+  …“). Das braucht ein OGM-Common mit diesem Schalter (Standard 0) und die eingebundene conf-Datei (`<op:config href>` vor
+  `op:define` von BASE). Ohne Hinweis: im Produkt `%BASE_ShowModuleHwNote%` = 0 vor der conf setzen (die erste Definition gilt).
 - `valueMacro` statt `value`: der Wert kommt je Board aus diesem Makro des Board-Headers (Präprozessor wie `<Capability expr>`,
   eine ganze Zahl 0..2147483647; ein Name, den nur die Firmware kennt, z. B. `OPENKNX_LEDFUNC_BASE_KNX` aus OGM-Common, bricht
   ab: im Header die Zahl schreiben). Boards ohne das Makro bekommen keinen Fix, Boards mit demselben Wert ein gemeinsames
@@ -1013,6 +1018,7 @@ Fest eingebaut: `ThirdParty` = `defined(DEVICE_THIRD_PARTY)` im Board-Header, im
 | `%HWP_CAP_<Name>_OR_NONE%` | Hardware-IDs mit der Fähigkeit **und** „nicht gewählt“ (auch bei `unselected="hide"`): für Einstellungen, die bis zur Hardware-Auswahl sichtbar bleiben müssen, damit ein Download sie nicht zurücksetzt (z. B. WLAN-Zugang eines IP-Geräts nach dem App-Update) |
 | `%HWP_VAL_<Name>_GE_<n>%` | Hardware-IDs, deren Wert mindestens n ist (z. B. Kanal n anzeigen) |
 | `%HWP_VAL_<Name>_EQ_<n>%` | Hardware-IDs, deren Wert genau n ist (n = 0..`max`); bei `unselected="showAll"` steht „nicht gewählt“ beim größten vorkommenden n |
+| `%BASE_ShowModuleHwNote%`, `%BASE_ModuleHwNote%` | nur wenn ein `<Fix>` eine Modul-Checkbox auf einem Board auf 0 setzt: 1 und der Hinweistext unter der Modulliste von OGM-Common (siehe `capability="!Name"` bei `<Fixes>`) |
 
 Die IDs stehen dezimal, wie ETS sie vergleicht (4611 = 0x1203). „Nicht gewählt“ ist der Wert `0`.
 

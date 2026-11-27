@@ -482,6 +482,35 @@ Add-Test "fixes-notcap" (T "Fixes: capability=`"!Name`" fixes the boards without
   Assert-True (-not $f.Contains('4129') -and -not $f.Contains('4130')) (T "!Lan: the LAN boards 4129 and 4130 must not get the value")
 }
 
+Add-Test "fixes-modulenote" (T "Fixes: an Assign of 0 on a module checkbox on at least one board puts the module note into the conf, value 1 or no board does not") {
+  $cases = @(
+    @{ Cap = '!OwnA'; Value = '0'; Note = $true; Msg = (T "module note: value 0 on every board must set the note") }
+    @{ Cap = '!OwnA'; Value = '1'; Note = $false; Msg = (T "module note: value 1 must not set the note") }
+    @{ Cap = 'OwnA'; Value = '0'; Note = $false; Msg = (T "module note: a Fix on no board must not set the note") }
+  )
+  $i = 0
+  foreach ($c in $cases) {
+    $i++
+    $d = Copy-Base ("fixes-modulenote" + $i)
+    Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) '</HardwareManifest>' ("  <Fixes output=`"src/T.fixes.gen.xml`"><Fix name=`"ModOff`" capability=`"" + $c.Cap + "`" ref=`"%AID%_UP-0099825_R-009982501`" value=`"" + $c.Value + "`" show=`"assign`" /></Fixes>`n</HardwareManifest>")
+    $r = Invoke-Generator $d @(); Assert-Exit $r 0
+    $conf = Read-Text ([System.IO.Path]::Combine($d, "src", "T.conf.xml"))
+    Assert-True ($conf.Contains('<op:config name="%BASE_ShowModuleHwNote%" value="1" />') -eq $c.Note -and $conf.Contains('%BASE_ModuleHwNote%') -eq $c.Note) $c.Msg
+  }
+  # valueMacro: 1 on 4129, 0 on 4130 (several groups), and a static value written as 00
+  $d = Copy-BaseWithBoardMacros "fixes-modulenote-macro" '<Fixes output="src/T.fixes.gen.xml"><Fix name="ModOff" ref="%AID%_UP-0099825_R-009982501" valueMacro="TST_MODON" show="assign" /></Fixes>'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-True ((Read-Text ([System.IO.Path]::Combine($d, "src", "T.conf.xml"))).Contains('%BASE_ShowModuleHwNote%" value="1"')) (T "module note: a macro 0 on one board and 1 on another must set the note")
+  $d = Copy-Base "fixes-modulenote-00"
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) '</HardwareManifest>' ("  <Fixes output=`"src/T.fixes.gen.xml`"><Fix name=`"ModOff`" capability=`"!OwnA`" ref=`"%AID%_UP-0099825_R-009982501`" value=`"00`" show=`"readonly`" /></Fixes>`n</HardwareManifest>")
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-True ((Read-Text ([System.IO.Path]::Combine($d, "src", "T.conf.xml"))).Contains('%BASE_ShowModuleHwNote%" value="1"')) (T "module note: value 00 with show readonly must set the note")
+  # negatives: a macro that is never 0 (3 and 7), and value 0 on a setting that is no module checkbox
+  $d = Copy-BaseWithBoardMacros "fixes-modulenote-nonzero" '<Fixes output="src/T.fixes.gen.xml"><Fix name="ModOff" ref="%AID%_UP-0099825_R-009982501" valueMacro="TST_FIXV" show="assign" /><Fix name="Led" capability="!OwnA" ref="%AID%_UP-1000020_R-100002001" value="0" show="assign" /></Fixes>'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  Assert-True (-not (Read-Text ([System.IO.Path]::Combine($d, "src", "T.conf.xml"))).Contains('ModuleHwNote')) (T "module note: a macro never 0 or a 0 on another setting must not set the note")
+}
+
 Add-Test "boards-unflags" (T "Boards: build_unflags removes defines like PlatformIO, -D NAME=V only that value, a broken line stops") {
   $d = Copy-Base "boards-unflags"
   $mf = [System.IO.Path]::Combine($d, "HardwareManifest.xml")
@@ -552,10 +581,12 @@ function Copy-BaseWithBoardMacros([string]$Name, [string]$ManifestLines) {
     '#define TST_LBL "gruen"'
     '#define TST_LBL2 "rot"'
     '#define TST_FIXV 3'
+    '#define TST_MODON 1'
     '#endif'
     '#ifdef DEVICE_REG1_LAN_BASE'
     '#define TST_LBL "blau"'
     '#define TST_LBL2 "rot"'
+    '#define TST_MODON 0'
     '#endif'
     '#ifdef DEVICE_UP1_TAS_4X'
     '#define TST_LBL "gelb"'

@@ -75,6 +75,21 @@ function New-ConfXml($M, $Boards) {
   if ($M.Conflicts) { [void]$sb.AppendLine(("  <op:nowarn id=`"3`" regex=`"{0}_conflict(Int|When|Gpio|Flags)`" />" -f $p)) }
   [void]$sb.AppendLine("  <!-- GPIO roles: the per-board parameters of one slot share one byte on purpose (ETS union) -->")
   [void]$sb.AppendLine(("  <op:nowarn id=`"10`" regex=`"{0}_.*B\d+`" />" -f $p))
+  # note below the module list of OGM-Common (needs the OGM-Common with %BASE_ShowModuleHwNote%): a <Fix> sets a module checkbox
+  # (BASE_ModuleEnabled_<PFX>, UP-00998nn) to 0 on at least one board; a product sets the config to 0 before the conf to opt out
+  $moduleOff = $false
+  if ($M.Fixes) {
+    $none = Get-IdList @()
+    foreach ($f in @($M.Fixes.Items | Where-Object { [string]$_.Ref -match '_UP-00998\d\d_R-' })) {
+      $groups = Get-FixGroups $M $Boards $f # one array object: piping the variable unrolls it
+      if (@($groups | Where-Object { "$($_.Value)".Trim() -match '^0+$' -and $_.Ids -ne $none }).Count) { $moduleOff = $true; break }
+    }
+  }
+  if ($moduleOff) {
+    [void]$sb.AppendLine('  <op:nowarn id="1" regex="%BASE_(Show)?ModuleHwNote%" />') # an OGM-Common without the switch never replaces them
+    [void]$sb.AppendLine('  <op:config name="%BASE_ShowModuleHwNote%" value="1" />')
+    [void]$sb.AppendLine('  <op:config name="%BASE_ModuleHwNote%" value="Die Ger&#228;teauswahl schaltet Module aus, die die Firmware des gew&#228;hlten Ger&#228;ts nicht enth&#228;lt." />')
+  }
   # the hardware selection of the generated module; an OAM without that module has its own
   if ($M.Outputs.ContainsKey("share")) { [void]$sb.AppendLine(("  <op:config name=`"%{0}_SelectRef%`" value=`"{1}`" />" -f $p, $refs.Select)) }
   [void]$sb.AppendLine(("  <op:config name=`"%{0}_ALL%`" value=`"{1}`" />" -f $p, (Get-IdList $Boards)))
