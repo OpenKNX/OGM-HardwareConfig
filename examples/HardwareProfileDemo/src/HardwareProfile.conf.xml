@@ -8,6 +8,9 @@
   <op:nowarn id="3" regex="HWP_conflict(Int|When|Gpio|Flags)" />
   <!-- GPIO roles: the per-board parameters of one slot share one byte on purpose (ETS union) -->
   <op:nowarn id="10" regex="HWP_.*B\d+" />
+  <op:nowarn id="1" regex="%BASE_(Show)?ModuleHwNote%" />
+  <op:config name="%BASE_ShowModuleHwNote%" value="1" />
+  <op:config name="%BASE_ModuleHwNote%" value="Die Ger&#228;teauswahl schaltet Module aus, die die Firmware des gew&#228;hlten Ger&#228;ts nicht enth&#228;lt." />
   <op:config name="%HWP_SelectRef%" value="%AID%_UP-4500001_R-450000101" />
   <op:config name="%HWP_ALL%" value="4129 4130 4402 4611 4880 4896 8481 9216 16128 16129 16130 16144 16145 16146 16147 16148" />
   <op:config name="%HWP_PageText%" value="Gerät" />

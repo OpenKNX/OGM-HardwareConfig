@@ -19,7 +19,7 @@
 #define MAIN_FirmwareName "OpenKNX Hardware-Profil Demo"
 #define MAIN_OpenKnxId 0xAD
 #define MAIN_ApplicationNumber 240
-#define MAIN_ApplicationVersion 49
+#define MAIN_ApplicationVersion 51
 #define MAIN_ApplicationEncoding iso-8859-15
 #define MAIN_ParameterSize 204
 #define MAIN_MaxKoNumber 106
@@ -88,6 +88,20 @@
 #define BASE_DefaultLedFunc                      86      // 1 Bit, Bit 7
 #define     BASE_DefaultLedFuncMask 0x80
 #define     BASE_DefaultLedFuncShift 7
+#define BASE_Info1LedBright                      87      // uint8_t
+#define BASE_Info2LedBright                      88      // uint8_t
+#define BASE_Info3LedBright                      89      // uint8_t
+#define BASE_Func1BtnFunc                        90      // 8 Bits, Bit 7-0
+#define BASE_Func2BtnFunc                        92      // 8 Bits, Bit 7-0
+#define BASE_Func3BtnFunc                        94      // 8 Bits, Bit 7-0
+#define BASE_NightMode                           96      // 1 Bit, Bit 7
+#define     BASE_NightModeMask 0x80
+#define     BASE_NightModeShift 7
+#define BASE_NightBright                         97      // uint8_t
+#define BASE_NightStartHour                      98      // 8 Bits, Bit 7-0
+#define BASE_NightStartMinute                    99      // 8 Bits, Bit 7-0
+#define BASE_NightEndHour                        100      // 8 Bits, Bit 7-0
+#define BASE_NightEndMinute                      101      // 8 Bits, Bit 7-0
 #define BASE_Dummy                               109      // uint8_t
 #define BASE_ModuleEnabled_UCT                   110      // 1 Bit, Bit 6
 #define     BASE_ModuleEnabled_UCTMask 0x40
@@ -161,6 +175,30 @@
 #define ParamBASE_Info3LedFunc                        (knx.paramWord(BASE_Info3LedFunc))
 // 
 #define ParamBASE_DefaultLedFunc                      ((bool)(knx.paramByte(BASE_DefaultLedFunc) & BASE_DefaultLedFuncMask))
+// Helligkeit Info1
+#define ParamBASE_Info1LedBright                      (knx.paramByte(BASE_Info1LedBright))
+// Helligkeit Info2
+#define ParamBASE_Info2LedBright                      (knx.paramByte(BASE_Info2LedBright))
+// Helligkeit Info3
+#define ParamBASE_Info3LedBright                      (knx.paramByte(BASE_Info3LedBright))
+// Taste 1
+#define ParamBASE_Func1BtnFunc                        (knx.paramByte(BASE_Func1BtnFunc))
+// Taste 2
+#define ParamBASE_Func2BtnFunc                        (knx.paramByte(BASE_Func2BtnFunc))
+// Taste 3
+#define ParamBASE_Func3BtnFunc                        (knx.paramByte(BASE_Func3BtnFunc))
+// Nachtmodus
+#define ParamBASE_NightMode                           ((bool)(knx.paramByte(BASE_NightMode) & BASE_NightModeMask))
+// Helligkeit nachts
+#define ParamBASE_NightBright                         (knx.paramByte(BASE_NightBright))
+// Beginn Stunde
+#define ParamBASE_NightStartHour                      (knx.paramByte(BASE_NightStartHour))
+// Beginn Minute
+#define ParamBASE_NightStartMinute                    (knx.paramByte(BASE_NightStartMinute))
+// Ende Stunde
+#define ParamBASE_NightEndHour                        (knx.paramByte(BASE_NightEndHour))
+// Ende Minute
+#define ParamBASE_NightEndMinute                      (knx.paramByte(BASE_NightEndMinute))
 // 
 #define ParamBASE_Dummy                               (knx.paramByte(BASE_Dummy))
 // UCT

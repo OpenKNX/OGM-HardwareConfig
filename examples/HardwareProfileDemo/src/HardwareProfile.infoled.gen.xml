@@ -80,11 +80,13 @@
                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                     </Columns>
                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="LED" Cell="1,2" UIHint="Headline" />
                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Funktion" Cell="1,3" UIHint="Headline" />
-                                                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Notiz" Cell="1,4" UIHint="Headline" />
+                                                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Helligkeit" Cell="1,4" UIHint="Headline" />
+                                                    <ParameterSeparator Id="%AID%_PS-nnn" Text="Notiz" Cell="1,5" UIHint="Headline" />
                                                 </ParameterBlock>
 
                                                 <ParameterBlock Id="%AID%_PB-nnn" Inline="true" Layout="Grid" HelpContext="BASE-Info-LEDs">
@@ -95,7 +97,8 @@
                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                     </Columns>
                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Prog" Cell="1,2" />
                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Prog-LED" Cell="1,3" />
@@ -114,11 +117,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 1%BASE_Info1LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00024_R-%TT%0002401" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4129">
@@ -130,11 +135,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 1 (Info)%BASE_Info1LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00024_R-%TT%0002401" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4130 9216">
@@ -146,11 +153,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 1%BASE_Info1LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00024_R-%TT%0002401" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4402">
@@ -162,11 +171,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 1 (rot, links)%BASE_Info1LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00024_R-%TT%0002401" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="16129 16130">
@@ -178,11 +189,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 1 (links)%BASE_Info1LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00020_R-%TT%0002001" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00024_R-%TT%0002401" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00040_R-%TT%0004001" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                         </choose>
@@ -202,11 +215,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 2%BASE_Info2LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00025_R-%TT%0002501" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4129">
@@ -218,11 +233,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 2 (IP)%BASE_Info2LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00025_R-%TT%0002501" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4130">
@@ -234,11 +251,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 2%BASE_Info2LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00025_R-%TT%0002501" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4402">
@@ -250,11 +269,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 2 (grün, rechts)%BASE_Info2LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00025_R-%TT%0002501" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="16129">
@@ -266,11 +287,13 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 2 (rechts)%BASE_Info2LedLabel%" Cell="1,2" />
                                                                     <ParameterRefRef RefId="%AID%_UP-%TT%00021_R-%TT%0002101" Cell="1,3" />
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00025_R-%TT%0002501" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00041_R-%TT%0004101" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                         </choose>
@@ -290,7 +313,8 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 3%BASE_Info3LedLabel%" Cell="1,2" />
                                                                     <choose ParamRefId="%AID%_UP-4500001_R-450000101">
@@ -303,7 +327,8 @@
                                                                         <ParameterRefRef RefId="%AID%_UP-%TT%00022_R-%TT%0002201" Cell="1,3" />
                                                                       </when>
                                                                     </choose>
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00026_R-%TT%0002601" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4129">
@@ -315,7 +340,8 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 3 (KNX)%BASE_Info3LedLabel%" Cell="1,2" />
                                                                     <choose ParamRefId="%AID%_UP-4500001_R-450000101">
@@ -328,7 +354,8 @@
                                                                         <ParameterRefRef RefId="%AID%_UP-%TT%00022_R-%TT%0002201" Cell="1,3" />
                                                                       </when>
                                                                     </choose>
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00026_R-%TT%0002601" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="4130">
@@ -340,7 +367,8 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 3%BASE_Info3LedLabel%" Cell="1,2" />
                                                                     <choose ParamRefId="%AID%_UP-4500001_R-450000101">
@@ -353,7 +381,8 @@
                                                                         <ParameterRefRef RefId="%AID%_UP-%TT%00022_R-%TT%0002201" Cell="1,3" />
                                                                       </when>
                                                                     </choose>
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00026_R-%TT%0002601" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                             <when test="16130">
@@ -365,7 +394,8 @@
                                                                         <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="2%" />
                                                                         <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="28%" />
                                                                         <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="40%" />
-                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="80%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="18%" />
+                                                                        <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="62%" />
                                                                     </Columns>
                                                                     <ParameterSeparator Id="%AID%_PS-nnn" Text="Info 3 (mitte)%BASE_Info3LedLabel%" Cell="1,2" />
                                                                     <choose ParamRefId="%AID%_UP-4500001_R-450000101">
@@ -378,13 +408,53 @@
                                                                         <ParameterRefRef RefId="%AID%_UP-%TT%00022_R-%TT%0002201" Cell="1,3" />
                                                                       </when>
                                                                     </choose>
-                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_UP-%TT%00026_R-%TT%0002601" Cell="1,4" />
+                                                                    <ParameterRefRef RefId="%AID%_P-%TT%00042_R-%TT%0004201" Cell="1,5" />
                                                                 </ParameterBlock>
                                                             </when>
                                                         </choose>
                                                     </when>
                                                 </choose>
 
+                                            </when>
+                                        </choose>
+
+                                        <!-- night mode: own section, also with the device dependent default (table hidden) -->
+                                        <choose ParamRefId="%AID%_P-%TT%00099_R-%TT%0009901">
+                                            <when test="!=%BASE_ShowNightMode%">
+                                                <ParameterSeparator Id="%AID%_PS-nnn" Text="" UIHint="HorizontalRuler" />
+                                                <ParameterSeparator Id="%AID%_PS-nnn" Text="Nachtmodus" UIHint="Headline" />
+                                                <ParameterRefRef RefId="%AID%_UP-%TT%00060_R-%TT%0006001" IndentLevel="1" HelpContext="BASE-Nachtmodus" />
+                                                <choose ParamRefId="%AID%_UP-%TT%00060_R-%TT%0006001">
+                                                    <when test="1">
+                                                        <ParameterBlock Id="%AID%_PB-nnn" Inline="true" Layout="Grid" HelpContext="BASE-Nachtmodus">
+                                                            <Rows>
+                                                                <Row Id="%AID%_PB-nnn_R-1" Name="Row1" />
+                                                                <Row Id="%AID%_PB-nnn_R-2" Name="Row2" />
+                                                            </Rows>
+                                                            <Columns>
+                                                                <Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="4%" />
+                                                                <Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="26%" />
+                                                                <Column Id="%AID%_PB-nnn_C-3" Name="Col3" Width="12%" />
+                                                                <Column Id="%AID%_PB-nnn_C-4" Name="Col4" Width="3%" />
+                                                                <Column Id="%AID%_PB-nnn_C-5" Name="Col5" Width="12%" />
+                                                                <Column Id="%AID%_PB-nnn_C-6" Name="Col6" Width="43%" />
+                                                            </Columns>
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text="Beginn" Cell="1,2" />
+                                                            <ParameterRefRef RefId="%AID%_UP-%TT%00062_R-%TT%0006201" Cell="1,3" />
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text=":" Cell="1,4" />
+                                                            <ParameterRefRef RefId="%AID%_UP-%TT%00063_R-%TT%0006301" Cell="1,5" />
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text="Uhr" Cell="1,6" />
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text="Ende" Cell="2,2" />
+                                                            <ParameterRefRef RefId="%AID%_UP-%TT%00064_R-%TT%0006401" Cell="2,3" />
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text=":" Cell="2,4" />
+                                                            <ParameterRefRef RefId="%AID%_UP-%TT%00065_R-%TT%0006501" Cell="2,5" />
+                                                            <ParameterSeparator Id="%AID%_PS-nnn" Text="Uhr" Cell="2,6" />
+                                                        </ParameterBlock>
+                                                        <ParameterRefRef RefId="%AID%_UP-%TT%00061_R-%TT%0006101" IndentLevel="1" HelpContext="BASE-Nachtmodus" />
+                                                        <ParameterSeparator Id="%AID%_PS-nnn" Text="Im Nachtzeitraum leuchten die Info-LEDs höchstens mit der Nachthelligkeit (0 % = aus), die Prog-LED bleibt unverändert. Ohne gültige Uhrzeit gilt die normale Helligkeit. Beginn gleich Ende: nur Umschalten per Taste." UIHint="Information" />
+                                                    </when>
+                                                </choose>
                                             </when>
                                         </choose>
                                     </ParameterBlock>
