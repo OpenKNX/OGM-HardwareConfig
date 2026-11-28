@@ -815,3 +815,69 @@
 #endif
 
 #pragma endregion
+
+// Qualified raw input headers, NOT the level-shifted LED/Q1R/relay outputs; labels are the connector names (ConfigTransfer maps by them).
+// GPIO12 is a boot strap: no external pullup; dry contact to GND only.
+// GPIO34..39 have no internal pull-up on classic ESP32: such an input needs a pull-up on the board or external.
+#if defined(DEVICE_QUINLED_DIG2GO)
+    #define HW_INPUT_COUNT 4
+    #define HW_INPUT_1_GPIO QUINLED_EXTRA1_GPIO
+    #define HW_INPUT_1_LABEL "Extra 1"
+    #define HW_INPUT_2_GPIO QUINLED_EXTRA2_GPIO
+    #define HW_INPUT_2_LABEL "Extra 2"
+    #define HW_INPUT_3_GPIO QUINLED_EXTRA3_GPIO
+    #define HW_INPUT_3_LABEL "Extra 3"
+    #define HW_INPUT_4_GPIO QUINLED_EXTRA4_GPIO
+    #define HW_INPUT_4_LABEL "Extra 4"
+
+#elif defined(DEVICE_QUINLED_DIG_UNO_V3_WIFI) || defined(DEVICE_QUINLED_DIG_UNO_V3_ETHERNET) || defined(DEVICE_QUINLED_DIG_QUAD_V3_WIFI) || defined(DEVICE_QUINLED_DIG_QUAD_V3_ETHERNET) || defined(DEVICE_QUINLED_DIG_UNO_V3_WIFI_AE_PLUS) || defined(DEVICE_QUINLED_DIG_QUAD_V3_WIFI_AE_PLUS)
+// Q4 (QUINLED_Q4_GPIO = GPIO4, the LED4 output of this header) is not offered; on AE+ the onboard microphone drives GPIO32.
+    #define HW_INPUT_COUNT 3
+    #define HW_INPUT_1_GPIO QUINLED_Q1_GPIO
+    #define HW_INPUT_1_LABEL "Q1"
+    #define HW_INPUT_2_GPIO QUINLED_Q2_GPIO
+    #define HW_INPUT_2_LABEL "Q2"
+    #define HW_INPUT_3_GPIO QUINLED_Q3_GPIO
+    #define HW_INPUT_3_LABEL "Q3"
+
+#elif defined(DEVICE_QUINLED_DIG_UNO_V4_WIFI) || defined(DEVICE_QUINLED_DIG_UNO_V4_ETHERNET) || defined(DEVICE_QUINLED_DIG_QUAD_V4_WIFI) || defined(DEVICE_QUINLED_DIG_QUAD_V4_ETHERNET)
+    #define HW_INPUT_COUNT 4
+    #define HW_INPUT_1_GPIO QUINLED_Q1_GPIO
+    #define HW_INPUT_1_LABEL "Q1"
+    #define HW_INPUT_2_GPIO QUINLED_Q2_GPIO
+    #define HW_INPUT_2_LABEL "Q2"
+    #define HW_INPUT_3_GPIO QUINLED_Q3_GPIO
+    #define HW_INPUT_3_LABEL "Q3"
+    #define HW_INPUT_4_GPIO QUINLED_Q4_GPIO
+    #define HW_INPUT_4_LABEL "Q4"
+    // I2C GPIO1/3 share UART0 debug in this firmware; keep them unavailable.
+
+#elif defined(DEVICE_QUINLED_DIG_NEXT_2)
+// Button 2 / GPIO35 has a pull-up on the board. QEXP 1 = GPIO0 is a boot strap: a contact closed at power-up starts the download mode.
+    #define HW_INPUT_COUNT 7
+    #define HW_INPUT_1_GPIO QUINLED_BUTTON2_GPIO
+    #define HW_INPUT_1_LABEL "Button 2"
+    #define HW_INPUT_2_GPIO QUINLED_Q1_GPIO
+    #define HW_INPUT_2_LABEL "QEXP 1"
+    #define HW_INPUT_3_GPIO QUINLED_Q2_GPIO
+    #define HW_INPUT_3_LABEL "QEXP 2"
+    #define HW_INPUT_4_GPIO QUINLED_Q3_GPIO
+    #define HW_INPUT_4_LABEL "QEXP 3"
+    #define HW_INPUT_5_GPIO QUINLED_Q4_GPIO
+    #define HW_INPUT_5_LABEL "QEXP 4"
+    #define HW_INPUT_6_GPIO QUINLED_I2C_SDA_GPIO
+    #define HW_INPUT_6_LABEL "I2C SDA"
+    #define HW_INPUT_7_GPIO QUINLED_I2C_SCL_GPIO
+    #define HW_INPUT_7_LABEL "I2C SCL"
+
+#elif defined(DEVICE_QUINLED_DIG_OCTA_32_8L_WIFI) || defined(DEVICE_QUINLED_DIG_OCTA_32_8L_ETHERNET) || defined(DEVICE_QUINLED_DIG_OCTA_32_8L_V2_WIFI) || defined(DEVICE_QUINLED_DIG_OCTA_32_8L_V2_ETHERNET) || defined(DEVICE_QUINLED_DIG_OCTA_32_8L_V4_WIFI) || defined(DEVICE_QUINLED_DIG_OCTA_32_8L_V4_ETHERNET)
+// Button 1 is PROG_BUTTON_PIN. Do not let BI steal it. Button 2 / GPIO35 needs an external pull-up; I2C SCL shares GPIO13 with
+// LED8 on the V1 / V2 brainboard (QUINLED_I2C_SCL_GPIO, QUINLED_LED_DATA8_GPIO).
+    #define HW_INPUT_COUNT 3
+    #define HW_INPUT_1_GPIO QUINLED_BUTTON2_GPIO
+    #define HW_INPUT_1_LABEL "Button 2"
+    #define HW_INPUT_2_GPIO QUINLED_I2C_SDA_GPIO
+    #define HW_INPUT_2_LABEL "I2C SDA"
+    #define HW_INPUT_3_GPIO QUINLED_I2C_SCL_GPIO
+    #define HW_INPUT_3_LABEL "I2C SCL"
+#endif

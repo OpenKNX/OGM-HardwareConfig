@@ -316,3 +316,20 @@
 #endif
 
 #pragma endregion
+
+// Input-capable extension terminals (raw GPIO, not the LED outputs); labels are the terminal names (ConfigTransfer maps by them).
+// GL-C-620WL: its IO13 is the program button in this header, no input.
+#if defined(DEVICE_GL_C_309WL)
+    // The manufacturer's connector drawing labels the two extension terminals IO12 and IO33.
+    #define HW_INPUT_COUNT 2
+    #define HW_INPUT_1_GPIO 33
+    #define HW_INPUT_1_LABEL "IO33"
+    // IO12 shares the external relay port and must stay LOW during reset.
+    #define HW_INPUT_2_GPIO GLEDOPTO_RELAIS1_GPIO
+    #define HW_INPUT_2_LABEL "IO12"
+#elif defined(DEVICE_GL_C_017WL)
+    // The manufacturer's wiring guide identifies IO13 as an extension terminal.
+    #define HW_INPUT_COUNT 1
+    #define HW_INPUT_1_GPIO GLEDOPTO_RELAIS1_GPIO
+    #define HW_INPUT_1_LABEL "IO13"
+#endif
