@@ -1,0 +1,56 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REFERENCE-Family",
+  "abstract": true,
+  "mcu": "RP2350",
+  "pinNames": {
+    "macroPrefix": "REFHW_",
+    "pins": {
+      "P1": 14,
+      "P2": 15,
+      "P3": 16,
+      "P4": 17
+    }
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "button": {
+      "pin": 2,
+      "mode": "INPUT_PULLUP",
+      "interruptOn": "FALLING",
+      "debounceMs": 0
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "P1",
+      "pins": {
+        "data": {
+          "name": "P1"
+        }
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "P2",
+      "pins": {
+        "data": {
+          "name": "P2"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "$schema": "../../../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REFERENCE-All",
+  "abstract": false,
+  "reference": true,
+  "extends": [
+    "REFERENCE-Family"
+  ],
+  "deviceMacro": "DEVICE_REFERENCE_ALL",
+  "hwId": "0xF000",
+  "name": "OpenKNX Reference All Fields",
+  "hardwareName": "REFERENCE-ALL V00.01",
+  "thirdParty": false,
+  "vendor": "OpenKNX",
+  "category": "other",
+  "platform": "REG2",
+  "formFactor": {
+    "type": "other"
+  },
+  "mcu": "RP2350",
+  "network": [
+    "knx-tp",
+    "wlan"
+  ],
+  "power": [
+    "bus",
+    "usb"
+  ],
+  "status": "planned",
+  "availability": [
+    "opensource"
+  ],
+  "description": "Referenzdatei: nutzt jedes Feld und jeden Komponententyp des Schemas.\nKein reales Gerät.",
+  "translations": {
+    "en": {
+      "name": "OpenKNX Reference All Fields",
+      "description": "Reference file that uses every field and component type of the schema. Not a real device."
+    }
+  },
+  "links": {
+    "source": "https://example.org/reference/source",
+    "forum": "https://example.org/reference/forum",
+    "hardware": "https://example.org/reference/hardware",
+    "wiki": "https://example.org/reference/wiki"
+  },
+  "info": {
+    "text": "Referenzgerät für das Schema der Geräte-Registry: alle Felder und Komponententypen, keine reale Hardware.",
+    "text2": "Zweiter Teil der Gerätekarte, direkt darunter.",
+    "url": "https://example.org/reference",
+    "logo": "HardwareConfig/OpenKNX/logo.png"
+  },
+  "levelShifter": "SN74LV8T245",
+  "memory": {
+    "flashMB": 4,
+    "psramMB": 8
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    },
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "serial",
+      "index": 0,
+      "color": "Red"
+    },
+    "button": {
+      "pin": 2,
+      "mode": "INPUT_PULLUP",
+      "interruptOn": "FALLING",
+      "debounceMs": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 3,
+    "savePower": {
+      "pin": 7,
+      "offLevel": "LOW",
+      "onLevel": "HIGH"
+    }
+  },
+  "ledPalette": {
+    "GREEN": [
+      0,
+      35,
+      0
+    ],
+    "YELLOW": [
+      40,
+      30,
+      0
+    ]
+  },
+  "pinNames": {
+    "macroPrefix": "REFHW_",
+    "pins": {
+      "P1": 14,
+      "P2": 15,
+      "P3": 16,
+      "P4": 17
+    }
+  },
+  "infoLed": {
+    "pin": 8,
+    "activeOn": "HIGH"
+  },
+  "components": [
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "P3",
+      "pins": {
+        "data": {
+          "name": "P3"
+        }
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "P4",
+      "pins": {
+        "data": {
+          "name": "P4"
+        }
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "IO18 (Relais)",
+      "pins": {
+        "data": 18
+      },
+      "sharedWith": [
+        "relay-1"
+      ]
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "Relais",
+      "pins": {
+        "coil": 18
+      },
+      "props": {
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "label": "grün",
+      "led": {
+        "kind": "serial",
+        "index": 1,
+        "color": {
+          "palette": "GREEN"
+        }
+      },
+      "props": {
+        "defaultFunction": 3,
+        "brightness": 40
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "label": "Front",
+      "led": {
+        "kind": "gpio",
+        "pin": {
+          "expander": "front-io",
+          "pin": 3
+        },
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "front-leds",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 9,
+        "power": 10
+      },
+      "props": {
+        "count": 4,
+        "enable": true,
+        "calibration": [
+          50,
+          35,
+          63
+        ],
+        "pulseMin": 50
+      }
+    },
+    {
+      "id": "onboard-rgb",
+      "type": "neopixel-led",
+      "pins": {
+        "data": 11,
+        "power": 12
+      },
+      "props": {
+        "count": 1,
+        "ledType": "NEO_GRB",
+        "order": "NEO_GRB",
+        "activeOn": "HIGH",
+        "speedHz": 800000
+      }
+    },
+    {
+      "id": "wifi-led",
+      "type": "wifi-led",
+      "pins": {
+        "led": {
+          "symbol": "LED_BUILTIN"
+        }
+      }
+    },
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 19
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "user-button",
+      "type": "button",
+      "n": 2,
+      "pins": {
+        "input": 20
+      },
+      "props": {
+        "function": "other"
+      },
+      "macros": {
+        "REFHW_BUTTON2_PIN": "pins.input"
+      }
+    },
+    {
+      "id": "inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 21,
+        "2": 22,
+        "pulse": 23
+      },
+      "props": {
+        "onLevel": "LOW"
+      },
+      "macros": {
+        "REFHW_BI1_PIN": "pins.1"
+      }
+    },
+    {
+      "id": "i2c-front",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 24,
+        "scl": 25
+      },
+      "sharedWith": [
+        "app"
+      ],
+      "props": {
+        "instance": "openknxScheduledWire",
+        "clockHz": 400000,
+        "scheduler": true,
+        "devices": [
+          {
+            "id": "display",
+            "type": "display",
+            "address": "0x3C",
+            "props": {
+              "width": 128,
+              "height": 64,
+              "instance": "openknxScheduledWire"
+            }
+          },
+          {
+            "id": "rtc",
+            "type": "rtc",
+            "chip": "DS3231",
+            "address": "0x68",
+            "props": {
+              "eepromAddress": "0x57",
+              "eepromSize": "0x1000",
+              "instance": "i2c1"
+            },
+            "macros": {
+              "REFHW_RTC_EEPROM_ADDRESS": "props.eepromAddress",
+              "REFHW_RTC_SDA": "@i2c-front.pins.sda"
+            }
+          },
+          {
+            "id": "front-io",
+            "type": "gpio-expander",
+            "chip": "PCA9557",
+            "address": "0x18",
+            "props": {
+              "interrupt": "0xFF",
+              "clockHz": 400000,
+              "pinNames": {
+                "LEFT": 0,
+                "LED_R": 1,
+                "LED_G": 2,
+                "LED3": 3
+              },
+              "pinNamesMacroPrefix": "REFHW_FRONT_",
+              "pinListMacro": "OPENKNX_PCA9557_PINS",
+              "instance": "openknxScheduledWire"
+            }
+          },
+          {
+            "id": "relay-io",
+            "type": "gpio-expander",
+            "chip": "TCA6408",
+            "address": "0x20",
+            "standard": false,
+            "macros": {
+              "REFHW_TCA_ADDR": "address",
+              "REFHW_TCA_CHIP": "chip"
+            }
+          },
+          {
+            "id": "power-meter",
+            "type": "power-meter",
+            "chip": "ADE7953",
+            "address": "0x38",
+            "pins": {
+              "irq": 26
+            },
+            "macros": {
+              "REFHW_PM_IRQ_GPIO": "pins.irq"
+            }
+          },
+          {
+            "id": "led-driver",
+            "type": "led-driver",
+            "chip": "PCA9632",
+            "address": "0x60",
+            "macros": {
+              "REFHW_RGBLED_ADDRESS": "address"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "spi-app",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 27,
+        "mosi": 28,
+        "miso": 29
+      },
+      "props": {
+        "instance": "SPI1",
+        "devices": [
+          {
+            "id": "eth",
+            "type": "ethernet-spi",
+            "chip": "W5500",
+            "pins": {
+              "cs": 30,
+              "int": 31,
+              "rst": 32
+            }
+          },
+          {
+            "id": "sd",
+            "type": "sdcard",
+            "pins": {
+              "cs": 33,
+              "cd": 34
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "app",
+      "type": "connector",
+      "label": "Application connector",
+      "shared": true,
+      "pins": {
+        "1": 24,
+        "2": 25,
+        "3": 27,
+        "4": 28
+      },
+      "macros": {
+        "REFHW_APP_PIN1": "pins.1",
+        "REFHW_APP_PIN2": "pins.2",
+        "REFHW_APP_PIN3": "pins.3",
+        "REFHW_APP_PIN4": "pins.4"
+      }
+    },
+    {
+      "id": "eth-rmii",
+      "type": "ethernet-rmii",
+      "pins": {
+        "MDC": 35,
+        "MDIO": 36,
+        "POWER": 37,
+        "CLK": 38,
+        "TXD0": 39,
+        "TXD1": 40,
+        "TX_EN": 41,
+        "RXD0": 42,
+        "RXD1": 43,
+        "CRS_DV": 44
+      },
+      "props": {
+        "phy": "ETH_PHY_LAN8720",
+        "addr": 0,
+        "clockMode": "ETH_CLOCK_GPIO0_IN"
+      },
+      "macros": {
+        "REFHW_ETH_TXD0_GPIO": "pins.TXD0"
+      }
+    },
+    {
+      "id": "knx-line-2",
+      "type": "knx-tp-line",
+      "n": 2,
+      "pins": {
+        "rx": 5,
+        "tx": 4,
+        "saveInterrupt": 6
+      },
+      "props": {
+        "uart": 1
+      }
+    },
+    {
+      "id": "sled-1",
+      "type": "status-led",
+      "n": 1,
+      "props": {
+        "ledId": "10"
+      }
+    },
+    {
+      "id": "sled-2",
+      "type": "status-led",
+      "n": 2,
+      "props": {
+        "ledId": "11"
+      }
+    },
+    {
+      "id": "ntc",
+      "type": "temperature-sensor",
+      "pins": {
+        "adc": 45
+      },
+      "props": {
+        "deviceTemperature": true
+      },
+      "macros": {
+        "REFHW_NTC_GPIO": "pins.adc"
+      }
+    },
+    {
+      "id": "revision",
+      "type": "revision-id",
+      "pins": {
+        "ID1": 46,
+        "ID2": 47
+      },
+      "macros": {
+        "REFHW_REVISION_ID1_PIN": "pins.ID1",
+        "REFHW_REVISION_ID2_PIN": "pins.ID2"
+      }
+    },
+    {
+      "id": "vendor-sensor",
+      "type": "x-vendor-sensor",
+      "label": "Type unknown to the generator",
+      "pins": {
+        "DATA": 13
+      },
+      "standard": false,
+      "macros": {
+        "REFHW_VENDOR_SENSOR_GPIO": "pins.DATA"
+      }
+    }
+  ],
+  "overridable": [
+    "PROG_BUTTON_PIN"
+  ],
+  "defines": {
+    "REFHW_FEATURE_FLAG": null,
+    "REFHW_VARIANT": "2"
+  },
+  "options": [
+    {
+      "flag": "OKNXHW_REFERENCE_APP_BUTTON",
+      "text": "Applikationsboard mit Taster am Front-Expander",
+      "defines": {
+        "REFHW_APP_BUTTON": null
+      },
+      "components": [
+        {
+          "id": "app-button",
+          "type": "button",
+          "label": "App-Taster",
+          "pins": {
+            "input": {
+              "expander": "front-io",
+              "pin": 4
+            }
+          },
+          "props": {
+            "function": "other"
+          },
+          "macros": {
+            "REFHW_APP_BUTTON_PIN": "pins.input"
+          }
+        }
+      ],
+      "source": "Referenz, kein echtes Board"
+    }
+  ],
+  "code": {
+    "file": "HardwareConfig/Code/REFERENCE-All.h",
+    "provides": [
+      "DEVICE_INIT"
+    ]
+  },
+  "source": "Referenzdatei, kein echtes Gerät",
+  "nmae": "x"
+}

@@ -1,0 +1,2280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/devices/schema.json",
+  "$comment": "Konzept und Autor: Erkan Çolak. Feld -> Makro: mapping.md; Regeln und CI-Prüfungen: rules.md; einfach erklärt: GERAETEDATEI.md.",
+  "title": "OpenKNX Gerätedatei",
+  "description": "Eine Datei je Gerät (devices/<id>.json) oder je gemeinsamem Teil (families/<id>.json mit abstract: true). Sie enthält nur Fakten der Hardware; Code (LED_INIT(), DEVICE_INIT() mit Sonderlogik) steht in der C-Datei aus code. Der Board-Header wird daraus erzeugt, jedes Makro steht in mapping.md. Regeln für Erweiterungen: rules.md. Einfach erklärt: GERAETEDATEI.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id"
+  ],
+  "properties": {
+    "$schema": {
+      "title": "Schema-Pfad",
+      "description": "Pfad zu diesem Schema; damit prüft ein Editor die Datei beim Tippen.",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "title": "Schema-Version",
+      "description": "Version des Schemas, für die die Datei geschrieben ist (Hauptversion.Unterversion). Jede Datei 1.x bleibt gültig; entfernt oder geändert wird nur mit einer neuen Hauptversion.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$",
+      "examples": [
+        "1.0"
+      ]
+    },
+    "id": {
+      "title": "Kurzname (= Dateiname)",
+      "description": "Kurzname des Geräts (DEVICE_ID), zugleich der Dateiname ohne .json. Familien haben eine eigene id, keine DEVICE_ID.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "examples": [
+        "REG1-SA-4xSELV",
+        "QuinLED-Dig-Uno-V3-Ethernet"
+      ]
+    },
+    "abstract": {
+      "title": "Familie (nur zum Übernehmen)",
+      "description": "true = Familie oder MCU-Modul: wird nur über extends übernommen, erzeugt keinen eigenen Geräteblock und braucht keine hwId.",
+      "type": "boolean",
+      "default": false
+    },
+    "reference": {
+      "title": "Referenzdatei",
+      "description": "true = Referenz- oder Testdatei, kein echtes Gerät; hwId dann im Bereich 0xF000-0xFFFF.",
+      "type": "boolean",
+      "default": false
+    },
+    "extends": {
+      "title": "Übernimmt von (Familie)",
+      "description": "Familien, deren Inhalt zuerst übernommen wird, in dieser Reihenfolge (spätere gewinnen, die eigene Datei zuletzt). Objekte werden Feld für Feld zusammengeführt, Bauteile und Bus-Geräte über ihre id (Einträge ohne id kommen dazu), andere Listen ersetzt. Nicht übernommen werden id, abstract, reference, $schema und source.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "uniqueItems": true
+    },
+    "deviceMacro": {
+      "title": "Build-Schalter des Geräts",
+      "description": "Build-Schalter des Geräts (-D<deviceMacro> in der platformio.ini); der erzeugte Block steht in #ifdef <deviceMacro>. Meist DEVICE_ + id in Großbuchstaben, es gibt Ausnahmen.",
+      "$ref": "#/$defs/macroName"
+    },
+    "hwId": {
+      "title": "Hardware-ID",
+      "description": "Hardware-ID (DEVICE_HW_ID), 16 Bit, Schema 0xHUVV: H = Hauptgruppe (0x1 OpenKNX, 0x2 Drittanbieter, 0x3 Community, 0xF Referenz), U = Untergruppe (Plattform bzw. Hersteller), VV = Variante. Einmalig, wird nie wiederverwendet.",
+      "type": "string",
+      "pattern": "^0x[0-9A-F]{4}$",
+      "examples": [
+        "0x1005",
+        "0x2111"
+      ]
+    },
+    "name": {
+      "title": "Gerätename",
+      "description": "Gerätename (DEVICE_NAME), so wie er in ETS, Konsole und Wiki erscheint.",
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "OpenKNX REG1 Schaltaktor 4xSELV",
+        "QuinLED Dig-Uno V3 (Ethernet)"
+      ]
+    },
+    "hardwareName": {
+      "title": "Hardware-Name",
+      "description": "Eigener Hardware-Name (HARDWARE_NAME), den manche Hersteller setzen.",
+      "type": "string",
+      "minLength": 1
+    },
+    "thirdParty": {
+      "title": "Drittanbieter-Hardware",
+      "description": "Drittanbieter-Hardware ohne OpenKNX-Support (DEVICE_THIRD_PARTY). Genau in Hauptgruppe 0x2 gesetzt.",
+      "type": "boolean",
+      "default": false
+    },
+    "vendor": {
+      "title": "Hersteller",
+      "description": "Hersteller, zugleich Anzeigename im Katalog. Neue Hersteller kommen per PR ins Schema.",
+      "enum": [
+        "OpenKNX"
+      ]
+    },
+    "category": {
+      "title": "Kategorie",
+      "description": "Gruppe der Wiki-Geräteübersicht: universal, gateway, sensor, actuator, binary-input, control, other. Ein altes Gerät ist keine Kategorie, sondern status deprecated.",
+      "enum": [
+        "universal",
+        "gateway",
+        "sensor",
+        "actuator",
+        "binary-input",
+        "control",
+        "other"
+      ]
+    },
+    "platform": {
+      "title": "Plattform",
+      "description": "OpenKNX-Plattform (REG1, REG2, UP1, XIAO), falls das Gerät dazu gehört.",
+      "enum": [
+        "REG1",
+        "REG2",
+        "UP1",
+        "XIAO"
+      ]
+    },
+    "formFactor": {
+      "title": "Bauform",
+      "description": "Bauform: reg = Reiheneinbau (Hutschiene), up = Unterputz, ap = Aufputz, other. units = Teilungseinheiten (nur reg), frame = mit Tragring im Schalterprogramm (nur up).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "title": "Art",
+          "description": "reg = Hutschiene, up = Unterputz, ap = Aufputz, other = sonstiges.",
+          "enum": [
+            "reg",
+            "up",
+            "ap",
+            "other"
+          ]
+        },
+        "units": {
+          "title": "Teilungseinheiten",
+          "description": "Breite in Teilungseinheiten; nur bei reg.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame": {
+          "title": "Mit Tragring",
+          "description": "true = mit Tragring auf der Dose (Schalterprogramm), false = in der Dose; nur bei up.",
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "reg"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "units"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "units"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "up"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "frame"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "frame"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mcu": {
+      "title": "Prozessor",
+      "description": "Prozessor des Geräts. Danach prüfen Editor und CI, ob ein Pin auf diesem Chip existiert und als Ausgang taugt (devices/mcu-pins.json).",
+      "enum": [
+        "RP2040",
+        "RP2350",
+        "ESP32",
+        "ESP32-S3",
+        "ESP32-C3",
+        "ESP32-C5",
+        "ESP32-C6"
+      ]
+    },
+    "network": {
+      "title": "Netzwerk-Anschluss",
+      "description": "Anschlüsse ans Gebäudenetz, mindestens einer: knx-tp, knx-rf, lan, wlan, spe. KNX/IP ist ein Firmware-Merkmal und braucht lan oder wlan.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "knx-tp",
+          "knx-rf",
+          "lan",
+          "wlan",
+          "spe"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "power": {
+      "title": "Versorgung",
+      "description": "Jede Versorgung, die das Gerät allein betreiben kann: bus, dc, ac, poe, usb.",
+      "type": "array",
+      "items": {
+        "enum": [
+          "bus",
+          "dc",
+          "ac",
+          "poe",
+          "usb"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "status": {
+      "title": "Reifegrad",
+      "description": "Reifegrad der Hardware (nicht der Applikationen): planned, alpha, beta, stable, deprecated. Ein entferntes Gerät bleibt als deprecated stehen und behält seine hwId.",
+      "enum": [
+        "planned",
+        "alpha",
+        "beta",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "availability": {
+      "title": "Erhältlich als",
+      "description": "Wie man das Gerät bekommt, mindestens eins: opensource (Konstruktionsdaten), kit (Bausatz), pcb (Leerplatine).",
+      "type": "array",
+      "items": {
+        "enum": [
+          "opensource",
+          "kit",
+          "pcb"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "description": {
+      "title": "Beschreibung (Wiki)",
+      "description": "Katalogtext auf Deutsch für Wiki und Toolbox, höchstens 400 Zeichen und 4 Zeilen.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,3}$",
+      "examples": [
+        "KNX-TP1 Reiheneinbaugerät für 35 mm Hutschiene.\n4 bistabile Relais für SELV-Stromkreise"
+      ]
+    },
+    "translations": {
+      "title": "Übersetzungen",
+      "description": "Name und Beschreibung in anderen Sprachen: { \"<Sprachcode ISO 639-1>\": { \"name\", \"description\" } }; nicht \"de\".",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z]{2}$",
+        "not": {
+          "const": "de"
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "name": {
+            "title": "Gerätename",
+            "description": "Gerätename in dieser Sprache.",
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "title": "Beschreibung (Wiki)",
+            "description": "Katalogtext in dieser Sprache.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400,
+            "pattern": "^[^\\n]*(\\n[^\\n]*){0,3}$"
+          }
+        }
+      }
+    },
+    "links": {
+      "title": "Links",
+      "description": "Links für den Katalog: source (Bezugsquelle), forum (Thread), hardware (Repo, Schaltplan), wiki (nur wenn nicht https://device.openknx.de/<id>).",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "source": {
+          "title": "Bezugsquelle",
+          "description": "Wo man das Gerät kaufen oder bestellen kann.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "forum": {
+          "title": "Forum",
+          "description": "Thread im knx-user-forum.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "hardware": {
+          "title": "Hardware (Repo, Schaltplan)",
+          "description": "Repository oder Schaltplan der Hardware.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "wiki": {
+          "title": "Wiki",
+          "description": "Wiki-Seite, nur wenn sie nicht https://device.openknx.de/<id> ist.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        }
+      }
+    },
+    "info": {
+      "title": "Gerätekarte in ETS",
+      "description": "Gerätekarte auf der Seite „Gerät“ der Applikation in ETS: Text, zweiter Text, Link für den QR-Code, Hersteller-Logo.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "description": "Text der Gerätekarte (HW_INFO_TEXT), höchstens 255 Zeichen.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "examples": [
+            "4 Relais für SELV-Stromkreise, Sensoranschluss UART/I2C"
+          ]
+        },
+        "text2": {
+          "title": "Zweiter Text",
+          "description": "Zweiter Text direkt darunter (HW_INFO_TEXT2), höchstens 255 Zeichen.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "url": {
+          "title": "Link (QR-Code)",
+          "description": "Link, der als QR-Code auf der Gerätekarte steht (HW_INFO_URL).",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "examples": [
+            "https://github.com/OpenKNX/OpenKNX-REG1"
+          ]
+        },
+        "logo": {
+          "title": "Hersteller-Logo",
+          "description": "Hersteller-Logo der Gerätekarte (HW_INFO_LOGO): PNG, Pfad wie bei #include, z. B. HardwareConfig/Others/Gledopto/logo.png. Ohne Logo: OpenKNX-Logo, bei Drittanbietern der Stempel.",
+          "type": "string",
+          "pattern": "^HardwareConfig/[A-Za-z0-9_./-]+\\.png$",
+          "examples": [
+            "HardwareConfig/Others/Gledopto/logo.png"
+          ]
+        }
+      }
+    },
+    "levelShifter": {
+      "title": "Pegelwandler der LED-Datenleitungen",
+      "description": "Pegelwandler der LED-Datenleitungen (HW_LEVELSHIFTER). none = keiner, es wird nichts geschrieben.",
+      "enum": [
+        "none",
+        "TXS0108E",
+        "SN74HCT125",
+        "SN74AHCT125",
+        "SN74LV8T245"
+      ]
+    },
+    "memory": {
+      "title": "Speicher",
+      "description": "Speicher des Boards in MB.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "flashMB": {
+          "title": "Flash in MB",
+          "description": "Flash in MB (DEVICE_FLASH_SIZE_MB); ein Build-Flag darf ihn überschreiben.",
+          "type": "integer",
+          "minimum": 1,
+          "examples": [
+            2,
+            4,
+            16
+          ]
+        },
+        "psramMB": {
+          "title": "PSRAM in MB",
+          "description": "PSRAM in MB (neues Makro DEVICE_PSRAM_SIZE_MB); 0 = keins.",
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "debugSerial": {
+      "title": "Debug-Schnittstelle",
+      "description": "Vorgabe der Debug-Schnittstelle (SERIAL_DEBUG); ein Build-Flag darf sie überschreiben.",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+      "examples": [
+        "Serial"
+      ]
+    },
+    "knx": {
+      "title": "KNX-Anschluss",
+      "description": "KNX-Anschluss der Firmware: TP-Baustein (tp) und Vorgabe für KNX/IP (ip).",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "tp": {
+          "title": "KNX TP",
+          "description": "KNX-TP-Baustein (Linie 1) an einem UART.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "uart",
+            "rx",
+            "tx"
+          ],
+          "properties": {
+            "serial": {
+              "title": "Serielle Schnittstelle",
+              "description": "Serielle Schnittstelle (KNX_SERIAL), Vorgabe in OGM-Common: Serial1.",
+              "type": "string",
+              "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "uart": {
+              "title": "UART-Nummer",
+              "description": "Nummer des UART (KNX_UART_NUM).",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "rx": {
+              "title": "RX-Pin",
+              "description": "RX-Pin des UART (KNX_UART_RX_PIN).",
+              "$ref": "#/$defs/pinRef"
+            },
+            "tx": {
+              "title": "TX-Pin",
+              "description": "TX-Pin des UART (KNX_UART_TX_PIN).",
+              "$ref": "#/$defs/pinRef"
+            }
+          }
+        },
+        "ip": {
+          "title": "KNX/IP",
+          "description": "KNX/IP: Schnittstelle, wenn der Build weder KNX_IP_LAN noch KNX_IP_WIFI setzt.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "default"
+          ],
+          "properties": {
+            "default": {
+              "title": "Vorgabe",
+              "description": "lan oder wifi: wird zu KNX_IP_LAN bzw. KNX_IP_WIFI, wenn der Build keins setzt.",
+              "enum": [
+                "lan",
+                "wifi"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "prog": {
+      "title": "Programmier-LED und -Taster",
+      "description": "Programmier-LED und Programmiertaster.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "led": {
+          "title": "Programmier-LED",
+          "description": "Programmier-LED: an einem Pin (kind gpio) oder in der LED-Kette (kind serial).",
+          "allOf": [
+            {
+              "$ref": "#/$defs/ledRef"
+            },
+            {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "gpio",
+                    "serial"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "button": {
+          "title": "Taster",
+          "description": "Programmiertaster (PROG_BUTTON_PIN) mit Pin-Modus, Flanke und Entprellzeit.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pin"
+          ],
+          "properties": {
+            "pin": {
+              "title": "Pin",
+              "description": "Pin des Tasters.",
+              "$ref": "#/$defs/pinRef"
+            },
+            "mode": {
+              "title": "Pin-Modus",
+              "description": "Pin-Modus (PROG_BUTTON_PIN_MODE): INPUT, INPUT_PULLUP, INPUT_PULLDOWN.",
+              "enum": [
+                "INPUT",
+                "INPUT_PULLUP",
+                "INPUT_PULLDOWN"
+              ]
+            },
+            "interruptOn": {
+              "title": "Auslösende Flanke",
+              "description": "Flanke, die den Tastendruck meldet (PROG_BUTTON_PIN_INTERRUPT_ON).",
+              "enum": [
+                "FALLING",
+                "RISING",
+                "CHANGE"
+              ]
+            },
+            "debounceMs": {
+              "title": "Entprellzeit in ms",
+              "description": "Entprellzeit in ms (OPENKNX_BUTTON_DEBOUNCE); 0 = Hardware entprellt.",
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "powerFail": {
+      "title": "Spannungsausfall",
+      "description": "Spannungsausfall: Eingang, der den Ausfall meldet (saveInterrupt), und Pin, der die Versorgung des Boards schaltet (savePower).",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "saveInterrupt": {
+          "title": "Eingang Spannungsausfall",
+          "description": "Eingang, der Bus- oder Versorgungsausfall meldet (SAVE_INTERRUPT_PIN).",
+          "$ref": "#/$defs/pinRef"
+        },
+        "savePower": {
+          "title": "Versorgung schalten",
+          "description": "Pin, der die Versorgung des Boards schaltet (SAVE_POWER_PIN), mit dem Pegel für aus und an.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pin",
+            "offLevel",
+            "onLevel"
+          ],
+          "properties": {
+            "pin": {
+              "title": "Pin",
+              "description": "Pin, der die Versorgung schaltet.",
+              "$ref": "#/$defs/pinRef"
+            },
+            "offLevel": {
+              "$ref": "#/$defs/level"
+            },
+            "onLevel": {
+              "$ref": "#/$defs/level"
+            }
+          }
+        }
+      }
+    },
+    "ledPalette": {
+      "title": "LED-Farben",
+      "description": "Farben der seriellen LEDs dieses Boards (OPENKNX_SERIALLED_COLOR_<NAME>), je Name r, g, b.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Z][A-Z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/rgb"
+      }
+    },
+    "pinNames": {
+      "title": "Pin-Namen",
+      "description": "Benannte Pins eines MCU-Moduls oder Boards (z. B. XIAO D0..D10). Bauteile nutzen sie mit {\"name\": \"D1\"}. Mit macroPrefix wird jeder Name auch als <macroPrefix><Name> geschrieben.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pins"
+      ],
+      "properties": {
+        "macroPrefix": {
+          "title": "Makro-Vorsilbe",
+          "description": "Vorsilbe der Pin-Makros, z. B. OKNXHW_OPENKNXIAO_ ergibt OKNXHW_OPENKNXIAO_D1.",
+          "$ref": "#/$defs/macroName"
+        },
+        "pins": {
+          "title": "Pins",
+          "description": "Name -> GPIO, z. B. \"D1\": 27.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/gpio"
+          }
+        }
+      }
+    },
+    "infoLed": {
+      "deprecated": true,
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pin"
+      ],
+      "properties": {
+        "pin": {
+          "title": "Pin",
+          "description": "Pin der LED.",
+          "$ref": "#/$defs/pinRef"
+        },
+        "activeOn": {
+          "title": "Aktiv bei",
+          "description": "Pegel, bei dem die LED leuchtet.",
+          "$ref": "#/$defs/level"
+        }
+      },
+      "title": "Info-LED (veraltet)",
+      "description": "Veraltet: alte Form für Info-LED 1 (INFO_LED_PIN). Bis Schema 2.0 noch erzeugt; besser ein Bauteil info-led mit n 1."
+    },
+    "components": {
+      "title": "Bauteile",
+      "description": "Alle weiteren Teile des Boards, je Teil ein Eintrag: Port, Relais, Info-LED, weitere LED, LED-Kette, Taster, Eingänge, Busse mit ihren Geräten, Ethernet, Sensoren. Bekannte Arten (type) haben einen festen Vertrag (mapping.md); eine neue Art schreibt nur ihre macros.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "defines": {
+      "title": "Weitere Makros",
+      "description": "Weitere Makros ohne eigenes Feld: Name -> Wert (Text, wörtlich geschrieben) oder null (Schalter ohne Wert). Die CI listet jede Nutzung, damit daraus später ein Feld wird.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "$ref": "#/$defs/macroName"
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "examples": [
+        {
+          "REFHW_FEATURE_FLAG": null,
+          "REFHW_VARIANT": "2"
+        }
+      ]
+    },
+    "overridable": {
+      "title": "Durch Build-Flag änderbar",
+      "description": "Makros, die ein Build-Flag überschreiben darf; sie werden in #ifndef <Makro> geschrieben. Ein Eintrag ist ein Name, oder {\"macro\", \"with\"}: dann stehen die Makros aus with mit im Block und gelten nur, wenn der Build das erste Makro nicht setzt (heute z. B. PROG_LED_PIN mit PROG_LED_PIN_ACTIVE_ON).",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/macroName"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "macro",
+              "with"
+            ],
+            "properties": {
+              "macro": {
+                "title": "Makro",
+                "description": "Makro, das ein Build-Flag überschreiben darf.",
+                "$ref": "#/$defs/macroName"
+              },
+              "with": {
+                "title": "Zusammen mit",
+                "description": "Makros, die nur mit der Vorgabe von macro geschrieben werden (je in eigenem #ifndef).",
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "#/$defs/macroName"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "examples": [
+        [
+          "PROG_BUTTON_PIN",
+          {
+            "macro": "PROG_LED_PIN",
+            "with": [
+              "PROG_LED_PIN_ACTIVE_ON"
+            ]
+          }
+        ]
+      ]
+    },
+    "options": {
+      "title": "Optionen je Build-Flag",
+      "description": "Teile, die nur mit einem Build-Flag gelten: Bestückungsoption (z. B. Applikationsboard, externer Flash); ein Modul mit anderen Pins ist ein eigenes Gerät. defines dürfen Werte des Geräts ersetzen: der Generator schreibt den Grundwert dann in #ifndef <flag>, den Wert der Option in #else. Bauteile einer Option schreiben nur eigene Makros.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "flag",
+          "text"
+        ],
+        "properties": {
+          "flag": {
+            "title": "Build-Flag der Option",
+            "description": "Build-Flag, das die Option einschaltet.",
+            "$ref": "#/$defs/macroName",
+            "examples": [
+              "OKNXHW_REG1_APP_GW_RF2G4"
+            ]
+          },
+          "text": {
+            "title": "Text",
+            "description": "Was die Option ist, in einem Satz.",
+            "type": "string",
+            "minLength": 1,
+            "examples": [
+              "Applikationsboard Funk 2,4 GHz"
+            ]
+          },
+          "defines": {
+            "title": "Weitere Makros",
+            "description": "Makros, die nur mit der Option gelten; ein Name, den das Gerät auch schreibt, ersetzt dessen Wert, solange das Flag gesetzt ist (z. B. DEVICE_FLASH_SIZE_MB, Pin-Namen).",
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "$ref": "#/$defs/macroName"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "components": {
+            "title": "Bauteile der Option",
+            "description": "Bauteile, die nur mit der Option gelten. Jedes hat eine eigene id und standard: false: es schreibt nur seine macros, keine Ports, Relais, LEDs oder Sammel-Makros. Eine andere Bestückung dieser Teile ist ein eigenes Gerät mit eigener hwId.",
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/component"
+                },
+                {
+                  "required": [
+                    "id",
+                    "standard"
+                  ],
+                  "properties": {
+                    "standard": {
+                      "const": false
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "source": {
+            "title": "Quelle",
+            "description": "Quelle der Angaben (Schaltplan, Datenblatt, Link).",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "code": {
+      "title": "C-Datei für Code",
+      "description": "C-Datei für das, was Code ist und kein Fakt: LED-Auswahl beim Start, Startsequenzen, Schutzblöcke wie #ifndef LED_INIT, #error. Der erzeugte Header bindet sie am Ende des Geräteblocks ein. Sie darf alle Makros definieren, die der Generator für dieses Gerät nicht schreibt. Mehrere Geräte dürfen eine C-Datei teilen. Die meisten Geräte brauchen keine.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "provides"
+      ],
+      "properties": {
+        "file": {
+          "title": "Datei",
+          "description": "Pfad der C-Datei wie bei #include, unter HardwareConfig/Code/ (Name nach Gerät, z. B. <id>.h, oder nach der gemeinsamen Baugruppe).",
+          "type": "string",
+          "pattern": "^HardwareConfig/Code/[A-Za-z0-9_.-]+\\.h$",
+          "examples": [
+            "HardwareConfig/Code/ADAFRUIT-ESP32-FEATHER-V2.h",
+            "HardwareConfig/Code/REG1-Front-Auto.h"
+          ]
+        },
+        "provides": {
+          "title": "Liefert die Makros",
+          "description": "Funktionsartige Makros, die die C-Datei definiert (z. B. LED_INIT, DEVICE_INIT). Diese erzeugt der Generator dann nicht selbst; die CI prüft, dass die Datei genau diese funktionsartigen Makros liefert.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/macroName"
+          },
+          "examples": [
+            [
+              "LED_INIT",
+              "DEVICE_INIT"
+            ]
+          ]
+        }
+      }
+    },
+    "source": {
+      "title": "Quelle",
+      "description": "Quelle der Angaben des Geräts (Schaltplan, Datenblatt, Hersteller-Pinbelegung, Link).",
+      "type": "string",
+      "minLength": 1,
+      "examples": [
+        "Schaltplan V1.2",
+        "https://github.com/OpenKNX/OpenKNX-REG1"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "description": "Ein echtes Gerät braucht Build-Schalter, id, Namen und hwId.",
+      "if": {
+        "not": {
+          "properties": {
+            "abstract": {
+              "title": "Familie (nur zum Übernehmen)",
+              "const": true
+            }
+          },
+          "required": [
+            "abstract"
+          ]
+        }
+      },
+      "then": {
+        "required": [
+          "deviceMacro",
+          "hwId",
+          "name"
+        ]
+      }
+    },
+    {
+      "description": "Referenzdateien nutzen die hwId 0xF000-0xFFFF, echte Geräte nie.",
+      "if": {
+        "properties": {
+          "reference": {
+            "title": "Referenzdatei",
+            "const": true
+          }
+        },
+        "required": [
+          "reference"
+        ]
+      },
+      "then": {
+        "properties": {
+          "hwId": {
+            "title": "Hardware-ID",
+            "description": "Referenzdateien nutzen 0xF000-0xFFFF.",
+            "pattern": "^0xF[0-9A-F]{3}$",
+            "examples": [
+              "0xF000",
+              "0xF001"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "hwId": {
+            "not": {
+              "pattern": "^0xF"
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Ein Gerät im Katalog (mit category) braucht alle Katalogfelder.",
+      "dependentRequired": {
+        "category": [
+          "vendor",
+          "formFactor",
+          "mcu",
+          "network",
+          "power",
+          "status",
+          "availability"
+        ]
+      }
+    },
+    {
+      "description": "Eine Familie (abstract) hat keine eigene Identität und keinen Katalogeintrag.",
+      "if": {
+        "properties": {
+          "abstract": {
+            "const": true
+          }
+        },
+        "required": [
+          "abstract"
+        ]
+      },
+      "then": {
+        "properties": {
+          "hwId": false,
+          "deviceMacro": false,
+          "category": false,
+          "name": false
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "macroName": {
+      "description": "Name wie ein C-Makro: Buchstaben, Ziffern, _.",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+    },
+    "level": {
+      "description": "Pegel: HIGH oder LOW.",
+      "enum": [
+        "HIGH",
+        "LOW"
+      ]
+    },
+    "gpio": {
+      "description": "GPIO des Prozessors, 0..254; -1 = nicht angeschlossen.",
+      "type": "integer",
+      "minimum": -1,
+      "maximum": 254
+    },
+    "rgb": {
+      "description": "Farbe als r, g, b, je 0..255.",
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "color": {
+      "description": "Farbe: Name (Red, Green ...) oder ein Eintrag aus ledPalette.",
+      "oneOf": [
+        {
+          "enum": [
+            "Red",
+            "Green",
+            "Blue",
+            "White",
+            "Yellow",
+            "Orange",
+            "Purple",
+            "Cyan",
+            "Magenta"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "palette"
+          ],
+          "properties": {
+            "palette": {
+              "description": "Name aus ledPalette; wird zu OPENKNX_SERIALLED_COLOR_<Name>.",
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+          }
+        }
+      ]
+    },
+    "pinRef": {
+      "description": "Ein Pin: GPIO-Nummer, benannter Pin {\"name\": \"D1\"}, Pin an einem Expander {\"expander\": \"<id>\", \"pin\": 3} oder Symbol des Cores {\"symbol\": \"LED_BUILTIN\"}.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/gpio"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "title": "Pin-Name",
+              "description": "Name aus pinNames, z. B. D1.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_]+$",
+              "examples": [
+                "D1",
+                "A0"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "expander",
+            "pin"
+          ],
+          "properties": {
+            "expander": {
+              "type": "string",
+              "title": "Expander",
+              "description": "id des GPIO-Expanders (Bus-Gerät gpio-expander)."
+            },
+            "pin": {
+              "title": "Pin am Expander",
+              "description": "Pin am Expander, ab 0.",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "symbol"
+          ],
+          "properties": {
+            "symbol": {
+              "$ref": "#/$defs/macroName",
+              "title": "Symbol",
+              "description": "Symbol des Arduino-Cores, z. B. LED_BUILTIN.",
+              "examples": [
+                "LED_BUILTIN"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ledRef": {
+      "title": "LED",
+      "description": "Eine LED. kind wählt die Art: gpio (pin, activeOn, dimmable), rgb (r, g, b, activeOn, color) oder serial (index, color).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "title": "Art der LED",
+          "description": "Art der LED: gpio = an einem Pin (OpenKNX::Led::GPIO), rgb = RGB-LED an drei Pins (GPIO_RGB), serial = in der LED-Kette (Serial). Danach richten sich die übrigen Felder.",
+          "enum": [
+            "gpio",
+            "rgb",
+            "serial"
+          ]
+        },
+        "pin": {
+          "title": "Pin",
+          "description": "Pin der LED (nur kind gpio).",
+          "$ref": "#/$defs/pinRef"
+        },
+        "r": {
+          "title": "Pin Rot",
+          "description": "Pin der roten LED (nur kind rgb).",
+          "$ref": "#/$defs/pinRef"
+        },
+        "g": {
+          "title": "Pin Grün",
+          "description": "Pin der grünen LED (nur kind rgb).",
+          "$ref": "#/$defs/pinRef"
+        },
+        "b": {
+          "title": "Pin Blau",
+          "description": "Pin der blauen LED (nur kind rgb).",
+          "$ref": "#/$defs/pinRef"
+        },
+        "activeOn": {
+          "title": "Aktiv bei",
+          "description": "Pegel, bei dem die LED leuchtet (gpio und rgb: Pflicht).",
+          "$ref": "#/$defs/level"
+        },
+        "dimmable": {
+          "title": "Dimmbar",
+          "description": "Nur gpio: false = nur ein/aus, nicht gedimmt.",
+          "type": "boolean",
+          "default": true
+        },
+        "index": {
+          "title": "Position in der LED-Kette",
+          "description": "Position in der LED-Kette, ab 0 (nur kind serial).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "color": {
+          "title": "Farbe",
+          "description": "Farbe (rgb: Vorgabe-Farbe; serial: Pflicht).",
+          "$ref": "#/$defs/color"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "gpio"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "pin",
+              "activeOn"
+            ],
+            "properties": {
+              "r": false,
+              "g": false,
+              "b": false,
+              "index": false,
+              "color": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rgb"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "r",
+              "g",
+              "b",
+              "activeOn"
+            ],
+            "properties": {
+              "pin": false,
+              "index": false,
+              "dimmable": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "serial"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "index",
+              "color"
+            ],
+            "properties": {
+              "pin": false,
+              "r": false,
+              "g": false,
+              "b": false,
+              "activeOn": false,
+              "dimmable": false
+            }
+          }
+        }
+      ]
+    },
+    "macros": {
+      "description": "Weitere Makronamen -> Quelle des Werts (pins.<Rolle>, props.<Schlüssel>, address, chip; mit @<id>. aus einem anderen Bauteil).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/macroName"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(@[a-z0-9][a-z0-9-]*\\.)?((pins|props)\\.[A-Za-z0-9_]+|address|chip)$"
+      }
+    },
+    "busDevice": {
+      "description": "Ein Gerät an einem I2C- oder SPI-Bus.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "title": "Kurzname (= Dateiname)",
+          "description": "Eindeutige id im Gerät; nötig für Verweise mit @id und für Expander-Pins.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "examples": [
+            "display",
+            "front-io",
+            "rtc"
+          ]
+        },
+        "type": {
+          "title": "Art",
+          "description": "Art des Bus-Geräts. Mit Vertrag: display, rtc, gpio-expander, ethernet-spi, sdcard, power-meter. Andere Arten schreiben nur ihre macros.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "examples": [
+            "display",
+            "rtc",
+            "gpio-expander",
+            "ethernet-spi",
+            "sdcard"
+          ]
+        },
+        "chip": {
+          "title": "Chip",
+          "description": "Chip-Bezeichnung, z. B. PCA9557, DS3231.",
+          "type": "string",
+          "minLength": 1
+        },
+        "address": {
+          "title": "I2C-Adresse",
+          "description": "I2C-Adresse als Hex, z. B. 0x3C.",
+          "type": "string",
+          "pattern": "^0x[0-9A-F]{2}$",
+          "examples": [
+            "0x18",
+            "0x3C"
+          ]
+        },
+        "pins": {
+          "title": "Pins",
+          "description": "Weitere Pins des Bus-Geräts (Interrupt, Reset, Chip-Select ...): Rolle -> Pin.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/pinRef"
+          }
+        },
+        "props": {
+          "title": "Einstellungen",
+          "description": "Einstellungen des Bus-Geräts; welche, steht im Vertrag seiner Art.",
+          "type": "object"
+        },
+        "standard": {
+          "title": "Standard-Makros schreiben",
+          "description": "false = nur die eigenen macros schreiben, nicht die Standard-Makros der Art.",
+          "type": "boolean",
+          "default": true
+        },
+        "macros": {
+          "title": "Eigene Makros",
+          "description": "Weitere Makronamen (Hersteller- oder alte Namen) -> Quelle des Werts: pins.<Rolle>, props.<Schlüssel>, address oder chip, mit @<id>. auch aus einem anderen Bauteil.",
+          "$ref": "#/$defs/macros"
+        },
+        "source": {
+          "title": "Quelle",
+          "description": "Quelle der Angaben (Schaltplan, Datenblatt).",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "display"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag display: Display am I2C. Pflicht: address, props.width, props.height. Schreibt OKNXHW_DEVICE_DISPLAY_*.",
+            "required": [
+              "address",
+              "props"
+            ],
+            "properties": {
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "required": [
+                  "width",
+                  "height"
+                ],
+                "properties": {
+                  "width": {
+                    "description": "Breite in Pixeln.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "description": "Höhe in Pixeln.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "instance": {
+                    "title": "Bus-Instanz",
+                    "description": "I2C-Instanz in der Firmware, z. B. Wire1.",
+                    "type": "string",
+                    "examples": [
+                      "Wire1",
+                      "SPI1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "rtc"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag rtc: Echtzeituhr, optional mit EEPROM. Pflicht: address. Schreibt OKNXHW_DEVICE_RTC_*.",
+            "required": [
+              "address"
+            ],
+            "properties": {
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "properties": {
+                  "eepromAddress": {
+                    "description": "I2C-Adresse des EEPROM neben der Uhr.",
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$"
+                  },
+                  "eepromSize": {
+                    "description": "Größe dieses EEPROM.",
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]+$"
+                  },
+                  "instance": {
+                    "title": "Bus-Instanz",
+                    "description": "I2C-Instanz in der Firmware, z. B. Wire1.",
+                    "type": "string",
+                    "examples": [
+                      "Wire1",
+                      "SPI1"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "gpio-expander"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag gpio-expander: GPIO-Expander. Pflicht: chip, address. Schreibt OPENKNX_GPIO_*; seine Pins werden als {expander, pin} angegeben.",
+            "required": [
+              "chip",
+              "address"
+            ],
+            "properties": {
+              "chip": {
+                "title": "Chip",
+                "description": "Chip des Expanders; wird zu OPENKNX_GPIO_T_<Chip>.",
+                "enum": [
+                  "PCA9557",
+                  "PCA9554",
+                  "TCA6408",
+                  "TCA9555"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "properties": {
+                  "interrupt": {
+                    "description": "Interrupt-Pin (Eintrag in OPENKNX_GPIO_INTS); 0xFF = keiner.",
+                    "type": "string",
+                    "pattern": "^0x[0-9A-F]{2}$|^[0-9]+$"
+                  },
+                  "clockHz": {
+                    "title": "Takt in Hz",
+                    "description": "I2C-Takt in Hz.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "instance": {
+                    "title": "Bus-Instanz",
+                    "description": "I2C-Instanz in der Firmware, z. B. Wire1.",
+                    "type": "string",
+                    "examples": [
+                      "Wire1",
+                      "SPI1"
+                    ]
+                  },
+                  "pinNames": {
+                    "title": "Pin-Namen",
+                    "description": "Name -> Pin am Expander; wird zu <pinNamesMacroPrefix><Name>.",
+                    "type": "object",
+                    "propertyNames": {
+                      "pattern": "^[A-Za-z0-9_]+$"
+                    },
+                    "additionalProperties": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "pinNamesMacroPrefix": {
+                    "description": "Vorsilbe der Makros für die Pin-Namen.",
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                  },
+                  "pinListMacro": {
+                    "description": "Makro, das alle Pins des Expanders aufzählt (dazu <Makro>_COUNT).",
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "ethernet-spi"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag ethernet-spi: Ethernet-Chip am SPI (W5500 ...). Schreibt ETH_SPI_INTERFACE, PIN_ETH_*.",
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Pins des Ethernet-Chips: cs, int, rst.",
+                "required": [
+                  "cs"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "sdcard"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag sdcard: SD-Karte am SPI. Schreibt SDCARD_SPI_INTERFACE, PIN_SDCARD_*.",
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Pins der SD-Karte: cs, optional cd (Karte erkannt).",
+                "required": [
+                  "cs"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "component": {
+      "description": "Ein Bauteil des Boards.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "title": "Kurzname (= Dateiname)",
+          "description": "Eindeutige id im zusammengeführten Gerät; nötig für extends (gleiche id = ersetzt), sharedWith, Expander-Pins, Verweise mit @ und die Prüfung „Nummer verschoben“.",
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "examples": [
+            "port-1",
+            "info-1",
+            "relay-1"
+          ]
+        },
+        "type": {
+          "title": "Art",
+          "description": "Art des Bauteils. Mit festem Vertrag: port, relay, info-led, user-led, serial-led-chain, neopixel-led, wifi-led, button, binary-inputs, i2c-bus, spi-bus, ethernet-rmii, knx-tp-line, status-led, power-meter, temperature-sensor. Eine andere Art ist erlaubt: ihre Pins werden geprüft, sie schreibt nur ihre macros.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "examples": [
+            "port",
+            "relay",
+            "info-led",
+            "user-led",
+            "serial-led-chain",
+            "button",
+            "binary-inputs",
+            "i2c-bus",
+            "spi-bus"
+          ]
+        },
+        "n": {
+          "title": "Nummer",
+          "description": "Nummer des Bauteils innerhalb seiner Art (Port 1, Relais 2, Info-LED 3 ...). Bleibt nach der Veröffentlichung fest: ETS speichert n - 1.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "label": {
+          "title": "Text in ETS",
+          "description": "Text in ETS für dieses Bauteil (z. B. Name des Ports oder Relais).",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "IO16 (LED 1)",
+            "Relais"
+          ]
+        },
+        "pins": {
+          "title": "Pins",
+          "description": "Rolle -> Pin, z. B. \"data\": 16. Welche Rollen eine Art braucht, steht in ihrem Vertrag.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/pinRef"
+          }
+        },
+        "led": {
+          "title": "LED",
+          "description": "Die LED selbst (nur info-led und user-led): Art (kind) und ihre Pins oder ihre Position in der LED-Kette.",
+          "$ref": "#/$defs/ledRef"
+        },
+        "props": {
+          "title": "Einstellungen",
+          "description": "Einstellungen des Bauteils; welche, steht im Vertrag seiner Art.",
+          "type": "object"
+        },
+        "shared": {
+          "title": "Pins geteilt",
+          "description": "true = Pins dürfen sich mit anderen geteilten Bauteilen überschneiden (z. B. eine Klemme, die mehrere Funktionen hat).",
+          "type": "boolean",
+          "default": false
+        },
+        "sharedWith": {
+          "title": "Pins geteilt mit",
+          "description": "ids anderer Bauteile (oder prog.led, prog.button, knx.tp, powerFail), mit denen sich die Pins überschneiden dürfen.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "standard": {
+          "title": "Standard-Makros schreiben",
+          "description": "false = nur die eigenen macros schreiben, nicht die Standard-Makros der Art.",
+          "type": "boolean",
+          "default": true
+        },
+        "macros": {
+          "title": "Eigene Makros",
+          "description": "Weitere Makronamen (Hersteller- oder alte Namen) -> Quelle des Werts: pins.<Rolle>, props.<Schlüssel>, mit @<id>. auch aus einem anderen Bauteil. So bleiben die heutigen Namen erhalten.",
+          "$ref": "#/$defs/macros"
+        },
+        "source": {
+          "title": "Quelle",
+          "description": "Quelle der Angaben dieses Bauteils (Schaltplan, Datenblatt, Hersteller-Pinbelegung, Link).",
+          "type": "string",
+          "minLength": 1,
+          "examples": [
+            "Schaltplan REG1-SA-4xSELV V1, Blatt 2",
+            "https://quinled.info/pre-assembled-quinled-dig-uno/"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "port"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag port: Anschluss des Boards für Streifen, Relais oder Signal. Pflicht: n, label, pins.data. Schreibt HW_PORT_COUNT, HW_PORT_<n>_GPIO, HW_PORT_<n>_LABEL.",
+            "required": [
+              "n",
+              "label",
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag port: Anschluss des Boards für Streifen, Relais oder Signal (HW_PORT_<n>_GPIO, HW_PORT_<n>_LABEL); pins.data ist der GPIO.",
+                "required": [
+                  "data"
+                ]
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "relay"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag relay: fest verdrahtetes Relais. Pflicht: n (höchstens 8), label, pins.coil. Schreibt HW_RELAY_COUNT, HW_RELAY_<n>_GPIO, _LABEL, _ACTIVE_ON.",
+            "required": [
+              "n",
+              "label",
+              "pins"
+            ],
+            "properties": {
+              "n": {
+                "title": "Nummer",
+                "maximum": 8
+              },
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag relay: fest verdrahtetes Relais (HW_RELAY_<n>_GPIO, _LABEL, _ACTIVE_ON); pins.coil ist der GPIO, n höchstens 8.",
+                "required": [
+                  "coil"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "activeOn": {
+                    "title": "Aktiv bei",
+                    "description": "Pegel, bei dem das Relais anzieht.",
+                    "$ref": "#/$defs/level"
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "info-led"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag info-led: Info-LED 1..3. Pflicht: n, led (kind gpio oder serial). Schreibt INFO<n>_LED_PIN, _ACTIVE_ON bzw. _COLOR, _LABEL, OPENKNX_INFOLED<n>_DEFAULT, INFO<n>_LED_BRIGHTNESS.",
+            "required": [
+              "n",
+              "led"
+            ],
+            "properties": {
+              "n": {
+                "maximum": 3
+              },
+              "label": {
+                "maxLength": 20
+              },
+              "pins": false,
+              "led": {
+                "description": "Vertrag info-led: Info-LED 1..3 (INFO<n>_LED_PIN ...), Art gpio oder serial.",
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "gpio",
+                      "serial"
+                    ]
+                  }
+                }
+              },
+              "props": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "defaultFunction": {
+                    "title": "Vorgabe-Funktion",
+                    "description": "Vorgabe-Funktion der LED (OPENKNX_INFOLED<n>_DEFAULT).",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "brightness": {
+                    "title": "Vorgabe-Helligkeit in %",
+                    "description": "Vorgabe-Helligkeit in Prozent, 1-100 (INFO<n>_LED_BRIGHTNESS).",
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "user-led"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag user-led: weitere LED. Pflicht: n, led (kind gpio, rgb oder serial). Wird in LED_INIT() mit LED_TYPE_USER + n - 1 angelegt.",
+            "required": [
+              "n",
+              "led"
+            ],
+            "properties": {
+              "pins": false,
+              "props": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "serial-led-chain"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag serial-led-chain: Kette serieller LEDs (WS2812 ...). Pflicht: pins.data; props.count schreibt OPENKNX_SERIALLED_NUM. Schreibt OPENKNX_SERIALLED_*.",
+            "required": [
+              "pins",
+              "props"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag serial-led-chain: Kette serieller LEDs (WS2812 ...) für Status-LEDs (OPENKNX_SERIALLED_*); pins.data, optional pins.power.",
+                "required": [
+                  "data"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "properties": {
+                  "count": {
+                    "title": "Anzahl",
+                    "description": "Anzahl LEDs in der Kette.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "enable": {
+                    "description": "false = Kette nur beschreiben, den Treiber nicht einschalten (kein OPENKNX_SERIALLED_ENABLE).",
+                    "type": "boolean",
+                    "default": true
+                  },
+                  "calibration": {
+                    "$ref": "#/$defs/rgb"
+                  },
+                  "pulseMin": {
+                    "description": "Kleinste Helligkeit des Puls-Effekts (OPENKNX_LEDEFFECT_PULSE_MIN).",
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "neopixel-led"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag neopixel-led: einzelne NeoPixel-Status-LED. Pflicht: pins.data, props.count. Schreibt NEOPIX_LED_*.",
+            "required": [
+              "pins",
+              "props"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag neopixel-led: einzelne NeoPixel-Status-LED (NEOPIX_LED_*).",
+                "required": [
+                  "data"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "required": [
+                  "count"
+                ],
+                "properties": {
+                  "count": {
+                    "title": "Anzahl",
+                    "description": "Anzahl LEDs.",
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "ledType": {
+                    "description": "LED-Typ (NEOPIX_LED_TYPE).",
+                    "type": "string"
+                  },
+                  "order": {
+                    "description": "Farbreihenfolge (NEOPIX_LED_ORDER).",
+                    "type": "string"
+                  },
+                  "activeOn": {
+                    "title": "Aktiv bei",
+                    "description": "Pegel, bei dem die Versorgung an ist.",
+                    "$ref": "#/$defs/level"
+                  },
+                  "speedHz": {
+                    "description": "Takt in Hz (NEOPIX_LED_SPEED).",
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "wifi-led"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag wifi-led: WLAN-Status-LED. Pflicht: pins.led. Schreibt OPENKNX_WIFI_LED_PIN.",
+            "required": [
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag wifi-led: WLAN-Status-LED (OPENKNX_WIFI_LED_PIN); pins.led.",
+                "required": [
+                  "led"
+                ]
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "button"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag button: Taster. Pflicht: pins.input. Mit props.function func: Funktionstaster FUNC<n>_BUTTON_PIN.",
+            "required": [
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag button: Taster; pins.input. Mit props.function func wird er Funktionstaster (FUNC<n>_BUTTON_PIN).",
+                "required": [
+                  "input"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "function": {
+                    "description": "func = Funktionstaster (FUNC<n>_BUTTON_PIN), other = nur seine macros.",
+                    "enum": [
+                      "func",
+                      "other"
+                    ]
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "binary-inputs"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag binary-inputs: Binäreingänge in Reihenfolge 1..N (pins 1..N). Schreibt OPENKNX_BI_GPIO_COUNT, OPENKNX_BI_GPIO_PINS, OPENKNX_BI_ONLEVEL.",
+            "required": [
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag binary-inputs: Binäreingänge des Boards in Reihenfolge 1..N (OPENKNX_BI_GPIO_COUNT, OPENKNX_BI_GPIO_PINS, OPENKNX_BI_ONLEVEL).",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^([1-8]|pulse)$"
+                }
+              },
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "onLevel": {
+                    "$ref": "#/$defs/level"
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "i2c-bus"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag i2c-bus: I2C-Bus. Pflicht: pins.sda, pins.scl. Geräte in props.devices.",
+            "required": [
+              "id",
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag i2c-bus: I2C-Bus (sda, scl) mit seinen Geräten (display, rtc, gpio-expander ...).",
+                "required": [
+                  "sda",
+                  "scl"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "instance": {
+                    "title": "Bus-Instanz",
+                    "description": "Bus-Instanz in der Firmware, z. B. Wire1.",
+                    "type": "string",
+                    "examples": [
+                      "Wire1",
+                      "SPI1"
+                    ]
+                  },
+                  "clockHz": {
+                    "title": "Takt in Hz",
+                    "description": "Bus-Takt in Hz.",
+                    "type": "integer"
+                  },
+                  "scheduler": {
+                    "description": "I2C-Scheduler von OGM-Common nutzen (OPENKNX_I2C_SCHEDULER).",
+                    "type": "boolean"
+                  },
+                  "devices": {
+                    "title": "Geräte am Bus",
+                    "description": "Geräte an diesem Bus.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/busDevice"
+                    }
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "spi-bus"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag spi-bus: SPI-Bus. Pflicht: pins.sck. Geräte in props.devices.",
+            "required": [
+              "id",
+              "pins"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag spi-bus: SPI-Bus (sck, mosi, miso) mit seinen Geräten (ethernet-spi, sdcard ...).",
+                "required": [
+                  "sck"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "instance": {
+                    "title": "Bus-Instanz",
+                    "description": "Bus-Instanz in der Firmware, z. B. SPI1.",
+                    "type": "string",
+                    "examples": [
+                      "Wire1",
+                      "SPI1"
+                    ]
+                  },
+                  "devices": {
+                    "title": "Geräte am Bus",
+                    "description": "Geräte an diesem Bus.",
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/busDevice"
+                    }
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "ethernet-rmii"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag ethernet-rmii: Ethernet-PHY am RMII eines ESP32. Pflicht: pins.MDC, pins.MDIO. Schreibt ETH_PHY_*, ETH_CLK_MODE.",
+            "required": [
+              "pins",
+              "props"
+            ],
+            "properties": {
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag ethernet-rmii: Ethernet-PHY am RMII eines ESP32 (ETH_PHY_*, ETH_CLK_MODE); pins MDC, MDIO, optional POWER.",
+                "required": [
+                  "MDC",
+                  "MDIO"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "type": "object",
+                "required": [
+                  "phy",
+                  "addr",
+                  "clockMode"
+                ],
+                "properties": {
+                  "phy": {
+                    "description": "PHY-Typ (ETH_PHY_TYPE), z. B. ETH_PHY_LAN8720.",
+                    "type": "string",
+                    "pattern": "^ETH_PHY_[A-Z0-9_]+$"
+                  },
+                  "addr": {
+                    "description": "PHY-Adresse (ETH_PHY_ADDR).",
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "clockMode": {
+                    "description": "Taktquelle (ETH_CLK_MODE), z. B. ETH_CLOCK_GPIO0_IN.",
+                    "type": "string",
+                    "pattern": "^ETH_CLOCK_[A-Z0-9_]+$"
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "knx-tp-line"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag knx-tp-line: zweite KNX-TP-Linie (n = 2). Pflicht: pins.rx, pins.tx. Schreibt KNX2_UART_*, SAVE2_INTERRUPT_PIN.",
+            "required": [
+              "n",
+              "pins",
+              "props"
+            ],
+            "properties": {
+              "n": {
+                "title": "Nummer",
+                "minimum": 2,
+                "maximum": 2
+              },
+              "pins": {
+                "title": "Pins",
+                "description": "Vertrag knx-tp-line: zweite KNX-TP-Linie (KNX2_UART_*, SAVE2_INTERRUPT_PIN); pins rx, tx.",
+                "required": [
+                  "rx",
+                  "tx"
+                ]
+              },
+              "props": {
+                "title": "Einstellungen",
+                "required": [
+                  "uart"
+                ]
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "status-led"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag status-led: Status-LED von OpenKNX SLED. Schreibt OPENKNX_SLED_COUNT, OPENKNX_SLED_IDs (Reihenfolge 1..N).",
+            "required": [
+              "n",
+              "props"
+            ],
+            "properties": {
+              "n": {
+                "title": "Nummer",
+                "maximum": 8
+              },
+              "props": {
+                "title": "Einstellungen",
+                "description": "Vertrag status-led: Status-LED von OpenKNX SLED (OPENKNX_SLED_COUNT, OPENKNX_SLED_IDs in Reihenfolge 1..N).",
+                "required": [
+                  "ledId"
+                ]
+              },
+              "led": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "title": "Art",
+                "const": "temperature-sensor"
+              }
+            }
+          },
+          "then": {
+            "description": "Vertrag temperature-sensor: Temperatursensor; props.deviceTemperature true schreibt HW_TEMP_SENSOR.",
+            "properties": {
+              "props": {
+                "title": "Einstellungen",
+                "properties": {
+                  "deviceTemperature": {
+                    "description": "true = dieser Sensor liefert die Gerätetemperatur (HW_TEMP_SENSOR).",
+                    "type": "boolean"
+                  }
+                }
+              },
+              "led": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

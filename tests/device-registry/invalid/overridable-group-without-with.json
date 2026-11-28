@@ -1,0 +1,79 @@
+{
+  "$schema": "../../../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REFERENCE-Leds",
+  "reference": true,
+  "deviceMacro": "DEVICE_REFERENCE_LEDS",
+  "hwId": "0xF001",
+  "name": "OpenKNX Reference LEDs",
+  "mcu": "ESP32-S3",
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 13,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0,
+      "mode": "INPUT_PULLUP",
+      "interruptOn": "FALLING"
+    }
+  },
+  "components": [
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "label": "Status",
+      "led": {
+        "kind": "gpio",
+        "pin": 15,
+        "activeOn": "HIGH",
+        "dimmable": false
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "label": "Kette",
+      "led": {
+        "kind": "serial",
+        "index": 0,
+        "color": "Green"
+      },
+      "props": {
+        "brightness": 50
+      }
+    },
+    {
+      "id": "status-rgb",
+      "type": "user-led",
+      "n": 1,
+      "led": {
+        "kind": "rgb",
+        "r": 16,
+        "g": 17,
+        "b": 18,
+        "activeOn": "LOW",
+        "color": "Blue"
+      }
+    },
+    {
+      "id": "led-chain",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 21
+      },
+      "props": {
+        "count": 1
+      }
+    }
+  ],
+  "overridable": [
+    {
+      "macro": "PROG_LED_PIN"
+    }
+  ],
+  "source": "Referenzdatei, kein echtes Gerät"
+}
