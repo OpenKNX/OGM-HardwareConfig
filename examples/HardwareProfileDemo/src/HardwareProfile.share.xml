@@ -10,7 +10,7 @@
             <Enumeration Text="Nicht gewählt" Value="0" Id="%ENID%" />
             <Enumeration Text="OpenKNX REG1 Basismodul LAN+TP" Value="4129" Id="%ENID%" />
             <Enumeration Text="OpenKNX REG1 Basismodul LAN" Value="4130" Id="%ENID%" />
-            <Enumeration Text="OpenKNX REG2 PiPico2 V1 WiFi Display RTC" Value="4402" Id="%ENID%" />
+            <Enumeration Text="OpenKNX REG2 PiPico2 W V1 Display RTC" Value="4402" Id="%ENID%" />
             <Enumeration Text="OpenKNX UP1 Taster" Value="4611" Id="%ENID%" />
             <Enumeration Text="OpenKNXiao V1 KNeoPix RP2350" Value="4880" Id="%ENID%" />
             <Enumeration Text="OpenKNXiao V1 KNeoPix ESP32S3" Value="4896" Id="%ENID%" />
@@ -323,7 +323,7 @@
                   </ParameterBlock>
                 </when>
                 <when test="4402">
-                  <ParameterSeparator Id="%AID%_PS-nnn" Text="OpenKNX REG2 PiPico2 V1 WiFi Display RTC" UIHint="Headline" />
+                  <ParameterSeparator Id="%AID%_PS-nnn" Text="OpenKNX REG2 PiPico2 W V1 Display RTC" UIHint="Headline" />
                   <ParameterBlock Id="%AID%_PB-nnn" Name="ProfileCard" Inline="true" Layout="Grid">
                     <Rows><Row Id="%AID%_PB-nnn_R-1" Name="Row1" /></Rows>
                     <Columns><Column Id="%AID%_PB-nnn_C-1" Name="Col1" Width="20%" /><Column Id="%AID%_PB-nnn_C-2" Name="Col2" Width="80%" /></Columns>

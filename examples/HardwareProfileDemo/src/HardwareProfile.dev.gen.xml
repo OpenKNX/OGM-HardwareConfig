@@ -31,7 +31,7 @@
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="Boards (16)" UIHint="Headline" />
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1021  OpenKNX REG1 Basismodul LAN+TP (Board-Nummer 3, DEVICE_REG1_LAN_TP_BASE)" />
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1022  OpenKNX REG1 Basismodul LAN (Board-Nummer 4, DEVICE_REG1_LAN_BASE)" />
-                  <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1132  OpenKNX REG2 PiPico2 V1 WiFi Display RTC (Board-Nummer 2, DEVICE_REG2_PIPICO2_W_V1_DD_RTC)" />
+                  <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1132  OpenKNX REG2 PiPico2 W V1 Display RTC (Board-Nummer 2, DEVICE_REG2_PIPICO2_W_V1_DD_RTC)" />
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1203  OpenKNX UP1 Taster (Board-Nummer 5, DEVICE_UP1_TAS_4X)" />
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1310  OpenKNXiao V1 KNeoPix RP2350 (Board-Nummer 0, OKNXHW_OPENKNXIAO_KNEOPIX_RP2350_V1)" />
                   <ParameterSeparator Id="%AID%_PS-nnn" Text="0x1320  OpenKNXiao V1 KNeoPix ESP32S3 (Board-Nummer 1, OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V1)" />

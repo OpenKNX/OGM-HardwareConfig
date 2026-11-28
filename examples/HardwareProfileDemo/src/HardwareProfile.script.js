@@ -18,7 +18,7 @@ var HWP_valueNames = ["Bin\u00E4reing\u00E4nge", "Status-LEDs", "Flash-Speicher"
 var HWP_boards = {
     4129: { name: "OpenKNX REG1 Basismodul LAN+TP", caps: 6, vary: 0, values: [0, 0, 0, 0] },
     4130: { name: "OpenKNX REG1 Basismodul LAN", caps: 4, vary: 0, values: [0, 0, 0, 0] },
-    4402: { name: "OpenKNX REG2 PiPico2 V1 WiFi Display RTC", caps: 58, vary: 0, values: [0, 0, 0, 0] },
+    4402: { name: "OpenKNX REG2 PiPico2 W V1 Display RTC", caps: 58, vary: 0, values: [0, 0, 0, 0] },
     4611: { name: "OpenKNX UP1 Taster", caps: 2, vary: 0, values: [2, 4, 0, 0] },
     4880: { name: "OpenKNXiao V1 KNeoPix RP2350", caps: 2, vary: 0, values: [0, 0, 2, 0] },
     4896: { name: "OpenKNXiao V1 KNeoPix ESP32S3", caps: 258, vary: 0, values: [0, 0, 8, 0] },
@@ -256,7 +256,7 @@ var uctHardware = {
     boards: {
         4129: { slot: 3, name: "OpenKNX REG1 Basismodul LAN+TP", ports: [] },
         4130: { slot: 4, name: "OpenKNX REG1 Basismodul LAN", ports: [] },
-        4402: { slot: 2, name: "OpenKNX REG2 PiPico2 V1 WiFi Display RTC", ports: [] },
+        4402: { slot: 2, name: "OpenKNX REG2 PiPico2 W V1 Display RTC", ports: [] },
         4611: { slot: 5, name: "OpenKNX UP1 Taster", ports: [] },
         4880: { slot: 0, name: "OpenKNXiao V1 KNeoPix RP2350", ports: ["D1", "D2", "D3", "D4", "D5", "D8", "D9", "D10"] },
         4896: { slot: 1, name: "OpenKNXiao V1 KNeoPix ESP32S3", ports: ["D1", "D2", "D3", "D4", "D5", "D8", "D9", "D10"] },
