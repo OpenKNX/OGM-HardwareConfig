@@ -1,0 +1,182 @@
+{
+  "$comment": "Device file -> board header macros, read by generator/Build-DeviceHeaders.ps1 (doc/device-registry/mapping.md is written from this file). Concept and author: Erkan Çolak; template: QMK data driven configuration (data/mappings/info_config.hjson). Order of the entries = order in the header. value: \"path:type\", a|b = fallback, 'x' = fixed text; types string, int, pin, raw, color, list, braces, xpin; flag = macro without value; when = condition; a missing value leaves the line out. Functions over the parts of a type: count(), max(), join(), first(), keys().",
+  "mappingVersion": "1.0",
+  "device": [
+    { "macro": "DEVICE_HW_ID", "value": "hwId:raw" },
+    { "macro": "DEVICE_ID", "value": "id:string" },
+    { "macro": "DEVICE_NAME", "value": "name:string" },
+    { "macro": "HARDWARE_NAME", "value": "hardwareName:string" },
+    { "macro": "DEVICE_THIRD_PARTY", "flag": true, "when": "thirdParty == true" },
+    { "macro": "HW_INFO_TEXT", "value": "info.text:string" },
+    { "macro": "HW_INFO_TEXT2", "value": "info.text2:string" },
+    { "macro": "HW_INFO_URL", "value": "info.url:string" },
+    { "macro": "HW_INFO_LOGO", "value": "info.logo:string" },
+    { "macro": "HW_LEVELSHIFTER", "value": "levelShifter:raw", "prefix": "HW_LEVELSHIFTER_", "when": "levelShifter != none" },
+    { "macro": "DEVICE_FLASH_SIZE_MB", "value": "memory.flashMB:int", "ifndef": true },
+    { "macro": "DEVICE_PSRAM_SIZE_MB", "value": "memory.psramMB:int" },
+    { "macro": "SERIAL_DEBUG", "value": "debugSerial:raw", "ifndef": true },
+    { "map": "pinNames.pins", "macro": "{pinNames.macroPrefix}{key}", "value": "@:pin", "when": "pinNames.macroPrefix != ''" },
+    { "macro": "KNX_SERIAL", "value": "knx.tp.serial:raw" },
+    { "macro": "KNX_UART_NUM", "value": "knx.tp.uart:int" },
+    { "macro": "KNX_UART_RX_PIN", "value": "knx.tp.rx:pin" },
+    { "macro": "KNX_UART_TX_PIN", "value": "knx.tp.tx:pin" },
+    { "special": "knx-ip-default", "path": "knx.ip.default" },
+    { "special": "led", "path": "prog.led", "prefix": "PROG_LED" },
+    { "macro": "PROG_BUTTON_PIN", "value": "prog.button.pin:pin" },
+    { "macro": "PROG_BUTTON_PIN_MODE", "value": "prog.button.mode:raw" },
+    { "macro": "PROG_BUTTON_PIN_INTERRUPT_ON", "value": "prog.button.interruptOn:raw" },
+    { "macro": "OPENKNX_BUTTON_DEBOUNCE", "value": "prog.button.debounceMs:int" },
+    { "macro": "SAVE_INTERRUPT_PIN", "value": "powerFail.saveInterrupt:pin" },
+    { "macro": "SAVE_POWER_PIN", "value": "powerFail.savePower.pin:pin" },
+    { "macro": "SAVE_POWER_PIN_POWER_OFF", "value": "powerFail.savePower.offLevel:raw" },
+    { "macro": "SAVE_POWER_PIN_POWER_ON", "value": "powerFail.savePower.onLevel:raw" },
+    { "map": "ledPalette", "macro": "OPENKNX_SERIALLED_COLOR_{key}", "value": "@:list" },
+    { "special": "info-leds" },
+    { "special": "parts" },
+    { "special": "collect" },
+    { "special": "defines" },
+    { "special": "led-init" },
+    { "special": "options" },
+    { "special": "code" }
+  ],
+  "infoLed": [
+    { "macro": "INFO{n}_LED_LABEL", "value": "label:string" },
+    { "macro": "OPENKNX_INFOLED{n}_DEFAULT", "value": "props.defaultFunction:int" },
+    { "macro": "INFO{n}_LED_BRIGHTNESS", "value": "props.brightness:int" }
+  ],
+  "parts": {
+    "serial-led-chain": [
+      { "macro": "OPENKNX_SERIALLED_ENABLE", "flag": true, "when": "props.enable != false" },
+      { "macro": "OPENKNX_SERIALLED_PIN", "value": "pins.data:pin" },
+      { "macro": "OPENKNX_SERIALLED_NUM", "value": "props.count:int" },
+      { "macro": "OPENKNX_SERIALLED_POWER_PIN", "value": "pins.power:pin" },
+      { "macro": "OPENKNX_LEDCOLOR_CALIBRATION", "value": "props.calibration:braces" },
+      { "macro": "OPENKNX_LEDEFFECT_PULSE_MIN", "value": "props.pulseMin:int" }
+    ],
+    "neopixel-led": [
+      { "macro": "NEOPIX_LED_PIN", "value": "pins.data:pin" },
+      { "macro": "NEOPIX_LED_POWER_PIN", "value": "pins.power:pin" },
+      { "macro": "NEOPIX_LED_COUNT", "value": "props.count:int" },
+      { "macro": "NEOPIX_LED_TYPE", "value": "props.ledType:raw" },
+      { "macro": "NEOPIX_LED_ORDER", "value": "props.order:raw" },
+      { "macro": "NEOPIX_LED_ACTIVE_ON", "value": "props.activeOn:raw" },
+      { "macro": "NEOPIX_LED_SPEED", "value": "props.speedHz:int" }
+    ],
+    "wifi-led": [
+      { "macro": "OPENKNX_WIFI_LED_PIN", "value": "pins.led:pin" }
+    ],
+    "button": [
+      { "macro": "FUNC{n}_BUTTON_PIN", "value": "pins.input:pin", "when": "props.function == func" }
+    ],
+    "binary-inputs": [
+      { "macro": "OPENKNX_BI_GPIO_COUNT", "value": "count(pins.#)" },
+      { "macro": "OPENKNX_BI_GPIO_PINS", "value": "join(pins.#:pin)" },
+      { "macro": "OPENKNX_BI_ONLEVEL", "value": "props.onLevel:raw" },
+      { "macro": "OPENKNX_BI_PULSE", "value": "pins.pulse:pin" }
+    ],
+    "ethernet-rmii": [
+      { "macro": "ETH_PHY_TYPE", "value": "props.phy:raw" },
+      { "macro": "ETH_PHY_ADDR", "value": "props.addr:int" },
+      { "macro": "ETH_PHY_MDC", "value": "pins.MDC:pin" },
+      { "macro": "ETH_PHY_MDIO", "value": "pins.MDIO:pin" },
+      { "macro": "ETH_PHY_POWER", "value": "pins.POWER|'(-1)':pin" },
+      { "macro": "ETH_CLK_MODE", "value": "props.clockMode:raw" }
+    ],
+    "knx-tp-line": [
+      { "macro": "KNX2_UART_NUM", "value": "props.uart:int" },
+      { "macro": "KNX2_UART_RX_PIN", "value": "pins.rx:pin" },
+      { "macro": "KNX2_UART_TX_PIN", "value": "pins.tx:pin" },
+      { "macro": "SAVE2_INTERRUPT_PIN", "value": "pins.saveInterrupt:pin" }
+    ],
+    "temperature-sensor": [
+      { "macro": "HW_TEMP_SENSOR", "flag": true, "when": "props.deviceTemperature == true" }
+    ],
+    "power-meter": [
+      { "macro": "HW_POWER_METER", "flag": true }
+    ],
+    "i2c-bus": [
+      { "macro": "OPENKNX_I2C_SCHEDULER", "flag": true, "when": "props.scheduler == true" }
+    ]
+  },
+  "busDevices": {
+    "display": [
+      { "macro": "OKNXHW_DEVICE_DISPLAY_I2C_INST", "value": "props.instance|bus.props.instance:raw" },
+      { "macro": "OKNXHW_DEVICE_DISPLAY_I2C_SDA", "value": "bus.pins.sda:pin" },
+      { "macro": "OKNXHW_DEVICE_DISPLAY_I2C_SCL", "value": "bus.pins.scl:pin" },
+      { "macro": "OKNXHW_DEVICE_DISPLAY_I2C_ADDRESS", "value": "address:raw" },
+      { "macro": "OKNXHW_DEVICE_DISPLAY_WIDTH", "value": "props.width:int" },
+      { "macro": "OKNXHW_DEVICE_DISPLAY_HEIGHT", "value": "props.height:int" }
+    ],
+    "rtc": [
+      { "macro": "OKNXHW_DEVICE_RTC_I2C_ADDRESS", "value": "address:raw" },
+      { "macro": "OKNXHW_DEVICE_RTC_EEPROM_I2C_ADDRESS", "value": "props.eepromAddress:raw" },
+      { "macro": "OKNXHW_DEVICE_RTC_I2C_SDA", "value": "bus.pins.sda:pin" },
+      { "macro": "OKNXHW_DEVICE_RTC_I2C_SCL", "value": "bus.pins.scl:pin" },
+      { "macro": "OKNXHW_DEVICE_RTC_I2C_INST", "value": "props.instance|bus.props.instance:raw" }
+    ],
+    "gpio-expander": [
+      { "map": "props.pinNames", "macro": "{props.pinNamesMacroPrefix}{key}", "value": "@:xpin" },
+      { "macro": "{props.pinListMacro}_COUNT", "value": "count(props.pinNames)", "when": "props.pinListMacro != ''" },
+      { "macro": "{props.pinListMacro}", "value": "keys(props.pinNames, props.pinNamesMacroPrefix)", "when": "props.pinListMacro != ''" }
+    ],
+    "ethernet-spi": [
+      { "macro": "ETH_SPI_INTERFACE", "value": "props.instance|bus.props.instance:raw" },
+      { "macro": "PIN_ETH_SCK", "value": "bus.pins.sck:pin" },
+      { "macro": "PIN_ETH_MOSI", "value": "bus.pins.mosi:pin" },
+      { "macro": "PIN_ETH_MISO", "value": "bus.pins.miso:pin" },
+      { "macro": "PIN_ETH_SS", "value": "pins.cs:pin" },
+      { "macro": "PIN_ETH_INT", "value": "pins.int:pin" },
+      { "macro": "PIN_ETH_RES", "value": "pins.rst:pin" }
+    ],
+    "sdcard": [
+      { "macro": "SDCARD_SPI_INTERFACE", "value": "props.instance|bus.props.instance:raw" },
+      { "macro": "PIN_SDCARD_SCK", "value": "bus.pins.sck:pin" },
+      { "macro": "PIN_SDCARD_MOSI", "value": "bus.pins.mosi:pin" },
+      { "macro": "PIN_SDCARD_MISO", "value": "bus.pins.miso:pin" },
+      { "macro": "PIN_SDCARD_CS", "value": "pins.cs:pin" },
+      { "macro": "PIN_SDCARD_CD", "value": "pins.cd:pin" }
+    ],
+    "power-meter": [
+      { "macro": "HW_POWER_METER", "flag": true }
+    ]
+  },
+  "collect": [
+    {
+      "busDevice": "gpio-expander",
+      "rules": [
+        { "macro": "OPENKNX_GPIO_NUM", "value": "count()" },
+        { "macro": "OPENKNX_GPIO_TYPES", "value": "join(chip:raw)", "prefix": "OPENKNX_GPIO_T_" },
+        { "macro": "OPENKNX_GPIO_ADDRS", "value": "join(address:raw)" },
+        { "macro": "OPENKNX_GPIO_INTS", "value": "join(props.interrupt|'0xFF':raw)" },
+        { "macro": "OPENKNX_GPIO_WIRE", "value": "first(props.instance|bus.props.instance:raw)" },
+        { "macro": "OPENKNX_GPIO_CLOCK", "value": "first(props.clockHz:int)" },
+        { "macro": "OPENKNX_GPIO_SDA", "value": "first(bus.pins.sda:pin)" },
+        { "macro": "OPENKNX_GPIO_SCL", "value": "first(bus.pins.scl:pin)" }
+      ]
+    },
+    {
+      "part": "port",
+      "rules": [ { "macro": "HW_PORT_COUNT", "value": "max(n)" } ],
+      "each": [
+        { "macro": "HW_PORT_{n}_GPIO", "value": "pins.data:pin" },
+        { "macro": "HW_PORT_{n}_LABEL", "value": "label:string" }
+      ]
+    },
+    {
+      "part": "relay",
+      "rules": [ { "macro": "HW_RELAY_COUNT", "value": "max(n)" } ],
+      "each": [
+        { "macro": "HW_RELAY_{n}_GPIO", "value": "pins.coil:pin" },
+        { "macro": "HW_RELAY_{n}_LABEL", "value": "label:string" },
+        { "macro": "HW_RELAY_{n}_ACTIVE_ON", "value": "props.activeOn:raw" }
+      ]
+    },
+    {
+      "part": "status-led",
+      "rules": [
+        { "macro": "OPENKNX_SLED_COUNT", "value": "count()" },
+        { "macro": "OPENKNX_SLED_IDs", "value": "join(props.ledId:raw)" }
+      ]
+    }
+  ]
+}
