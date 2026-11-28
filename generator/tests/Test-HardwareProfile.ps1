@@ -1066,6 +1066,35 @@ Add-Test "filters-sets" (T "Filters: value set per board (first matching define,
   Assert-True ($f.Contains('%AID%_P-%TT%00702"') -and $f.Contains('%AID%_P-%TT%00701"') -and ([regex]::Matches($t1, '<Enumeration ')).Count -eq 2) (T "parameter numbers must follow the slots of the rules (701 keeps its id with the new list 1 5, 702 new)")
 }
 
+Add-Test "transfer-map" (T "ConfigTransfer: uctHardware in the script with boards, port families of templates, filters and fixes (module digits, not editable)") {
+  $fixes = "<Fixes output=`"src/T.fixes.gen.xml`">$FixLine" +
+    '<Fix name="Tok" capability="Lan" ref="%AID%_UP-%TT%%CC%057_R-%TT%%CC%05701" value="2" />' +
+    '<Fix name="Edit" capability="Lan" ref="%AID%_UP-%TT%00090_R-%TT%0009001" value="5" show="editable" /></Fixes>'
+  $d = Copy-BaseWithFilter "transfer-map" ('<Filters output="src/T.filters.gen.xml">' + $FilterRef + '<Allow board="DEVICE_REG1_LAN_TP_BASE" values="2 4" /></Filter></Filters>' +
+    "`n  " + $fixes + "`n  <Generate template=`"src/P.templ.xml`" output=`"src/P.gen.xml`" />")
+  $tpl = [System.IO.Path]::Combine($d, "src", "P.templ.xml")
+  Write-Text $tpl (@(
+    '@@use @hw/BoardParameter.xml (@{ Part = ''Parameter''; Number = ''%TT%{{D5 (200 + $b.Slot)}}''; Name = ''Ch%C%PortHW{{$b.Slot}}''; Type = ''PortHW{{$b.Slot}}''; Text = ''Port''; Value = ''15''; Offset = ''1''; Transfer = ''ports'' })'
+    '@@use @hw/BoardParameter.xml (@{ Part = ''Parameter''; Number = ''%TT%{{D5 (300 + $b.Slot)}}''; Name = ''Other{{$b.Slot}}''; Type = ''X''; Text = ''X''; Value = ''0''; Offset = ''2'' })'
+  ) -join "`n")
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $s = Read-Text ([System.IO.Path]::Combine($d, "src", "T.script.js"))
+  Assert-True ($s.Contains("var uctHardware = {")) (T "uctHardware missing in the script")
+  $m = $s.Substring($s.IndexOf("var uctHardware = {"))
+  Assert-True ($m.Contains('select: "TST_HardwareSelect",')) (T "selection parameter missing")
+  foreach ($id in @(4129, 4130, 4611)) { Assert-True ($m -match ("`n\s+{0}: \{{ slot: \d+, name: `"[^`"]+`", ports: \[[^\]]*\] \}}" -f $id)) (T "board {0} missing" $id) }
+  Assert-True ($m -match 'names: \{ \d+: "Ch~PortHW\d+", \d+: "Ch~PortHW\d+", \d+: "Ch~PortHW\d+" \}') (T "port family with the channel token as ~ missing")
+  Assert-True (-not $m.Contains("Other")) (T "a parameter family without Transfer must not be listed")
+  Assert-True ($m.Contains('{ carrier: "^Mode$", slots: { 4129: 0 }, values: { 0: [2, 4] } }')) (T "filter: carrier, slot of board 4129, values 2 4 missing")
+  Assert-True ($m.Contains('{ ref: "_P-1401001_R-140100100$", values: { 4129: 1, 4130: 1 } }')) (T "fix with module digits missing")
+  Assert-True (-not $m.Contains("05701")) (T "a fix with tokens must not be listed (its module is unknown, the pattern would match other modules)")
+  Assert-True (-not $m.Contains("00090")) (T "an editable fix is a default, not fixed: it must not be listed")
+  Assert-True (-not ($m -match ',\s*[\]\}]')) (T "trailing comma in uctHardware (ETS runs ES3)")
+  # an unknown kind stops
+  Edit-File $tpl "Transfer = 'ports'" "Transfer = 'gpio'"
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r "Transfer must be 'ports'" (T "stop message")
+}
+
 Add-Test "filters-single" (T "Filters: a set with one value is read-only and assigned") {
   $d = Copy-BaseWithFilter "filters-single" ('<Filters output="src/T.filters.gen.xml">' + $FilterRef + '<Allow board="DEVICE_UP1_TAS_4X" values="3" /></Filter></Filters>')
   $r = Invoke-Generator $d @(); Assert-Exit $r 0

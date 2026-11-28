@@ -281,7 +281,9 @@ function New-ProductOutputs($m, $boards) {
   if ($m.Outputs.ContainsKey("conf")) { Write-OutputActivity (T "build") $m.Outputs["conf"]; $rendered += @{ Output = $m.Outputs["conf"]; Text = (New-ConfXml $m $boards) } }
   if ($m.Outputs.ContainsKey("share")) { Write-OutputActivity (T "build") $m.Outputs["share"]; $rendered += @{ Output = $m.Outputs["share"]; Text = (New-ShareXml $m $boards) } }
   if ($m.Page -and $m.Page.Dev) { Write-OutputActivity (T "build") $m.Page.Dev; $rendered += @{ Output = $m.Page.Dev; Text = (New-DevShareXml $m $boards) } }
-  if ($m.Outputs.ContainsKey("script")) { Write-OutputActivity (T "build") $m.Outputs["script"]; $rendered += @{ Output = $m.Outputs["script"]; Text = (New-ScriptJs $m $boards) } }
+  # the script holds uctHardware with the port families of the templates: its text is made after them, its place stays
+  $scriptOut = $null
+  if ($m.Outputs.ContainsKey("script")) { Write-OutputActivity (T "build") $m.Outputs["script"]; $scriptOut = @{ Output = $m.Outputs["script"]; Text = $null }; $rendered += $scriptOut }
   if ($m.Outputs.ContainsKey("header")) { Write-OutputActivity (T "build") $m.Outputs["header"]; $rendered += @{ Output = $m.Outputs["header"]; Text = (New-Header $m $boards) } }
   if ($m.Conflicts) { Write-OutputActivity (T "build") $m.Conflicts.Output; $rendered += @{ Output = $m.Conflicts.Output; Text = (New-ConflictsXml $m $boards) } }
   if ($m.Fixes) { Write-OutputActivity (T "build") $m.Fixes.Output; $rendered += @{ Output = $m.Fixes.Output; Text = (New-FixesXml $m $boards) } }
@@ -291,6 +293,7 @@ function New-ProductOutputs($m, $boards) {
 
   # templates ("Bausteine"): whole generated files, never a splice into a hand-written file
   $vars = @{ Boards = $boards; M = $m }
+  Reset-TransferFamilies
   foreach ($g in $m.Generates) {
     Write-OutputActivity (T "build") $g.Output
     $vars["P"] = $g.Params
@@ -298,6 +301,7 @@ function New-ProductOutputs($m, $boards) {
     catch { Stop-WithError (T "Template {0}: {1}" $g.Template $_.Exception.Message) }
     $rendered += @{ Output = $g.Output; Text = $text }
   }
+  if ($scriptOut) { $scriptOut.Text = New-ScriptJs $m $boards }
   # <Conflicts>: numbers against the module files next to the parts file (hint); a parts file of an earlier run is reported
   $ownOutputs = @($rendered | ForEach-Object { [System.IO.Path]::GetFullPath($_.Output) })
   if ($m.Conflicts) { Test-ConflictNumbers $m $ownOutputs }

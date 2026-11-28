@@ -7,14 +7,20 @@
 @@#        When         : <when test="HW-ID"> with Body, or a ParameterRefRef (IndentLevel, HelpContext)
 @@#        Calc         : CalcId, CalcName, Function, RLFunction, InAlias, Target (ref Id written), OutAlias
 @@# Where (script block, $_ = board) limits the boards.
-@@params Part! Number! Name Type Text Value Offset Alias HelpContext Body CalcId CalcName Function RLFunction InAlias Target OutAlias Where
+@@# Transfer = 'ports' (Part Parameter): the value is a port of the board (port number - 1); OFM-ConfigTransfer maps it to the
+@@# port with the same label when a transfer string of another board is imported (uctHardware.families in the script).
+@@params Part! Number! Name Type Text Value Offset Alias HelpContext Body CalcId CalcName Function RLFunction InAlias Target OutAlias Where Transfer
 @@default BitOffset = '0'
 @@default IndentLevel = '1'
+@@set $family = $null
+@@if $P.Part -eq 'Parameter' -and $P.Transfer
+@@set $family = Register-TransferFamily $P.Transfer
+@@end
 @@for $b in (Select-TBoards $Boards $P.Where)
 @@set $num = Expand $P.Number
 @@set $Ref = '%AID%_UP-' + $num + '_R-' + $num + '01'
 @@if $P.Part -eq 'Parameter'
-<Parameter Id="%AID%_UP-{{$num}}" Offset="{{Expand $P.Offset}}" BitOffset="{{Expand $P.BitOffset}}" Name="{{Expand $P.Name}}" ParameterType="%AID%_PT-{{Expand $P.Type}}" Text="{{Xml (Expand $P.Text)}}" Value="{{Expand $P.Value}}"/>
+<Parameter Id="%AID%_UP-{{$num}}" Offset="{{Expand $P.Offset}}" BitOffset="{{Expand $P.BitOffset}}" Name="{{Expand $P.Name}}" ParameterType="%AID%_PT-{{Expand $P.Type}}" Text="{{Xml (Expand $P.Text)}}" Value="{{Expand $P.Value}}"/>{{ Add-TransferMember $family (Expand $P.Name) $b.Slot }}
 @@elseif $P.Part -eq 'ParameterRef'
 <ParameterRef Id="{{$Ref}}" RefId="%AID%_UP-{{$num}}" />
 @@elseif $P.Part -eq 'ParameterRefRef'

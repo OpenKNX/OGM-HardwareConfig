@@ -998,7 +998,7 @@ Bausteine in `templates/`:
 | `PortListTypes.xml` | je Board ein ParameterType mit seinen Ports (Wert = Portnummer − 1) | `Name`, `PlaceholderText/Value`, `ExtraText/Value`, `EmptyText`, `EmptyFillerText/Value`, `SizeInBit` |
 | `ValueRangeType.xml` | ParameterType 0..Maximum eines `<Value>` (eine Liste für alle Boards) | `Name`, `Value`, `ZeroText`, `SizeInBit`, `UIHint` |
 | `ValueRangeParameter.xml` | Auswahl 0..n mit n = Wert der **gewählten** Hardware: je vorkommendem n ein Typ und ein Parameter, alle in einer Union auf einem Byte; n = 0 versteckt (`Assign` 0), `Fixed` n schreibgeschützt (`Assign` n), sonst Liste `ZeroText`, 1..n; nicht gewählt: bei `showAll` die längste Liste. Teile `Type`, `Parameter` (der Aufrufer setzt `<Union><Memory/>` darum), `ParameterRef`, `Choose`. Beispiel: Demo `src/hw/Ranges.xml` | `Part`, `Value`, `Name`, `Number` (mit `$n`), `Text`, `ZeroText`, `Default` (Zahl oder `max`), `Fixed` (Skriptblock, `$_` = n), `SelectRef`, `IndentLevel`, `UIHint`, `SizeInBit` |
-| `BoardParameter.xml` | je Board Parameter / ParameterRef / ParameterRefRef / `<when>` / Kopier-Berechnung | `Part`, `Number` und je Teil `Name`, `Type`, `Text`, `Value`, `Offset`, `Alias`, `IndentLevel`, `HelpContext`, `Body`, `CalcId`, `CalcName`, `Function`, `RLFunction`, `InAlias`, `Target`, `OutAlias`, `Where` |
+| `BoardParameter.xml` | je Board Parameter / ParameterRef / ParameterRefRef / `<when>` / Kopier-Berechnung; `Transfer = 'ports'` (Teil `Parameter`, Wert = Portnummer − 1) trägt die Parameter in `uctHardware.families` ein (Konfigurationstransfer, siehe unten) | `Part`, `Number` und je Teil `Name`, `Type`, `Text`, `Value`, `Offset`, `Alias`, `IndentLevel`, `HelpContext`, `Body`, `CalcId`, `CalcName`, `Function`, `RLFunction`, `InAlias`, `Target`, `OutAlias`, `Where`, `Transfer` |
 | `BoardWhens.xml` | je Board `<when test>` mit Inhalt | `Body`, `Test`, `Where` |
 | `JsBoardEntries.js` | JavaScript-Objekteinträge `key: value,  // Kommentar` | `Key`, `Value`, `Comment`, `Indent`, `Where` |
 | `JsBoardInline.js` | eine Zeile `Prefix item, item Suffix` | `Item`, `Prefix`, `Suffix`, `Sep`, `Where` |
@@ -1006,6 +1006,24 @@ Bausteine in `templates/`:
 | `JsBoardPortGpios.js` | GPIO-Nummern der Ports je Board als JavaScript-Array (Index wie `JsBoardPorts.js`), z. B. für eine Konfliktprüfung „manueller GPIO = GPIO eines gewählten Ports“ | `Indent`, `Key` |
 
 Fest eingebaut: `ThirdParty` = `defined(DEVICE_THIRD_PARTY)` im Board-Header, immer Bit 0 der Geräteabfrage (Gerätekarte und `<Notice when="ThirdParty">` brauchen sie); ein Manifest oder Paket darf sie nicht neu definieren.
+
+## Konfigurationstransfer (`uctHardware` im Script)
+
+Das erzeugte Script (`<Output script>`) endet mit dem Objekt `uctHardware`. OFM-ConfigTransfer liest es beim Export
+(Zeile `#hw=0x<HW-ID>`) und beim Import, um einen Transfer-String eines anderen Geräts an das gewählte Gerät anzupassen;
+ohne eine Version von OFM-ConfigTransfer, die es liest, ist es wirkungslos.
+
+| Eintrag | Inhalt | Quelle |
+|---|---|---|
+| `select` | Name des Auswahl-Parameters (`<Präfix>_HardwareSelect`) | Manifest |
+| `boards` | je HW-ID: Slot, Name, Portnamen (Index = Portwert) | Boards, `<Ports>` |
+| `families` | je Port-Parameter einer Vorlage: Name je Slot (Kanal-Token als `~`, wie ConfigTransfer die Namen führt) | `BoardParameter.xml` mit `Transfer = 'ports'` |
+| `filters` | Träger (regulärer Ausdruck über die Namen, Tokens als `.*`), Slot der kürzeren Liste je HW-ID, Werte je Slot | `<Filters>` |
+| `fixes` | Ref (regulärer Ausdruck über die ParameterRef-Id), Wert je HW-ID; nur Refs mit Modulziffern: eine Ref mit Tokens nennt eine Nummer in einem Modul, das der Generator nicht kennt, und träfe dieselbe Nummer in jedem Modul. `show="editable"` ist eine Vorgabe und fehlt | `<Fixes>` |
+
+Der Import überträgt einen Port über den Portnamen, schreibt einen Listenwert auch in die kürzere Liste des Zielgeräts
+(sonst setzt deren Zuweisung den Träger zurück) und setzt bei festgelegten Einstellungen den Wert des Zielgeräts. Das Script
+ist ETS-Inhalt: eine neue Generator-Version mit geänderter Tabelle verlangt eine höhere ApplicationVersion (Versionswache).
 
 ## Feature-Flags (`HardwareProfile.conf.xml`)
 

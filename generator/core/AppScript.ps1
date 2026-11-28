@@ -181,5 +181,7 @@ $swDone
 }
 "@)
   if ($M.Conflicts) { [void]$sb.Append((New-ConflictsJs $M $Boards)) }
+  [void]$sb.AppendLine("")
+  [void]$sb.Append((New-ConfigTransferMapJs $M $Boards))
   return $sb.ToString()
 }
