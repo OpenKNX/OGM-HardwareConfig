@@ -135,7 +135,8 @@ function Invoke-Init {
   Write-Host ""
   Write-Host (T "  Add to {0}:" (($products | ForEach-Object { $_.Name }) -join " and "))
   Write-Host ("    <op:config href=`"{0}`" />" -f $rel.conf)
-  Write-Host ("    <op:define prefix=`"{0}`" ModuleType=`"{1}`" configTransferName=`"Ger$([char]0xE4)t`" share=`"{2}`" />" -f $prefix, $moduleType, $rel.share)
+  # noConfigTransfer: the board selection is no transfer content; transfer strings of other modules name their board (#hw=)
+  Write-Host ("    <op:define prefix=`"{0}`" ModuleType=`"{1}`" noConfigTransfer=`"true`" share=`"{2}`" />" -f $prefix, $moduleType, $rel.share)
   Write-Host (T "  and inside <generate><Dynamic>:")
   Write-Host ("    <op:include href=`"{0}`" xpath=`"//ApplicationProgram/Dynamic/*`" prefix=`"{1}`" />" -f $rel.share, $prefix)
   Write-Host (T "  or, in a product that builds the OpenKNX channel itself, as a page inside that channel:")

@@ -274,6 +274,20 @@ function Test-ProductXmls($M, $Products) {
     $at = "{0}:{1}" -f $x.Name, (Get-LineNumber $x.Text $def.Index)
     if ($def.Value -cnotmatch ('\bprefix\s*=\s*["'']' + $p + '["'']')) { Write-Warn (T "{0}: op:define of the hardware module has another prefix than the manifest ({1})" $at $M.Prefix) }
     if ($def.Value -notmatch '\bModuleType\s*=\s*["'']\s*(\d+)\s*["'']' -or [int]$Matches[1] -ne $M.ModuleType) { Write-Warn (T "{0}: op:define of the hardware module has another ModuleType than the manifest ({1})" $at $M.ModuleType) }
+    # OFM-ConfigTransfer: the board selection (and the developer view) is no transfer content - an import of it would change
+    # the board under settings imported before; the transfer strings of the other modules name their board (#hw=)
+    if ($x.Text.Contains("ConfigTransfer.share.xml")) {
+      $devShare = $null; if ($M.Page -and $M.Page.Dev) { $devShare = [System.IO.Path]::GetFullPath($M.Page.Dev) }
+      foreach ($d in [regex]::Matches($x.Text, '<op:define\b' + $script:XmlAttrs + '>')) {
+        if ($d.Value -notmatch '\bshare\s*=\s*["'']([^"'']+)["'']') { continue }
+        $full = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($dir, ($Matches[1] -replace '\\', '/')))
+        if (-not ([string]::Equals($full, $share, [StringComparison]::OrdinalIgnoreCase) -or ($devShare -and [string]::Equals($full, $devShare, [StringComparison]::OrdinalIgnoreCase)))) { continue }
+        # the producer takes exactly "true" (DefineContent.cs)
+        if ($d.Value -cnotmatch '\bnoConfigTransfer\s*=\s*["'']true["'']') {
+          Write-Warn (T "{0}: op:define of {1} without noConfigTransfer=`"true`" - OFM-ConfigTransfer would offer the board selection as a module" ("{0}:{1}" -f $x.Name, (Get-LineNumber $x.Text $d.Index)) ([System.IO.Path]::GetFileName($full)))
+        }
+      }
+    }
     foreach ($inc in [regex]::Matches($x.Text, '<op:include\b' + $script:XmlAttrs + '>')) {
       # xpath ...ParameterBlock[@Name='Profile']/* (quote ' or &quot;, blanks allowed)
       if ($inc.Value -notmatch "ParameterBlock\[\s*@Name\s*=\s*('|&quot;|`")Profile('|&quot;|`")\s*\]/\*") { continue }

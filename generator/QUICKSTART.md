@@ -105,7 +105,7 @@ Kommentar über dem Beispiel.
 
 ```xml
 <op:config href="HardwareProfile.conf.xml" />
-<op:define prefix="HWP" ModuleType="45" configTransferName="Gerät" share="HardwareProfile.share.xml" />
+<op:define prefix="HWP" ModuleType="45" noConfigTransfer="true" share="HardwareProfile.share.xml" />
 <!-- in <generate><Dynamic>: -->
 <op:include href="HardwareProfile.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="HWP" />
 ```

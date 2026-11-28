@@ -54,7 +54,7 @@ Kurzfassung mit allen Zeilen zum Kopieren: [QUICKSTART.md](QUICKSTART.md).
 4. **In der Applikations-XML** die erzeugten Dateien einbinden und nur noch Feature-Flags benutzen:
    ```xml
    <op:config href="HardwareProfile.conf.xml" />
-   <op:define prefix="HWP" ModuleType="45" configTransferName="Gerät" share="HardwareProfile.share.xml" />
+   <op:define prefix="HWP" ModuleType="45" noConfigTransfer="true" share="HardwareProfile.share.xml" />
    ...
    <choose ParamRefId="%HWP_SelectRef%">
      <when test="%HWP_CAP_Wifi%"> ... nur auf Geräten mit WLAN ... </when>
@@ -65,7 +65,12 @@ Kurzfassung mit allen Zeilen zum Kopieren: [QUICKSTART.md](QUICKSTART.md).
    (z. B. `isSubmoduleOf="NEO"`): dann legt der OpenKNXproducer kein eigenes Kontrollkästchen unter „Module“ an. Allein
    bekommt es dieses Kästchen; „aus“ blendet die Auswahl aus. Was ETS dann für die Auswahl lädt, ist nicht gemessen
    (die Auswahl ist ein Union-Parameter); gedacht ist „aus“ als „nicht gewählt“, also alle GPIO-Rollen aus.
-   Wie jede knxprod mit Modulliste braucht die Applikation ConfigTransfer (UCT).
+   Wie jede knxprod mit Modulliste braucht die Applikation ConfigTransfer (UCT). Das Hardware-Modul (und die
+   Entwickleransicht `<Page dev>`) bekommt `noConfigTransfer="true"`: die Geräteauswahl ist kein Inhalt eines Transfers,
+   ein Import würde sonst das Gerät unter schon importierten Einstellungen wechseln. Fehlt das Attribut, warnt der Generator.
+   Der OpenKNXproducer führt ein Modul mit `noConfigTransfer` auch nicht in der Modulliste: ein eigenständiges
+   Hardware-Modul (ohne `isSubmoduleOf`) verliert seine Zeile unter „Module“, die `ETS_ModuleId` der folgenden Module rücken
+   nach (Firmware und Applikation aus demselben Build; mit `isSubmoduleOf` ändert sich nichts).
 5. **Firmware** (für die Geräteabfrage): `include/HardwareProfileData.h` einbinden und im Modul eine Zeile:
    `if (HardwareProfile::answerQuery(objectIndex, propertyId, resultData, resultLength)) return true;`
    in `processFunctionProperty` (Beispiel: `HardwareProfileModule` der Demo).
@@ -666,7 +671,7 @@ folgt dem Fenster (ETS5 und ETS6), eine eigene Bildkante wäre nie bündig mit d
 
 ```xml
 <op:config href="MyApp.hw.conf.xml" />
-<op:define prefix="XYZHW" ModuleType="45" isSubmoduleOf="XYZ" configTransferName="Gerät" share="MyApp.hw.module.gen.xml" />
+<op:define prefix="XYZHW" ModuleType="45" isSubmoduleOf="XYZ" noConfigTransfer="true" share="MyApp.hw.module.gen.xml" />
 ...
 <!-- im OpenKNX-Kanal, nach "Allgemein"; %XYZHW_PageHelp% gibt es nur mit <Page help>, %XYZHW_PageTextRef% nur mit
      <Page unselectedTitle> (Standard: an); ohne die beiden Attribute Text und TextParameterRefId steht nur der Seitentext im Baum -->

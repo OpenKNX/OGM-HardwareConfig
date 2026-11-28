@@ -895,4 +895,5 @@
   'a fix with tokens must not be listed (its module is unknown, the pattern would match other modules)' = 'ein Fix mit Tokens darf nicht aufgeführt sein (sein Modul ist unbekannt, das Muster träfe andere Module)'
   'an editable fix is a default, not fixed: it must not be listed' = 'ein editierbarer Fix ist eine Vorgabe, nicht fest: er darf nicht aufgeführt sein'
   'trailing comma in uctHardware (ETS runs ES3)' = 'Komma am Ende in uctHardware (ETS nutzt ES3)'
+  '{0}: op:define of {1} without noConfigTransfer="true" - OFM-ConfigTransfer would offer the board selection as a module' = '{0}: op:define von {1} ohne noConfigTransfer="true" - OFM-ConfigTransfer böte die Geräteauswahl als Modul an'
 }
