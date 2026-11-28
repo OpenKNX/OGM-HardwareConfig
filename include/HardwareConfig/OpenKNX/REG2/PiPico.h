@@ -79,29 +79,33 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
   || defined(DEVICE_REG2_PIPICO_V1_DD_RTC) \
   || defined(DEVICE_REG2_PIPICO_V1_DD_METER) \
   || defined(DEVICE_REG2_PIPICO_V1_ETH) \
-  || defined(DEVICE_REG2_PIPICO_V1_ETH_DD) \
-  || defined(DEVICE_REG2_PIPICO_W_V1) \
+  || defined(DEVICE_REG2_PIPICO_V1_ETH_DD)
+    #define PREFIX_ID "REG2-PP-V1"
+    #define PREFIX_NAME "OpenKNX REG2 PiPico V1"
+#elif defined(DEVICE_REG2_PIPICO_W_V1) \
   || defined(DEVICE_REG2_PIPICO_W_V1_DD) \
+  || defined(DEVICE_REG2_PIPICO_W_V1_DD_RTC) \
   || defined(DEVICE_REG2_PIPICO_W_V1_DD_METER) \
   || defined(DEVICE_REG2_PIPICO_W_V1_ETH) \
-  || defined(DEVICE_REG2_PIPICO_W_V1_ETH_DD) \
-  || defined(DEVICE_REG2_PIPICO_W_V1_DD_RTC)
-    #define PREFIX_ID "REG2-PP-V1"               // 12 characters
-    #define PREFIX_NAME "OpenKNX REG2 PiPico V1" // 24 characters
+  || defined(DEVICE_REG2_PIPICO_W_V1_ETH_DD)
+    #define PREFIX_ID "REG2-PPW-V1"
+    #define PREFIX_NAME "OpenKNX REG2 PiPico W V1"
 #elif defined(DEVICE_REG2_PIPICO2_V1) \
   || defined(DEVICE_REG2_PIPICO2_V1_DD) \
   || defined(DEVICE_REG2_PIPICO2_V1_DD_RTC) \
   || defined(DEVICE_REG2_PIPICO2_V1_DD_METER) \
   || defined(DEVICE_REG2_PIPICO2_V1_ETH) \
-  || defined(DEVICE_REG2_PIPICO2_V1_ETH_DD) \
-  || defined(DEVICE_REG2_PIPICO2_W_V1) \
+  || defined(DEVICE_REG2_PIPICO2_V1_ETH_DD)
+    #define PREFIX_ID "REG2-PP2-V1"
+    #define PREFIX_NAME "OpenKNX REG2 PiPico2 V1"
+#elif defined(DEVICE_REG2_PIPICO2_W_V1) \
   || defined(DEVICE_REG2_PIPICO2_W_V1_DD) \
+  || defined(DEVICE_REG2_PIPICO2_W_V1_DD_RTC) \
   || defined(DEVICE_REG2_PIPICO2_W_V1_DD_METER) \
   || defined(DEVICE_REG2_PIPICO2_W_V1_ETH) \
-  || defined(DEVICE_REG2_PIPICO2_W_V1_ETH_DD) \
-  || defined(DEVICE_REG2_PIPICO2_W_V1_DD_RTC)
-    #define PREFIX_ID "REG2-PP2-V1"               // 13 characters
-    #define PREFIX_NAME "OpenKNX REG2 PiPico2 V1" // 25 characters
+  || defined(DEVICE_REG2_PIPICO2_W_V1_ETH_DD)
+    #define PREFIX_ID "REG2-PP2W-V1"
+    #define PREFIX_NAME "OpenKNX REG2 PiPico2 W V1"
 #endif
 
 
@@ -130,8 +134,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico V1 (Device Display, RP2040)
 #if defined(DEVICE_REG2_PIPICO_V1_DD)
     #define DEVICE_HW_ID 0x1101
-    #define DEVICE_ID PREFIX_ID "-DD"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD"
+    #define DEVICE_NAME PREFIX_NAME " Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                 // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -142,8 +146,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 V1 (Device Display, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_V1_DD)
     #define DEVICE_HW_ID 0x1121
-    #define DEVICE_ID PREFIX_ID "-DD"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD"
+    #define DEVICE_NAME PREFIX_NAME " Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                 // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -154,8 +158,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico V1 (Device Display + RTC, RP2040)
 #if defined(DEVICE_REG2_PIPICO_V1_DD_RTC)
     #define DEVICE_HW_ID 0x1102
-    #define DEVICE_ID PREFIX_ID "-DD-RTC"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay RTC" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD-RTC"
+    #define DEVICE_NAME PREFIX_NAME " Display RTC"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231)."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                 // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -167,8 +171,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 V1 (Device Display + RTC, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_V1_DD_RTC)
     #define DEVICE_HW_ID 0x1122
-    #define DEVICE_ID PREFIX_ID "-DD-RTC"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay RTC" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD-RTC"
+    #define DEVICE_NAME PREFIX_NAME " Display RTC"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231)."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                 // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -180,8 +184,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico V1 (Device Display + Meter, RP2040)
 #if defined(DEVICE_REG2_PIPICO_V1_DD_METER)
     #define DEVICE_HW_ID 0x1103
-    #define DEVICE_ID PREFIX_ID "-DD-Meter"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay Meter" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD-Meter"
+    #define DEVICE_NAME PREFIX_NAME " Display Meter"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231), zwei Zähler-Sensoranschlüsse (Rx/Tx) an der Klemmleiste."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                   // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -194,8 +198,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 V1 (Device Display + Meter, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_V1_DD_METER)
     #define DEVICE_HW_ID 0x1123
-    #define DEVICE_ID PREFIX_ID "-DD-Meter"                // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " DeviceDisplay Meter" // 24 + 16 = 40 characters
+    #define DEVICE_ID PREFIX_ID "-DD-Meter"
+    #define DEVICE_NAME PREFIX_NAME " Display Meter"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231), zwei Zähler-Sensoranschlüsse (Rx/Tx) an der Klemmleiste."
     #define OKNXHW_REG2_PIPICO_V1_COMMON                   // Common pins for all REG2-Pi-Pico
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -208,8 +212,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico V1 ETH App (RP2040)
 #if defined(DEVICE_REG2_PIPICO_V1_ETH)
     #define DEVICE_HW_ID 0x1104
-    #define DEVICE_ID PREFIX_ID "-ETH"          // 12 + 4 = 16 characters
-    #define DEVICE_NAME PREFIX_NAME " Ethernet" // 24 + 9 = 33 characters
+    #define DEVICE_ID PREFIX_ID "-ETH"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -221,8 +225,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 V1 ETH App (RP2350)
 #if defined(DEVICE_REG2_PIPICO2_V1_ETH)
     #define DEVICE_HW_ID 0x1124
-    #define DEVICE_ID PREFIX_ID "-ETH"          // 12 + 4 = 16 characters
-    #define DEVICE_NAME PREFIX_NAME " Ethernet" // 24 + 9 = 33 characters
+    #define DEVICE_ID PREFIX_ID "-ETH"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -234,8 +238,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico V1 ETH App (Device Display, RP2040)
 #if defined(DEVICE_REG2_PIPICO_V1_ETH_DD)
     #define DEVICE_HW_ID 0x1105
-    #define DEVICE_ID PREFIX_ID "-ETH"          // 12 + 4 = 16 characters
-    #define DEVICE_NAME PREFIX_NAME " Ethernet" // 24 + 9 = 33 characters
+    #define DEVICE_ID PREFIX_ID "-ETH-DD"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     //#define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -249,8 +253,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 V1 ETH App (Device Display, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_V1_ETH_DD)
     #define DEVICE_HW_ID 0x1125
-    #define DEVICE_ID PREFIX_ID "-ETH"          // 12 + 4 = 16 characters
-    #define DEVICE_NAME PREFIX_NAME " Ethernet" // 24 + 9 = 33 characters
+    #define DEVICE_ID PREFIX_ID "-ETH-DD"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     //#define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -269,8 +273,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico Wi-Fi V1 (RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1)
     #define DEVICE_HW_ID 0x1110
-    #define DEVICE_ID PREFIX_ID "-W"        // 12 + 2 = 14 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
+    #define DEVICE_ID PREFIX_ID
+    #define DEVICE_NAME PREFIX_NAME
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -280,8 +284,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 Wi-Fi V1 (RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1)
     #define DEVICE_HW_ID 0x1130
-    #define DEVICE_ID PREFIX_ID "-W"        // 12 + 2 = 14 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
+    #define DEVICE_ID PREFIX_ID
+    #define DEVICE_NAME PREFIX_NAME
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -291,8 +295,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico Wi-Fi V1 (Device Display, RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1_DD)
     #define DEVICE_HW_ID 0x1111
-    #define DEVICE_ID PREFIX_ID "-W"        // 12 + 2 = 14 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
+    #define DEVICE_ID PREFIX_ID "-DD"
+    #define DEVICE_NAME PREFIX_NAME " Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -303,8 +307,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 Wi-Fi V1 (Device Display, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1_DD)
     #define DEVICE_HW_ID 0x1131
-    #define DEVICE_ID PREFIX_ID "-W"        // 12 + 2 = 14 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
+    #define DEVICE_ID PREFIX_ID "-DD"
+    #define DEVICE_NAME PREFIX_NAME " Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -315,8 +319,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico Wi-Fi V1 (Device Display + RTC, RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1_DD_RTC)
     #define DEVICE_HW_ID 0x1112
-    #define DEVICE_ID PREFIX_ID "-W-DD-RTC"             // 12 + 10 = 22 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Display RTC" // 24 + 14 = 38 characters --> + 22 = 60 characters
+    #define DEVICE_ID PREFIX_ID "-DD-RTC"
+    #define DEVICE_NAME PREFIX_NAME " Display RTC"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231)."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -328,8 +332,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 Wi-Fi V1 (Device Display + RTC, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1_DD_RTC)
     #define DEVICE_HW_ID 0x1132
-    #define DEVICE_ID PREFIX_ID "-W-DD-RTC"             // 12 + 10 = 22 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Display RTC" // 24 + 14 = 38 characters --> + 22 = 60 characters
+    #define DEVICE_ID PREFIX_ID "-DD-RTC"
+    #define DEVICE_NAME PREFIX_NAME " Display RTC"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231)."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -341,8 +345,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico Wi-Fi V1 (Device Display + Meter, RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1_DD_METER)
     #define DEVICE_HW_ID 0x1113
-    #define DEVICE_ID PREFIX_ID "-W-DD-Meter"             // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Display Meter" // 24 + 20 = 44 characters --> + 20 = 64 characters
+    #define DEVICE_ID PREFIX_ID "-DD-Meter"
+    #define DEVICE_NAME PREFIX_NAME " Display Meter"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, zwei Zähler-Sensoranschlüsse (Rx/Tx) an der Klemmleiste."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -354,8 +358,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 Wi-Fi V1 (Device Display + Meter, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1_DD_METER)
     #define DEVICE_HW_ID 0x1133
-    #define DEVICE_ID PREFIX_ID "-W-DD-Meter"             // 12 + 8 = 20 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Display Meter" // 24 + 20 = 44 characters --> + 20 = 64 characters
+    #define DEVICE_ID PREFIX_ID "-DD-Meter"
+    #define DEVICE_NAME PREFIX_NAME " Display Meter"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, zwei Zähler-Sensoranschlüsse (Rx/Tx) an der Klemmleiste."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -367,8 +371,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico WiFi V1 ETH App (RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1_ETH)
     #define DEVICE_HW_ID 0x1114
-    #define DEVICE_ID PREFIX_ID "-W-ETH"             // 12 + 6 = 18 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet" // 24 + 9 = 33 characters --> + 18 = 51 characters
+    #define DEVICE_ID PREFIX_ID "-ETH"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -380,8 +384,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 WiFi V1 ETH App (RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1_ETH)
     #define DEVICE_HW_ID 0x1134
-    #define DEVICE_ID PREFIX_ID "-W-ETH"             // 12 + 6 = 18 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet" // 24 + 9 = 33 characters --> + 18 = 51 characters
+    #define DEVICE_ID PREFIX_ID "-ETH"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -393,8 +397,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico WiFi V1 ETH App (Device Display, RP2040)
 #if defined(DEVICE_REG2_PIPICO_W_V1_ETH_DD)
     #define DEVICE_HW_ID 0x1115
-    #define DEVICE_ID PREFIX_ID "-W-ETH-DD"           // 12 + 12 = 24 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet Display" // 24 + 20 = 44 characters --> + 24 = 68 characters
+    #define DEVICE_ID PREFIX_ID "-ETH-DD"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
@@ -407,8 +411,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico2 WiFi V1 ETH App (Device Display, RP2350)
 #if defined(DEVICE_REG2_PIPICO2_W_V1_ETH_DD)
     #define DEVICE_HW_ID 0x1135
-    #define DEVICE_ID PREFIX_ID "-W-ETH-DD"           // 12 + 12 = 24 characters
-    #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet Display" // 24 + 20 = 44 characters --> + 24 = 68 characters
+    #define DEVICE_ID PREFIX_ID "-ETH-DD"
+    #define DEVICE_NAME PREFIX_NAME " Ethernet Display"
     #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
