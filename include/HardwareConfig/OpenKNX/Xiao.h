@@ -440,11 +440,11 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define OKNXHW_OPENKNXIAO_NEOPIXEL_PWR 23 // Build-In NeoPixel Power Pin
     #define OKNXHW_OPENKNXIAO_NEOPIXEL 22    // Build-In NeoPixel Pin
 
-#elif defined(OKNXHW_OPENKNXIAO_ESP32S3) || defined(OKNXHW_OPENKNXIAO_ESP32S3_PLUS)
-    #if defined(OKNXHW_OPENKNXIAO_ESP32S3) && !defined(OKNXHW_OPENKNXIAO_ESP32S3_PLUS) && !defined(DEVICE_FLASH_SIZE_MB)
-        #define DEVICE_FLASH_SIZE_MB 8 // Seeed XIAO ESP32-S3: 8 MB flash (S3 Plus not set)
+#elif defined(OKNXHW_OPENKNXIAO_ESP32S3)
+    #ifndef DEVICE_FLASH_SIZE_MB
+        #define DEVICE_FLASH_SIZE_MB 8 // Seeed XIAO ESP32-S3: 8 MB flash
     #endif
-    // XIAO ESP32-S3 Plus Pin Definitions
+    // XIAO ESP32-S3 Pin Definitions
     #define OKNXHW_OPENKNXIAO_D0  1 
     #define OKNXHW_OPENKNXIAO_D1  2
     #define OKNXHW_OPENKNXIAO_D2  3
