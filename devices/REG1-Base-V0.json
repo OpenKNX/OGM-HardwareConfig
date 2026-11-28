@@ -1,0 +1,69 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Base-V0",
+  "deviceMacro": "DEVICE_REG1_BASE_V0",
+  "hwId": "0x1002",
+  "name": "OpenKNX REG1 Basismodul V0",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "deprecated",
+  "availability": [
+    "opensource"
+  ],
+  "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+  "links": {
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene (Controller2040 V00.01–V00.89) für Anwendungen mit wenig IO: ein 4-poliger Sensoranschluss (UART/I2C, 3,3 V) auf steckbarer 3,5-mm-Schraubklemme."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 2,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 6
+  },
+  "defines": {
+    "INFO_LED_PIN": "(3)",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "OKNXHW_REG1_CONTROLLER2040": null,
+    "OKNXHW_REG1_SENSOR_SCL_RX_PIN": "(9)",
+    "OKNXHW_REG1_SENSOR_SDA_TX_PIN": "(8)",
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

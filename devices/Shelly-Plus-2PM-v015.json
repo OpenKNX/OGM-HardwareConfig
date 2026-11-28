@@ -1,0 +1,99 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "Shelly-Plus-2PM-v015",
+  "deviceMacro": "DEVICE_SHELLY_PLUS_2PM_V015",
+  "hwId": "0x2502",
+  "name": "Shelly Plus 2PM (PCB v0.1.5)",
+  "thirdParty": true,
+  "info": {
+    "text": "Shelly Plus 2PM (PCB v0.1.5): 2 Relais oder 1 Jalousie, 2 Schalteingänge, Leistungsmessung, Gerätetemperatur. KNX über WLAN.",
+    "url": "https://www.shelly.com",
+    "logo": "HardwareConfig/Others/Shelly/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 0,
+      "activeOn": "LOW"
+    },
+    "button": {
+      "pin": 27,
+      "interruptOn": "FALLING"
+    }
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 2,
+        "2": 18
+      }
+    },
+    {
+      "id": "power-meter",
+      "type": "power-meter"
+    },
+    {
+      "id": "temperature",
+      "type": "temperature-sensor",
+      "props": {
+        "deviceTemperature": true
+      }
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "O1",
+      "pins": {
+        "coil": 13
+      }
+    },
+    {
+      "id": "relay-2",
+      "type": "relay",
+      "n": 2,
+      "label": "O2",
+      "pins": {
+        "coil": 12
+      }
+    }
+  ],
+  "defines": {
+    "SHELLY_ADE7953_IRQ_GPIO": "36",
+    "SHELLY_BUTTON_GPIO": "27",
+    "SHELLY_I2C_SCL_GPIO": "25",
+    "SHELLY_I2C_SDA_GPIO": "33",
+    "SHELLY_NTC_GPIO": "37",
+    "SHELLY_PM_ADE7953": null,
+    "SHELLY_RELAY_ACTIVE_ON": "HIGH"
+  },
+  "overridable": [
+    {
+      "macro": "PROG_BUTTON_PIN",
+      "with": [
+        "PROG_BUTTON_PIN_INTERRUPT_ON"
+      ]
+    },
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Shelly/Devices.h:28"
+}

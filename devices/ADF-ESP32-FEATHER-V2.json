@@ -1,0 +1,88 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "ADF-ESP32-FEATHER-V2",
+  "deviceMacro": "DEVICE_ADAFRUIT_ESP32_FEATHER_V2",
+  "hwId": "0x2200",
+  "name": "Adafruit ESP32 Feather V2",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Adafruit/logo.png"
+  },
+  "mcu": "ESP32",
+  "debugSerial": "Serial",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 1,
+      "rx": 34,
+      "tx": 25
+    },
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": {
+        "symbol": "LED_BUILTIN"
+      },
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 38
+    }
+  },
+  "components": [
+    {
+      "id": "serial-leds",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 0,
+        "power": 2
+      },
+      "props": {
+        "enable": false,
+        "calibration": [
+          10,
+          10,
+          10
+        ]
+      }
+    }
+  ],
+  "defines": {
+    "OPENKNX_INFOLED1_DEFAULT": "10",
+    "PROG_LED_PIN2_ACTIVE_ON": "HIGH",
+    "PROG_LED_PIN3_ACTIVE_ON": "HIGH"
+  },
+  "overridable": [
+    "KNX_SERIAL",
+    "KNX_UART_NUM",
+    "KNX_UART_RX_PIN",
+    "KNX_UART_TX_PIN",
+    "OPENKNX_INFOLED1_DEFAULT",
+    "OPENKNX_SERIALLED_PIN",
+    "OPENKNX_SERIALLED_POWER_PIN",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "PROG_LED_PIN2_ACTIVE_ON",
+    "PROG_LED_PIN3_ACTIVE_ON",
+    "SERIAL_DEBUG"
+  ],
+  "code": {
+    "file": "HardwareConfig/Code/ADF-ESP32-FEATHER-V2.h",
+    "provides": [
+      "PROG_LED2_INIT",
+      "PROG_LED3_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Adafruit/Devices.h:18"
+}

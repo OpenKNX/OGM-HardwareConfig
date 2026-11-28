@@ -1,0 +1,21 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-Front-DD-OnAppBoard",
+  "abstract": true,
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 22,
+        "scl": 15
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG2_HWDISPLAY_I2C_SCL": "15",
+    "OKNXHW_REG2_HWDISPLAY_I2C_SDA": "22"
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Gerätedisplay mit Applikationsboard: Display-I2C auf GP22/15, weil GP26/27 das Applikationsboard nutzt"
+}

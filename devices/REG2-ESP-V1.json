@@ -1,0 +1,119 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-ESP-V1",
+  "deviceMacro": "DEVICE_REG2_ESP_S3_PICO_V1",
+  "hwId": "0x1140",
+  "name": "OpenKNX REG2 ESP-Pico V1",
+  "info": {
+    "text": "OpenKNX REG2 mit ESP32-S3-Pico, KNX über TP, Klemmleiste mit 7 GPIOs, RGB-LED (WS2812), Ethernet-App-Board mit W5500 (SPI); noch nicht auf Hardware getestet."
+  },
+  "mcu": "ESP32-S3",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 1,
+      "rx": 12,
+      "tx": 11
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 13,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 4,
+      "mode": "INPUT_PULLUP",
+      "debounceMs": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "components": [
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 35,
+        "mosi": 36,
+        "miso": 37
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "sd",
+            "type": "sdcard",
+            "pins": {
+              "cs": 38,
+              "cd": 39
+            },
+            "props": {
+              "instance": "HSPI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "neopixel-led",
+      "type": "neopixel-led",
+      "pins": {
+        "data": 21
+      },
+      "props": {
+        "count": 1,
+        "ledType": "NEO_GRB + NEO_KHZ800",
+        "order": "NEO_GRB",
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "ETH_PHY_ADDR": "1",
+    "ETH_PHY_CS": "REG2_APP_PIN2",
+    "ETH_PHY_IRQ": "REG2_APP_PIN5",
+    "ETH_PHY_RST": "REG2_APP_PIN4",
+    "ETH_PHY_SPI_HOST": "SPI2_HOST",
+    "ETH_PHY_SPI_MISO": "REG2_APP_PIN1",
+    "ETH_PHY_SPI_MOSI": "REG2_APP_PIN7",
+    "ETH_PHY_SPI_SCK": "REG2_APP_PIN3",
+    "ETH_PHY_TYPE": "ETH_PHY_W5500",
+    "OKNXHW_REG2_ESPS3PICO_APP_ETH": null,
+    "OKNXHW_REG2_ESPS3PICO_V1_COMMON": null,
+    "OKNXHW_REG2_ESPS3PICO_V1_SAVE_INTERRUPT": null,
+    "OKNXHW_REG2_ESP_USING_APP_BOARD": null,
+    "PIN_ETH_RES": "ETH_PHY_RST",
+    "PREFIX_ID": "\"REG2-ESP-V1\"",
+    "PREFIX_NAME": "\"OpenKNX REG2 ESP-Pico V1\"",
+    "REG2_APP_PIN1": "42",
+    "REG2_APP_PIN11": "40",
+    "REG2_APP_PIN12": "39",
+    "REG2_APP_PIN13": "38",
+    "REG2_APP_PIN14": "37",
+    "REG2_APP_PIN15": "36",
+    "REG2_APP_PIN16": "35",
+    "REG2_APP_PIN2": "41",
+    "REG2_APP_PIN3": "1",
+    "REG2_APP_PIN4": "7",
+    "REG2_APP_PIN5": "8",
+    "REG2_APP_PIN6": "9",
+    "REG2_APP_PIN7": "2",
+    "REG2_TERM_PIN10": "6",
+    "REG2_TERM_PIN4": "15",
+    "REG2_TERM_PIN5": "16",
+    "REG2_TERM_PIN6": "17",
+    "REG2_TERM_PIN7": "18",
+    "REG2_TERM_PIN8": "33",
+    "REG2_TERM_PIN9": "34"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG2-ESP-V1.h",
+    "provides": [
+      "DEVICE_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

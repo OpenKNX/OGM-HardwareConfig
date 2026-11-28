@@ -1,0 +1,91 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-Modbus-RTU-3BE",
+  "deviceMacro": "DEVICE_SMARTMF_MODBUS_RTU_3BE",
+  "hwId": "0x230A",
+  "name": "Smart-MF Modbus-RTU Gateway",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 11,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 14
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 8
+  },
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 12,
+        "scl": 13
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "gpio-expander-1",
+            "type": "gpio-expander",
+            "chip": "TCA9555",
+            "address": "0x22",
+            "props": {
+              "clockHz": 400000,
+              "instance": "Wire"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "gpio",
+        "pin": 10,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "DEVICE_SMARTMF_2TE_FRONT": null,
+    "RS485_SERIAL": "Serial2",
+    "SMARTMF_BE1_PIN": "25",
+    "SMARTMF_BE2_PIN": "27",
+    "SMARTMF_BE3_PIN": "26",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "2",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "3",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "15",
+    "SMARTMF_LED01": "0x0104",
+    "SMARTMF_LED02": "0x0103",
+    "SMARTMF_LED03": "0x0102",
+    "SMARTMF_LED04": "0x0101",
+    "SMARTMF_LED05": "0x0100",
+    "SMARTMF_MODBUS_DIR_PIN": "24",
+    "SMARTMF_MODBUS_RX_PIN": "5",
+    "SMARTMF_MODBUS_TX_PIN": "4"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/SMARTMF-Modbus-RTU-3BE.h",
+    "provides": [
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

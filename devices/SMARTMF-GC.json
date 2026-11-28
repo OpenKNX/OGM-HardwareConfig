@@ -1,0 +1,33 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-GC",
+  "deviceMacro": "DEVICE_SMARTMF_GARDENCONTROL",
+  "hwId": "0x230D",
+  "name": "Smart-MF GardenControl",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 24,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 25
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 23
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

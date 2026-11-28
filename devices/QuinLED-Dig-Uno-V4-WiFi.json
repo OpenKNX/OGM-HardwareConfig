@@ -1,0 +1,87 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "QuinLED-Dig-Uno-V4-WiFi",
+  "deviceMacro": "DEVICE_QUINLED_DIG_UNO_V4_WIFI",
+  "hwId": "0x2113",
+  "name": "QuinLED Dig-Uno V4 (WiFi)",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/QuinLed/logo.png"
+  },
+  "levelShifter": "SN74HCT125",
+  "debugSerial": "Serial",
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 37
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO2 (LED 1)",
+      "pins": {
+        "data": 2
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO4 (LED 2)",
+      "pins": {
+        "data": 4
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "IO32 (Relais)",
+      "pins": {
+        "data": 32
+      }
+    }
+  ],
+  "defines": {
+    "KNX_IP_WIFI": null,
+    "QUINLED_AUDIO_INPUT_GPIO": "36",
+    "QUINLED_BUTTON_GPIO": "37",
+    "QUINLED_ESP32_AE_PLUS": "0",
+    "QUINLED_HAS_AUDIO_INPUT": "1",
+    "QUINLED_HAS_ETHERNET": "0",
+    "QUINLED_I2C_SCL_GPIO": "3",
+    "QUINLED_I2C_SDA_GPIO": "1",
+    "QUINLED_I2S_SD_GPIO": "38",
+    "QUINLED_I2S_WS_GPIO": "5",
+    "QUINLED_LED_DATA1_GPIO": "2",
+    "QUINLED_LED_DATA2_GPIO": "4",
+    "QUINLED_LED_PORT_COUNT": "2",
+    "QUINLED_Q1_GPIO": "32",
+    "QUINLED_Q2_GPIO": "33",
+    "QUINLED_Q3_GPIO": "13",
+    "QUINLED_Q4_GPIO": "15",
+    "QUINLED_RELAY1_GPIO": "QUINLED_Q1_GPIO",
+    "QUINLED_RELAY_COUNT": "1",
+    "QUINLED_TEMPERATURE_SENSOR_1WIRE_GPIO": "20"
+  },
+  "overridable": [
+    "KNX_IP_WIFI",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

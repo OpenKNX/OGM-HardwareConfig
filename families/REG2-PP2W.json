@@ -1,0 +1,24 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PP2W",
+  "abstract": true,
+  "mcu": "RP2350",
+  "components": [
+    {
+      "id": "wifi-led",
+      "type": "wifi-led",
+      "pins": {
+        "led": {
+          "symbol": "LED_BUILTIN"
+        }
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG2_PIPICO_W_V1_WIFI_LED": null,
+    "PREFIX_ID": "\"REG2-PP2W-V1\"",
+    "PREFIX_NAME": "\"OpenKNX REG2 PiPico2 W V1\""
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Modul Raspberry Pi Pico 2 W (RP2350), WLAN-LED am Funkchip"
+}

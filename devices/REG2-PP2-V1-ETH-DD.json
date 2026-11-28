@@ -1,0 +1,20 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PP2-V1-ETH-DD",
+  "deviceMacro": "DEVICE_REG2_PIPICO2_V1_ETH_DD",
+  "hwId": "0x1125",
+  "name": "OpenKNX REG2 PiPico2 V1 Ethernet Display",
+  "info": {
+    "text": "OpenKNX REG2 mit Raspberry Pi Pico 2 (RP2350), KNX über TP, Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Ethernet-App-Board (SPI) mit SD-Kartenslot."
+  },
+  "extends": [
+    "REG2-PiPico-V1",
+    "REG2-PP2",
+    "REG2-Front-DD",
+    "REG2-Front-DD-PicoLed",
+    "REG2-App-ETH",
+    "REG2-Front-DD-OnAppBoard"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

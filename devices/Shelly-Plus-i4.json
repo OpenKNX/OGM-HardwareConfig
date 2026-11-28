@@ -1,0 +1,56 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "Shelly-Plus-i4",
+  "deviceMacro": "DEVICE_SHELLY_PLUS_I4",
+  "hwId": "0x2504",
+  "name": "Shelly Plus i4",
+  "thirdParty": true,
+  "info": {
+    "text": "Shelly Plus i4: 4 Schalteingänge, kein Relais. KNX über WLAN.",
+    "url": "https://www.shelly.com",
+    "logo": "HardwareConfig/Others/Shelly/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    }
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 12,
+        "2": 14,
+        "3": 27,
+        "4": 26
+      }
+    }
+  ],
+  "defines": {
+    "HW_RELAY_COUNT": "0"
+  },
+  "overridable": [
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Shelly/Devices.h:28"
+}

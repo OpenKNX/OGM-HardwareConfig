@@ -1,0 +1,20 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-Front-DD-PicoLed",
+  "abstract": true,
+  "components": [
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "label": "Pico-LED",
+      "led": {
+        "kind": "gpio",
+        "pin": 25,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Pico und Pico 2 mit Gerätedisplay: die Pico-LED wird Info-LED 3"
+}

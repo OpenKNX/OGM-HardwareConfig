@@ -1,0 +1,128 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Base-IP",
+  "deviceMacro": "DEVICE_REG1_BASE_IP",
+  "hwId": "0x1010",
+  "name": "OpenKNX REG1 Basismodul IP",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "lan"
+  ],
+  "power": [
+    "dc"
+  ],
+  "status": "deprecated",
+  "availability": [
+    "opensource"
+  ],
+  "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit hohem Datenaufkommen und ohne IO-Bedarf. Auch für Anwendung abseits KNX anwendbar.",
+  "links": {
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-IP-Reiheneinbaugerät für die 35-mm-Hutschiene (IpController2040, Ethernet über SPI) für Anwendungen mit hohem Datenaufkommen und ohne IO, auch außerhalb von KNX einsetzbar."
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 25,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 23
+    }
+  },
+  "components": [
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 2,
+        "mosi": 3,
+        "miso": 0
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "eth",
+            "type": "ethernet-spi",
+            "pins": {
+              "cs": 1,
+              "int": 5,
+              "rst": 4
+            },
+            "props": {
+              "instance": "SPI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 7
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "gpio",
+        "pin": 6,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "led": {
+        "kind": "gpio",
+        "pin": 24,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "led": {
+        "kind": "gpio",
+        "pin": 22,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_FRONT_UNIVERSAL": null,
+    "OKNXHW_REG1_IPCONTROLLER2040": null,
+    "REG1_FRONT_PIN1": "(6)",
+    "REG1_FRONT_PIN10": "(23)",
+    "REG1_FRONT_PIN3": "(7)",
+    "REG1_FRONT_PIN4": "(24)",
+    "REG1_FRONT_PIN7": "(22)",
+    "REG1_FRONT_PIN8": "(25)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG1-Base-IP.h",
+    "provides": [
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

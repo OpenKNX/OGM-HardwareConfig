@@ -1,0 +1,45 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-WR",
+  "deviceMacro": "DEVICE_SMARTMF_WIEGAND_READER",
+  "hwId": "0x2300",
+  "name": "Smart-MF Wiegand Reader",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 13,
+      "tx": 12
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 10,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 9
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 0
+  },
+  "defines": {
+    "FP_UART_RX": "5",
+    "FP_UART_TX": "4",
+    "FP_Wake": "2",
+    "INFO_LED_PIN": "11",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "Wiegand_Buzzer": "17",
+    "Wiegand_D0": "20",
+    "Wiegand_D1": "19",
+    "Wiegand_LED": "18",
+    "Wiegand_W34": "16"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

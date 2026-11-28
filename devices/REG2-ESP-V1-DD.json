@@ -1,0 +1,218 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-ESP-V1-DD",
+  "deviceMacro": "DEVICE_REG2_ESP_S3_PICO_V1_DD",
+  "hwId": "0x1141",
+  "name": "OpenKNX REG2 ESP-Pico V1 DeviceDisplay",
+  "info": {
+    "text": "OpenKNX REG2 mit ESP32-S3-Pico, KNX über TP, Klemmleiste mit 7 GPIOs, RGB-LED (WS2812), Ethernet-App-Board mit W5500 (SPI), Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs; noch nicht auf Hardware getestet."
+  },
+  "mcu": "ESP32-S3",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 1,
+      "rx": 12,
+      "tx": 11
+    }
+  },
+  "prog": {
+    "button": {
+      "pin": 4,
+      "mode": "INPUT_PULLUP",
+      "debounceMs": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "ledPalette": {
+    "BLUE": [
+      0,
+      0,
+      63
+    ],
+    "GREEN": [
+      0,
+      35,
+      0
+    ],
+    "RED": [
+      50,
+      0,
+      0
+    ],
+    "YELLOW": [
+      40,
+      30,
+      0
+    ]
+  },
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 6,
+        "scl": 40
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "gpio-expander-1",
+            "type": "gpio-expander",
+            "chip": "PCA9557",
+            "address": "0x18",
+            "props": {
+              "clockHz": 400000,
+              "instance": "i2c1"
+            }
+          },
+          {
+            "id": "display",
+            "type": "display",
+            "address": "0x3C",
+            "props": {
+              "width": 128,
+              "height": 64,
+              "instance": "i2c1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 35,
+        "mosi": 36,
+        "miso": 37
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "sd",
+            "type": "sdcard",
+            "pins": {
+              "cs": 38,
+              "cd": 39
+            },
+            "props": {
+              "instance": "HSPI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "neopixel-led",
+      "type": "neopixel-led",
+      "pins": {
+        "data": 21
+      },
+      "props": {
+        "count": 1,
+        "ledType": "NEO_GRB + NEO_KHZ800",
+        "order": "NEO_GRB",
+        "activeOn": "HIGH"
+      },
+      "sharedWith": [
+        "serial-leds"
+      ]
+    },
+    {
+      "id": "serial-leds",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 21
+      },
+      "props": {
+        "count": 1,
+        "pulseMin": 50
+      }
+    }
+  ],
+  "options": [
+    {
+      "flag": "ARDUINO_ARCH_ESP32",
+      "text": "Build-Flag ARDUINO_ARCH_ESP32",
+      "defines": {
+        "OKNXHW_DEVICE_DISPLAY_I2C_INST": "openknxScheduledWire",
+        "OKNXHW_REG2_HWDISPLAY_I2C_INST": "openknxScheduledWire",
+        "OPENKNX_GPIO_WIRE": "openknxScheduledWire",
+        "OPENKNX_I2C_SCHEDULER": null
+      },
+      "source": "Migration aus den Headern, Stand 2026-11-25"
+    }
+  ],
+  "defines": {
+    "ETH_PHY_ADDR": "1",
+    "ETH_PHY_CS": "REG2_APP_PIN2",
+    "ETH_PHY_IRQ": "REG2_APP_PIN5",
+    "ETH_PHY_RST": "REG2_APP_PIN4",
+    "ETH_PHY_SPI_HOST": "SPI2_HOST",
+    "ETH_PHY_SPI_MISO": "REG2_APP_PIN1",
+    "ETH_PHY_SPI_MOSI": "REG2_APP_PIN7",
+    "ETH_PHY_SPI_SCK": "REG2_APP_PIN3",
+    "ETH_PHY_TYPE": "ETH_PHY_W5500",
+    "FRONT_CTRL_DOWN": "0x104",
+    "FRONT_CTRL_LED1_R": "0x101",
+    "FRONT_CTRL_LED2_G": "0x102",
+    "FRONT_CTRL_LEFT": "0x100",
+    "FRONT_CTRL_LEFT2": "0x103",
+    "FRONT_CTRL_OK": "0x106",
+    "FRONT_CTRL_RIGHT": "0x105",
+    "FRONT_CTRL_UP": "0x107",
+    "INFO1_LED_LABEL": "\"rot, links\"",
+    "INFO2_LED_LABEL": "\"grün, rechts\"",
+    "INFO3_LED_LABEL": "\"RGB\"",
+    "OKNHW_HAS_SERIALLED_COLOR": null,
+    "OKNXHW_REG2_DEVICE_DISPLAY_HEIGHT": "64",
+    "OKNXHW_REG2_DEVICE_DISPLAY_WIDTH": "128",
+    "OKNXHW_REG2_ESPS3PICO_APP_ETH": null,
+    "OKNXHW_REG2_ESPS3PICO_V1_COMMON": null,
+    "OKNXHW_REG2_ESPS3PICO_V1_SAVE_INTERRUPT": null,
+    "OKNXHW_REG2_ESP_DEVICE_DISPLAY": null,
+    "OKNXHW_REG2_ESP_USING_APP_BOARD": null,
+    "OKNXHW_REG2_HWDISPLAY_I2C_ADDRESS": "0x3C",
+    "OKNXHW_REG2_HWDISPLAY_I2C_INST": "i2c1",
+    "OKNXHW_REG2_HWDISPLAY_I2C_SCL": "REG2_APP_PIN11",
+    "OKNXHW_REG2_HWDISPLAY_I2C_SDA": "REG2_TERM_PIN10",
+    "OKNXHW_REG2_HWRTCLOCK_I2C_ADDRESS": "0x68",
+    "OPENKNX_PCA9557_PINS": "FRONT_CTRL_LEFT, FRONT_CTRL_LED1_R, FRONT_CTRL_LED2_G, FRONT_CTRL_LEFT2, FRONT_CTRL_DOWN, FRONT_CTRL_RIGHT, FRONT_CTRL_OK, FRONT_CTRL_UP",
+    "OPENKNX_PCA9557_PINS_COUNT": "8",
+    "PIN_ETH_RES": "ETH_PHY_RST",
+    "PREFIX_ID": "\"REG2-ESP-V1\"",
+    "PREFIX_NAME": "\"OpenKNX REG2 ESP-Pico V1\"",
+    "REG2_APP_PIN1": "42",
+    "REG2_APP_PIN11": "40",
+    "REG2_APP_PIN12": "39",
+    "REG2_APP_PIN13": "38",
+    "REG2_APP_PIN14": "37",
+    "REG2_APP_PIN15": "36",
+    "REG2_APP_PIN16": "35",
+    "REG2_APP_PIN2": "41",
+    "REG2_APP_PIN3": "1",
+    "REG2_APP_PIN4": "7",
+    "REG2_APP_PIN5": "8",
+    "REG2_APP_PIN6": "9",
+    "REG2_APP_PIN7": "2",
+    "REG2_TERM_PIN10": "6",
+    "REG2_TERM_PIN4": "15",
+    "REG2_TERM_PIN5": "16",
+    "REG2_TERM_PIN6": "17",
+    "REG2_TERM_PIN7": "18",
+    "REG2_TERM_PIN8": "33",
+    "REG2_TERM_PIN9": "34"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG2-ESP-V1-DD.h",
+    "provides": [
+      "DEVICE_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

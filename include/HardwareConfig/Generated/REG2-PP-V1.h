@@ -1,0 +1,47 @@
+#pragma once
+// Generated from the device registry (devices/*.json). Do not edit.
+
+#ifdef DEVICE_REG2_PIPICO_V1
+    #define DEVICE_HW_ID 0x1100
+    #define DEVICE_ID "REG2-PP-V1"
+    #define DEVICE_NAME "OpenKNX REG2 PiPico V1"
+    #define HW_INFO_TEXT "OpenKNX REG2 mit Raspberry Pi Pico (RP2040), KNX über TP, Klemmleiste mit 7 GPIOs."
+    #define KNX_SERIAL Serial1
+    #define KNX_UART_NUM 0
+    #define KNX_UART_RX_PIN 1
+    #define KNX_UART_TX_PIN 0
+    #define PROG_LED_PIN 2
+    #define PROG_LED_PIN_ACTIVE_ON HIGH
+    #define PROG_BUTTON_PIN 20
+    #define PROG_BUTTON_PIN_MODE INPUT_PULLUP
+    #define OPENKNX_BUTTON_DEBOUNCE 0
+    #define SAVE_INTERRUPT_PIN 21
+    #define INFO1_LED_PIN 25
+    #define INFO1_LED_PIN_ACTIVE_ON HIGH
+    #define INFO1_LED_LABEL "Pico-LED"
+    #define OKNXHW_REG2_PIPICO_V1_COMMON
+    #define REG2_APP_PIN1 16
+    #define REG2_APP_PIN11 15
+    #define REG2_APP_PIN12 14
+    #define REG2_APP_PIN13 13
+    #define REG2_APP_PIN14 12
+    #define REG2_APP_PIN15 11
+    #define REG2_APP_PIN16 10
+    #define REG2_APP_PIN2 17
+    #define REG2_APP_PIN3 18
+    #define REG2_APP_PIN4 26
+    #define REG2_APP_PIN5 27
+    #define REG2_APP_PIN6 28
+    #define REG2_APP_PIN7 19
+    #define REG2_TERM_PIN10 22
+    #define REG2_TERM_PIN4 4
+    #define REG2_TERM_PIN5 5
+    #define REG2_TERM_PIN6 6
+    #define REG2_TERM_PIN7 7
+    #define REG2_TERM_PIN8 8
+    #define REG2_TERM_PIN9 9
+    #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
+    #define OKNXHW_REG2_PIPICO_V1_LED1
+    #define PREFIX_ID "REG2-PP-V1"
+    #define PREFIX_NAME "OpenKNX REG2 PiPico V1"
+#endif

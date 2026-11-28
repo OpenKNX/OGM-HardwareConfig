@@ -1,0 +1,183 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-LAN-SEN-Multi",
+  "deviceMacro": "DEVICE_REG1_LAN_SEN_MULTI",
+  "hwId": "0x1023",
+  "name": "OpenKNX REG1 Multisensor LAN",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "ESP32",
+  "network": [
+    "lan"
+  ],
+  "power": [
+    "dc"
+  ],
+  "status": "beta",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet und Multi-Sensor Erweiterungsplatine.\n2x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung RJ10/RJ22\n3x galvanisch getrennte Binäreingänge für potentialfreie Kontakte (S0, Taster, Magnetkontakte etc..) auf steckbarer 3.5mm Schraubklemme",
+  "links": {
+    "source": "https://samples.ing-dom.de/produkt/openknx-reg1-lan-sen-multi-komplettbausatz/",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2112409-openknx-reg1-multisensor-lan-reg1-lan-sen-multi-reg-f%C3%BCr-div-sensoren-mit-bin%C3%A4reing%C3%A4ngen",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-IP-Reiheneinbaugerät für die 35-mm-Hutschiene mit 10/100Base-T Ethernet (ESP32) und Multisensor-Erweiterung: 2 Sensoranschlüsse UART/I2C mit 3,3 V (RJ10/RJ22), 3 galvanisch getrennte Binäreingänge (S0, Taster, Magnetkontakte)."
+  },
+  "prog": {
+    "led": {
+      "kind": "serial",
+      "index": 0,
+      "color": "Red"
+    },
+    "button": {
+      "pin": 39
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 36,
+    "savePower": {
+      "pin": 5,
+      "offLevel": "LOW",
+      "onLevel": "HIGH"
+    }
+  },
+  "components": [
+    {
+      "id": "eth-rmii",
+      "type": "ethernet-rmii",
+      "pins": {
+        "MDC": 33,
+        "MDIO": 32,
+        "POWER": 2
+      },
+      "props": {
+        "phy": "ETH_PHY_GENERIC",
+        "addr": 0,
+        "clockMode": "ETH_CLOCK_GPIO0_IN"
+      }
+    },
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 38
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "func-2",
+      "type": "button",
+      "n": 2,
+      "pins": {
+        "input": 34
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "func-3",
+      "type": "button",
+      "n": 3,
+      "pins": {
+        "input": 35
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "serial",
+        "index": 1,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "led": {
+        "kind": "serial",
+        "index": 2,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "led": {
+        "kind": "serial",
+        "index": 3,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "serial-leds",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 4
+      },
+      "props": {
+        "count": 4,
+        "calibration": [
+          50,
+          35,
+          63
+        ],
+        "pulseMin": 50
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_APP_SEN_MULTI": null,
+    "OKNXHW_REG1_APP_SEN_MULTI_BINARY_INPUT1_PIN": "REG1_APP_PIN7",
+    "OKNXHW_REG1_APP_SEN_MULTI_BINARY_INPUT2_PIN": "REG1_APP_PIN6",
+    "OKNXHW_REG1_APP_SEN_MULTI_BINARY_INPUT3_PIN": "REG1_APP_PIN5",
+    "OKNXHW_REG1_APP_SEN_MULTI_BINARY_INPUT_ONLEVEL": "HIGH",
+    "OKNXHW_REG1_APP_SEN_MULTI_SENSOR1_SCL_RX_PIN": "REG1_APP_PIN1",
+    "OKNXHW_REG1_APP_SEN_MULTI_SENSOR1_SDA_TX_PIN": "REG1_APP_PIN2",
+    "OKNXHW_REG1_APP_SEN_MULTI_SENSOR2_SCL_RX_PIN": "REG1_APP_PIN3",
+    "OKNXHW_REG1_APP_SEN_MULTI_SENSOR2_SDA_TX_PIN": "REG1_APP_PIN4",
+    "OKNXHW_REG1_CONTROLLERESP_DCU": null,
+    "OKNXHW_REG1_CONTROLLERESP_V00_11": null,
+    "OKNXHW_REG1_FRONT_RGB": null,
+    "REG1_APP_PIN1": "(12)",
+    "REG1_APP_PIN2": "(15)",
+    "REG1_APP_PIN3": "(13)",
+    "REG1_APP_PIN4": "(14)",
+    "REG1_APP_PIN5": "(8)",
+    "REG1_APP_PIN6": "(7)",
+    "REG1_APP_PIN7": "(20)",
+    "REG1_FRONT_PIN10": "(39)",
+    "REG1_FRONT_PIN3": "(38)",
+    "REG1_FRONT_PIN4": "(34)",
+    "REG1_FRONT_PIN7": "(35)",
+    "REG1_FRONT_PIN8": "(4)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG1-LAN-SEN-Multi.h",
+    "provides": [
+      "DEVICE_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

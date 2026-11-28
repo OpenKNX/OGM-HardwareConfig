@@ -1,0 +1,13 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-Taster",
+  "deviceMacro": "DEVICE_SMARTMF_TASTERINTERFACE",
+  "hwId": "0x2310",
+  "name": "Smart-MF Tasterinterface",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

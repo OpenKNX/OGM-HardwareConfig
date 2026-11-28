@@ -1,0 +1,148 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "OKNXIAO-V1-Mini-ESP32C3",
+  "deviceMacro": "OKNXHW_OPENKNXIAO_ESP32C3_MINI_V1",
+  "hwId": "0x1351",
+  "name": "OpenKNXiao V1 Mini ESP32C3",
+  "info": {
+    "text": "Kompakter OpenKNX-Controller für LED-Streifen auf Basis eines XIAO-Moduls: 8 Anschlüsse (D1–D5, D8–D10) ohne Pegelwandler, KNX über TP."
+  },
+  "mcu": "ESP32-C3",
+  "memory": {
+    "flashMB": 4
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 20,
+      "tx": 21
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 2,
+      "debounceMs": 0
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "D1",
+      "pins": {
+        "data": 3
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "D2",
+      "pins": {
+        "data": 4
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "D3",
+      "pins": {
+        "data": 5
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "D4",
+      "pins": {
+        "data": 6
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "D5",
+      "pins": {
+        "data": 7
+      }
+    },
+    {
+      "id": "port-6",
+      "type": "port",
+      "n": 6,
+      "label": "D8",
+      "pins": {
+        "data": 8
+      }
+    },
+    {
+      "id": "port-7",
+      "type": "port",
+      "n": 7,
+      "label": "D9",
+      "pins": {
+        "data": 9
+      }
+    },
+    {
+      "id": "port-8",
+      "type": "port",
+      "n": 8,
+      "label": "D10",
+      "pins": {
+        "data": 10
+      }
+    }
+  ],
+  "defines": {
+    "KNXIAO_TERM_PIN1": "OKNXHW_OPENKNXIAO_D1",
+    "KNXIAO_TERM_PIN2": "OKNXHW_OPENKNXIAO_D2",
+    "KNXIAO_TERM_PIN3": "OKNXHW_OPENKNXIAO_D3",
+    "KNXIAO_TERM_PIN4": "OKNXHW_OPENKNXIAO_D4",
+    "KNXIAO_TERM_PIN5": "OKNXHW_OPENKNXIAO_D5",
+    "KNXIAO_TERM_PIN6": "OKNXHW_OPENKNXIAO_D8",
+    "KNXIAO_TERM_PIN7": "OKNXHW_OPENKNXIAO_D9",
+    "KNXIAO_TERM_PIN8": "OKNXHW_OPENKNXIAO_D10",
+    "OKNXHW_OPENKNXIAO_D0": "2",
+    "OKNXHW_OPENKNXIAO_D1": "3",
+    "OKNXHW_OPENKNXIAO_D10": "10",
+    "OKNXHW_OPENKNXIAO_D2": "4",
+    "OKNXHW_OPENKNXIAO_D3": "5",
+    "OKNXHW_OPENKNXIAO_D4": "6",
+    "OKNXHW_OPENKNXIAO_D5": "7",
+    "OKNXHW_OPENKNXIAO_D6": "21",
+    "OKNXHW_OPENKNXIAO_D7": "20",
+    "OKNXHW_OPENKNXIAO_D8": "8",
+    "OKNXHW_OPENKNXIAO_D9": "9",
+    "OKNXHW_OPENKNXIAO_ESP32C3": null,
+    "OKNXHW_OPENKNXIAO_LED_1_BLUE": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_GREEN": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_RED": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_YELLOW": "-1",
+    "OKNXHW_OPENKNXIAO_NEOPIXEL": "-1",
+    "OKNXHW_OPENKNXIAO_NEOPIXEL_PWR": "-1",
+    "OKNXHW_OPENKNXIAO_NO_USER_LED": "-1",
+    "OKNXHW_OPENKNXIAO_V1_COMMON": null,
+    "OKNXHW_OPENKNXIAO_V1_TERMINAL": null,
+    "OKNXHW_OPENKNXIAO_V1_TERMINAL_MINI": null,
+    "PREFIX_ID": "\"OKNXIAO-\"",
+    "PREFIX_NAME": "\"OpenKNXiao \""
+  },
+  "overridable": [
+    "DEVICE_FLASH_SIZE_MB",
+    "PROG_LED_PIN",
+    "PROG_LED_PIN_ACTIVE_ON"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: macro OKNXHW_OPENKNXIAO_ESP32C3 of the board block"
+}

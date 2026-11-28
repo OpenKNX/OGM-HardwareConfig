@@ -1,0 +1,89 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-SEN-V4",
+  "deviceMacro": "DEVICE_SMARTMF_SENSORMODUL",
+  "hwId": "0x230C",
+  "name": "Smart-MF Sensormodul V4",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 2,
+        "2": 4,
+        "3": 6,
+        "4": 7
+      }
+    }
+  ],
+  "defines": {
+    "BUZZER_PIN": "SMARTMF_BUZZER_PIN",
+    "COUNT_1WIRE_BUSMASTER": "1",
+    "COUNT_1WIRE_CHANNEL": "30",
+    "HW_ANALOG_ID": "SMARTMF_HARDWARE_REVISION_ADC_PIN",
+    "HW_REVISION_ID1": "SMARTMF_HARDWARE_REVISION_ID1_PIN",
+    "HW_REVISION_ID2": "SMARTMF_HARDWARE_REVISION_ID2_PIN",
+    "HW_REVISION_ID3": "SMARTMF_HARDWARE_REVISION_ID3_PIN",
+    "I2C_1WIRE_DEVICE_ADDRESSS": "0x18",
+    "I2C_BUS_1WIRE": "Wire1",
+    "I2C_RGBLED_DEVICE_ADDRESS": "0x60",
+    "I2C_SCL_1WIRE_PIN": "SMARTMF_I2C1_SCL_PIN",
+    "I2C_SCL_PIN": "SMARTMF_I2C0_SCL_PIN",
+    "I2C_SDA_1WIRE_PIN": "SMARTMF_I2C1_SDA_PIN",
+    "I2C_SDA_PIN": "SMARTMF_I2C0_SDA_PIN",
+    "I2C_WIRE": "Wire",
+    "ONEWIRE_5V_ENABLE": "8",
+    "ONEWIRE_5V_SHORT": "9",
+    "OPENKNX_ADC_ADS_ADDR": "0x49",
+    "OPENKNX_ADC_ADS_GAIN": "2",
+    "OPENKNX_ADC_ADS_SCL": "I2C_SCL_1WIRE_PIN",
+    "OPENKNX_ADC_ADS_SDA": "I2C_SDA_1WIRE_PIN",
+    "OPENKNX_ADC_ADS_WIRE": "I2C_BUS_1WIRE",
+    "SMARTMF_BE1_PIN": "2",
+    "SMARTMF_BE2_PIN": "4",
+    "SMARTMF_BE3_PIN": "6",
+    "SMARTMF_BE4_PIN": "7",
+    "SMARTMF_BUZZER_PIN": "27",
+    "SMARTMF_HARDWARE_REVISION_ADC_PIN": "26",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "10",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "11",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "12",
+    "SMARTMF_HARDWARE_REVISION_ID4_PIN": "23",
+    "SMARTMF_I2C0_SCL_PIN": "21",
+    "SMARTMF_I2C0_SDA_PIN": "20",
+    "SMARTMF_I2C1_SCL_PIN": "15",
+    "SMARTMF_I2C1_SDA_PIN": "14"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/SMARTMF-SEN-V4.h",
+    "provides": [
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

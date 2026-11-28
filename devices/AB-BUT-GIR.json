@@ -1,0 +1,89 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "AB-BUT-GIR",
+  "deviceMacro": "DEVICE_AB_BUT_GIR",
+  "hwId": "0x2400",
+  "name": "AB-SmartHouse Push Buttons for Gira",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/AB-SmartHouse/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 10,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 9
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 20
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 12,
+        "2": 3,
+        "3": 19,
+        "4": 0
+      }
+    },
+    {
+      "id": "sled-1",
+      "type": "status-led",
+      "n": 1,
+      "props": {
+        "ledId": "10"
+      }
+    },
+    {
+      "id": "sled-2",
+      "type": "status-led",
+      "n": 2,
+      "props": {
+        "ledId": "11"
+      }
+    }
+  ],
+  "defines": {
+    "BUTTON_BOTTOM_LEFT_PIN": "3",
+    "BUTTON_BOTTOM_RIGHT_PIN": "0",
+    "BUTTON_TOP_LEFT_PIN": "12",
+    "BUTTON_TOP_RIGHT_PIN": "19",
+    "I2C_SCL_PIN": "5",
+    "I2C_SDA_PIN": "4",
+    "I2C_WIRE": "Wire",
+    "INFO_LED_PIN": "11",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "LED1_ACTIVE_ON": "LOW",
+    "LED1_B_PIN": "14",
+    "LED1_G_PIN": "13",
+    "LED1_R_PIN": "15",
+    "LED2_ACTIVE_ON": "LOW",
+    "LED2_B_PIN": "6",
+    "LED2_G_PIN": "2",
+    "LED2_R_PIN": "1",
+    "OPENKNX_BUZZER_PIN": "25",
+    "OPENKNX_VIBRATION_PIN": "8"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/AB-BUT-GIR.h",
+    "provides": [
+      "DEVICE_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

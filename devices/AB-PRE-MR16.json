@@ -1,0 +1,85 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "AB-PRE-MR16",
+  "deviceMacro": "DEVICE_AB_PRE_MR16",
+  "hwId": "0x2402",
+  "name": "AB-SmartHouse Presence MR16",
+  "hardwareName": "AB-PRE-MR16",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/AB-SmartHouse/logo.png"
+  },
+  "mcu": "RP2040",
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 10,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 9,
+      "interruptOn": "FALLING"
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 0
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 14,
+        "2": 15
+      },
+      "props": {
+        "onLevel": "LOW"
+      }
+    },
+    {
+      "id": "sled-1",
+      "type": "status-led",
+      "n": 1,
+      "props": {
+        "ledId": "OpenKNX::Led::LED_TYPE_USER"
+      }
+    },
+    {
+      "id": "sled-2",
+      "type": "status-led",
+      "n": 2,
+      "props": {
+        "ledId": "OpenKNX::Led::LED_TYPE_USER+1"
+      }
+    }
+  ],
+  "defines": {
+    "DEVICE_AB_PRE_BASE": null,
+    "HF_POWER_PIN": "27",
+    "HF_SERIAL": "Serial2",
+    "HF_SERIAL_SPEED": "115200",
+    "HF_UART_RX_PIN": "5",
+    "HF_UART_TX_PIN": "4",
+    "I2C_SCL_PIN": "3",
+    "I2C_SDA_PIN": "2",
+    "I2C_WIRE": "Wire1",
+    "INFO_LED_PIN": "11",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "KNX_UART_RX_PIN": "13",
+    "KNX_UART_TX_PIN": "12",
+    "MOVE_LED_PIN": "29",
+    "MOVE_LED_PIN_ACTIVE_ON": "HIGH",
+    "PIR_PIN": "26",
+    "PRESENCE_LED_PIN": "28",
+    "PRESENCE_LED_PIN_ACTIVE_ON": "HIGH"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/AB-PRE-MR16.h",
+    "provides": [
+      "DEVICE_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: macro DEVICE_AB_PRE_BASE of the board block"
+}

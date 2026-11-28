@@ -1,0 +1,62 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-App-ETH",
+  "abstract": true,
+  "components": [
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 18,
+        "mosi": 19,
+        "miso": 16
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "eth",
+            "type": "ethernet-spi",
+            "pins": {
+              "cs": 17,
+              "int": 27,
+              "rst": 26
+            },
+            "props": {
+              "instance": "SPI"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "spi-2",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 10,
+        "mosi": 11,
+        "miso": 12
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "sd",
+            "type": "sdcard",
+            "pins": {
+              "cs": 13,
+              "cd": 14
+            },
+            "props": {
+              "instance": "SPI1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG2_PIPICO_APP_ETH": null,
+    "OKNXHW_REG2_USING_APP_BOARD": null
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Ethernet-Applikationsboard: W5500 an SPI0, SD-Kartenslot an SPI1"
+}

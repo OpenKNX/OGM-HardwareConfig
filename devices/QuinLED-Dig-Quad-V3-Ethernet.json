@@ -1,0 +1,141 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "QuinLED-Dig-Quad-V3-Ethernet",
+  "deviceMacro": "DEVICE_QUINLED_DIG_QUAD_V3_ETHERNET",
+  "hwId": "0x2121",
+  "name": "QuinLED Dig-Quad V3 (Ethernet)",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/QuinLed/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "lan"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "components": [
+    {
+      "id": "eth-rmii",
+      "type": "ethernet-rmii",
+      "pins": {
+        "MDC": 23,
+        "MDIO": 18,
+        "POWER": 5
+      },
+      "props": {
+        "phy": "ETH_PHY_LAN8720",
+        "addr": 0,
+        "clockMode": "ETH_CLOCK_GPIO17_OUT"
+      }
+    },
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO16 (LED 1)",
+      "pins": {
+        "data": 16
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO3 (LED 2)",
+      "pins": {
+        "data": 3
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "IO1 (LED 3)",
+      "pins": {
+        "data": 1
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "IO4 (LED 4)",
+      "pins": {
+        "data": 4
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "IO15 (Relais)",
+      "pins": {
+        "data": 15
+      }
+    }
+  ],
+  "defines": {
+    "QUINLED_AUDIO_INPUT_GPIO": "36",
+    "QUINLED_BUTTON_GPIO": "0",
+    "QUINLED_ESP32_AE_PLUS": "0",
+    "QUINLED_ETHERNET_CLK_MODE": "17",
+    "QUINLED_ETHERNET_CRS_DV_GPIO": "27",
+    "QUINLED_ETHERNET_MDC_GPIO": "23",
+    "QUINLED_ETHERNET_MDIO_GPIO": "18",
+    "QUINLED_ETHERNET_POWER_GPIO": "5",
+    "QUINLED_ETHERNET_RXD0_GPIO": "25",
+    "QUINLED_ETHERNET_RXD1_GPIO": "26",
+    "QUINLED_ETHERNET_TXD0_GPIO": "19",
+    "QUINLED_ETHERNET_TXD1_GPIO": "22",
+    "QUINLED_ETHERNET_TX_EN_GPIO": "21",
+    "QUINLED_HAS_AUDIO_INPUT": "0",
+    "QUINLED_HAS_ETHERNET": "1",
+    "QUINLED_IR_GPIO": "(-1)",
+    "QUINLED_LED_DATA1_GPIO": "16",
+    "QUINLED_LED_DATA2_GPIO": "3",
+    "QUINLED_LED_DATA3_GPIO": "1",
+    "QUINLED_LED_DATA4_GPIO": "4",
+    "QUINLED_LED_PORT_COUNT": "4",
+    "QUINLED_Q1_GPIO": "15",
+    "QUINLED_Q2_GPIO": "12",
+    "QUINLED_Q3_GPIO": "2",
+    "QUINLED_Q4_GPIO": "4",
+    "QUINLED_RELAY1_GPIO": "QUINLED_Q1_GPIO",
+    "QUINLED_RELAY_COUNT": "1",
+    "QUINLED_TEMPERATURE_SENSOR_1WIRE_GPIO": "13"
+  },
+  "overridable": [
+    "DEVICE_FLASH_SIZE_MB",
+    "ETH_CLK_MODE",
+    "ETH_PHY_ADDR",
+    "ETH_PHY_MDC",
+    "ETH_PHY_MDIO",
+    "ETH_PHY_POWER",
+    "ETH_PHY_TYPE",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: macro QUINLED_ESP32_AE_PLUS of the board block"
+}

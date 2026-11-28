@@ -1,0 +1,45 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-WN90LP",
+  "deviceMacro": "DEVICE_SMARTMF_ECOWITT_WN90LP",
+  "hwId": "0x230B",
+  "name": "Smart-MF Ecowitt WN90LP",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 11,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 14
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 8
+  },
+  "defines": {
+    "RS485_SERIAL": "Serial2",
+    "RS485_UART_DIR_PIN": "(24)",
+    "RS485_UART_RX_PIN": "(5)",
+    "RS485_UART_TX_PIN": "(4)",
+    "SMARTMF_BE1_PIN": "25",
+    "SMARTMF_BE2_PIN": "27",
+    "SMARTMF_BE3_PIN": "26",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "2",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "3",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "15"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

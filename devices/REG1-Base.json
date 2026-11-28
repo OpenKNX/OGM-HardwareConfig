@@ -1,0 +1,129 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Base",
+  "deviceMacro": "DEVICE_REG1_BASE",
+  "hwId": "0x1003",
+  "name": "OpenKNX REG1 Basismodul",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "stable",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+  "links": {
+    "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Base-Komplettbausatz.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1813112-openknx-reg1-erweiterbare-1te-hutschienenger%C3%A4te-powered-by-rp2040",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene für Anwendungen ohne oder mit wenig IO: ein 4-poliger Sensoranschluss (UART/I2C, 3,3 V) auf steckbarer 3,5-mm-Schraubklemme."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 25,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 23
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 3
+  },
+  "components": [
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 7
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "gpio",
+        "pin": 6,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "led": {
+        "kind": "gpio",
+        "pin": 24,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "led": {
+        "kind": "gpio",
+        "pin": 22,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_CONTROLLER2040_V1": null,
+    "OKNXHW_REG1_FRONT_AUTO": null,
+    "OKNXHW_REG1_SENSOR_SCL_RX_PIN": "(9)",
+    "OKNXHW_REG1_SENSOR_SDA_TX_PIN": "(8)",
+    "OPENKNX_LEDCOLOR_CALIBRATION": "{50, 35, 63}",
+    "OPENKNX_SERIALLED_ENABLE": null,
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)",
+    "REG1_FRONT_PIN1": "(6)",
+    "REG1_FRONT_PIN10": "(23)",
+    "REG1_FRONT_PIN3": "(7)",
+    "REG1_FRONT_PIN4": "(24)",
+    "REG1_FRONT_PIN7": "(22)",
+    "REG1_FRONT_PIN8": "(25)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG1-Base.h",
+    "provides": [
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

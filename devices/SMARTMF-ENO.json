@@ -1,0 +1,43 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-ENO",
+  "deviceMacro": "DEVICE_SMARTMF_ENOCEANGATEWAY_V2",
+  "hwId": "0x230F",
+  "name": "Smart-MF Enocean Gateway V2",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "mcu": "RP2040",
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0,
+      "interruptOn": "FALLING"
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "defines": {
+    "INFO_LED_PIN": "7",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "OPENKNX_ENO_SERIAL": "Serial2",
+    "OPENKNX_ENO_UART_RX_PIN": "5",
+    "OPENKNX_ENO_UART_TX_PIN": "4",
+    "SERIAL_PORT": "Serial"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Smart-MF/Devices.h:462"
+}

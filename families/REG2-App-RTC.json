@@ -1,0 +1,42 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-App-RTC",
+  "abstract": true,
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 26,
+        "scl": 27
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "rtc",
+            "type": "rtc",
+            "address": "0x68",
+            "props": {
+              "eepromAddress": "0x57",
+              "instance": "i2c1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG2_DEVICE_RTC": null,
+    "OKNXHW_REG2_HWRTC_I2C_ADDRESS": "0x68",
+    "OKNXHW_REG2_HWRTC_I2C_EEPROM_ADDRESS": "0x57",
+    "OKNXHW_REG2_HWRTC_I2C_EEPROM_SIZE": "0x1000",
+    "OKNXHW_REG2_HWRTC_I2C_INST": "i2c1",
+    "OKNXHW_REG2_HWRTC_I2C_SCL": "27",
+    "OKNXHW_REG2_HWRTC_I2C_SDA": "26",
+    "OKNXHW_REG2_HWRTC_SRAM_RTC_USER": "45",
+    "OKNXHW_REG2_HWRTC_SRAM_RTC_USER_END": "0x3F",
+    "OKNXHW_REG2_HWRTC_SRAM_RTC_USER_START": "0x13"
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Echtzeituhr DS3231 mit EEPROM am Display-I2C"
+}

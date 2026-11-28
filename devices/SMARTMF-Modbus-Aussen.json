@@ -1,0 +1,44 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-Modbus-Aussen",
+  "deviceMacro": "DEVICE_SMARTMF_MODBUS_AUSSEN",
+  "hwId": "0x230E",
+  "name": "Smart-MF Modbus RTU Aussen",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "defines": {
+    "RS485_SERIAL": "Serial2",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "10",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "11",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "12",
+    "SMARTMF_HARDWARE_VARIANT_PIN": "26",
+    "SMARTMF_LED": "15",
+    "SMARTMF_MODBUS_DIR_PIN": "14",
+    "SMARTMF_MODBUS_RX_PIN": "5",
+    "SMARTMF_MODBUS_TX_PIN": "4"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

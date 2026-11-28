@@ -1,0 +1,90 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "UP1-GW-UART",
+  "deviceMacro": "DEVICE_UP1_GW_UART",
+  "hwId": "0x1220",
+  "name": "OpenKNX UP1 UART Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "platform": "UP1",
+  "formFactor": {
+    "type": "up",
+    "frame": false
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "beta",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP1 Unterputz-Gerät mit isolierter UART / Universal Schnittstelle.\nIsolierte Universal-Schnittstelle mit 1 Eingang und 2 Ausgängen, geeignet für u.A. TTL UART Kommunikation oder Neopixel.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",
+  "links": {
+    "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-GW-UART.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2085279-openknx-up1-uart-gateway-up1-gw-uart",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-UP1"
+  },
+  "info": {
+    "text": "KNX-TP-Unterputzgerät mit isolierter Universal-Schnittstelle (1 Eingang, 2 Ausgänge), z. B. für TTL-UART oder adressierbare LED-Streifen, dazu I2C-Anschluss für einen Temperatur-/Feuchtesensor.",
+    "url": "https://go.openknx.de/up1-gw-uart"
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 6,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "Tx",
+      "pins": {
+        "data": 20
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "Out",
+      "pins": {
+        "data": 28
+      }
+    }
+  ],
+  "defines": {
+    "I2C_SCL_PIN": "17",
+    "I2C_SDA_PIN": "16",
+    "I2C_WIRE": "Wire",
+    "OKNXHW_UP1_CONTROLLER2040": null,
+    "UART1_RX_PIN": "(21)",
+    "UART1_TX_PIN": "(20)",
+    "UART2_TX_PIN": "(28)",
+    "VISO_SENSE_PIN": "(26)"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

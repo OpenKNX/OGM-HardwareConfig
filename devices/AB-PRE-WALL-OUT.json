@@ -1,0 +1,43 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "AB-PRE-WALL-OUT",
+  "deviceMacro": "DEVICE_AB_PRE_WALL_OUT",
+  "hwId": "0x2404",
+  "name": "AB-SmartHouse Presence Wall Outside",
+  "hardwareName": "AB-PRE-WALL-OUT",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/AB-SmartHouse/logo.png"
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 10,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 9,
+      "interruptOn": "FALLING"
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 0
+  },
+  "defines": {
+    "HF_POWER_PIN": "27",
+    "HF_SERIAL": "Serial2",
+    "HF_SERIAL_SPEED": "115200",
+    "HF_UART_RX_PIN": "5",
+    "HF_UART_TX_PIN": "4",
+    "I2C_SCL_PIN": "3",
+    "I2C_SDA_PIN": "2",
+    "I2C_WIRE": "Wire1",
+    "INFO_LED_PIN": "11",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "KNX_UART_RX_PIN": "13",
+    "KNX_UART_TX_PIN": "12",
+    "PIR_PIN": "18"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

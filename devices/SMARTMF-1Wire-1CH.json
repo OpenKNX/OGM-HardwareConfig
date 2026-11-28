@@ -1,0 +1,47 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-1Wire-1CH",
+  "deviceMacro": "DEVICE_SMARTMF_1WIRE_1CH",
+  "hwId": "0x2306",
+  "name": "Smart-MF 1-Wire Gateway 1CH",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "defines": {
+    "COUNT_1WIRE_BUSMASTER": "1",
+    "COUNT_1WIRE_CHANNEL": "30",
+    "DEVICE_SMARTMF_1TE_REG_BASE": null,
+    "I2C_1WIRE_DEVICE_ADDRESSS": "0x18",
+    "I2C_BUS_1WIRE": "Wire1",
+    "I2C_SCL_1WIRE_PIN": "15",
+    "I2C_SCL_PIN": "21",
+    "I2C_SDA_1WIRE_PIN": "14",
+    "I2C_SDA_PIN": "20",
+    "I2C_WIRE": "Wire",
+    "ONEWIRE_5V_ENABLE": "5",
+    "ONEWIRE_5V_SHORT": "4"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

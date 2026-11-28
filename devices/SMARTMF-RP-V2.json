@@ -1,0 +1,49 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-RP-V2",
+  "deviceMacro": "DEVICE_SMARTMF_REALPRESENCE_V2",
+  "hwId": "0x2311",
+  "name": "Smart-MF RealPresence 2.0",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 13,
+      "tx": 12
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 18,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 17
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 11
+  },
+  "defines": {
+    "HF_POWER_PIN": "28",
+    "HF_SERIAL": "Serial2",
+    "HF_SERIAL_SPEED": "115200",
+    "HF_UART_RX_PIN": "5",
+    "HF_UART_TX_PIN": "4",
+    "I2C_SCL_PIN": "27",
+    "I2C_SDA_PIN": "26",
+    "I2C_WIRE": "Wire1",
+    "INFO_LED_PIN": "16",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "MOVE_LED_PIN": "0",
+    "MOVE_LED_PIN_ACTIVE_ON": "HIGH",
+    "PRESENCE_LED_PIN": "1",
+    "PRESENCE_LED_PIN_ACTIVE_ON": "HIGH"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

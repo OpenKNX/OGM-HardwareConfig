@@ -1,0 +1,185 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "OKNXIAO-V1-Mini-2350",
+  "deviceMacro": "OKNXHW_OPENKNXIAO_RP2350_MINI_V1",
+  "hwId": "0x1311",
+  "name": "OpenKNXiao V1 Mini RP2350",
+  "info": {
+    "text": "Kompakter OpenKNX-Controller für LED-Streifen auf Basis eines XIAO-Moduls: 8 Anschlüsse (D1–D5, D8–D10) ohne Pegelwandler, KNX über TP."
+  },
+  "mcu": "RP2350",
+  "memory": {
+    "flashMB": 2
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 25,
+      "activeOn": "LOW"
+    },
+    "button": {
+      "pin": 26,
+      "debounceMs": 0
+    }
+  },
+  "ledPalette": {
+    "BLUE": [
+      0,
+      0,
+      63
+    ],
+    "GREEN": [
+      0,
+      35,
+      0
+    ],
+    "RED": [
+      50,
+      0,
+      0
+    ],
+    "YELLOW": [
+      40,
+      30,
+      0
+    ]
+  },
+  "components": [
+    {
+      "id": "neopixel-led",
+      "type": "neopixel-led",
+      "pins": {
+        "data": 22,
+        "power": 23
+      },
+      "props": {
+        "count": 1,
+        "ledType": "NEO_GRB",
+        "order": "NEO_GRB",
+        "activeOn": "HIGH",
+        "speedHz": 800000
+      }
+    },
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "D1",
+      "pins": {
+        "data": 27
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "D2",
+      "pins": {
+        "data": 28
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "D3",
+      "pins": {
+        "data": 5
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "D4",
+      "pins": {
+        "data": 6
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "D5",
+      "pins": {
+        "data": 7
+      }
+    },
+    {
+      "id": "port-6",
+      "type": "port",
+      "n": 6,
+      "label": "D8",
+      "pins": {
+        "data": 2
+      }
+    },
+    {
+      "id": "port-7",
+      "type": "port",
+      "n": 7,
+      "label": "D9",
+      "pins": {
+        "data": 4
+      }
+    },
+    {
+      "id": "port-8",
+      "type": "port",
+      "n": 8,
+      "label": "D10",
+      "pins": {
+        "data": 3
+      }
+    }
+  ],
+  "defines": {
+    "KNXIAO_TERM_PIN1": "OKNXHW_OPENKNXIAO_D1",
+    "KNXIAO_TERM_PIN2": "OKNXHW_OPENKNXIAO_D2",
+    "KNXIAO_TERM_PIN3": "OKNXHW_OPENKNXIAO_D3",
+    "KNXIAO_TERM_PIN4": "OKNXHW_OPENKNXIAO_D4",
+    "KNXIAO_TERM_PIN5": "OKNXHW_OPENKNXIAO_D5",
+    "KNXIAO_TERM_PIN6": "OKNXHW_OPENKNXIAO_D8",
+    "KNXIAO_TERM_PIN7": "OKNXHW_OPENKNXIAO_D9",
+    "KNXIAO_TERM_PIN8": "OKNXHW_OPENKNXIAO_D10",
+    "OKNXHW_OPENKNXIAO_D0": "26",
+    "OKNXHW_OPENKNXIAO_D1": "27",
+    "OKNXHW_OPENKNXIAO_D10": "3",
+    "OKNXHW_OPENKNXIAO_D2": "28",
+    "OKNXHW_OPENKNXIAO_D3": "5",
+    "OKNXHW_OPENKNXIAO_D4": "6",
+    "OKNXHW_OPENKNXIAO_D5": "7",
+    "OKNXHW_OPENKNXIAO_D6": "0",
+    "OKNXHW_OPENKNXIAO_D7": "1",
+    "OKNXHW_OPENKNXIAO_D8": "2",
+    "OKNXHW_OPENKNXIAO_D9": "4",
+    "OKNXHW_OPENKNXIAO_LED_1_BLUE": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_GREEN": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_RED": "-1",
+    "OKNXHW_OPENKNXIAO_LED_1_YELLOW": "25",
+    "OKNXHW_OPENKNXIAO_NEOPIXEL": "22",
+    "OKNXHW_OPENKNXIAO_NEOPIXEL_PWR": "23",
+    "OKNXHW_OPENKNXIAO_RP2350": null,
+    "OKNXHW_OPENKNXIAO_V1_COMMON": null,
+    "OKNXHW_OPENKNXIAO_V1_NEOPIXEL": null,
+    "OKNXHW_OPENKNXIAO_V1_TERMINAL": null,
+    "OKNXHW_OPENKNXIAO_V1_TERMINAL_MINI": null,
+    "PREFIX_ID": "\"OKNXIAO-\"",
+    "PREFIX_NAME": "\"OpenKNXiao \""
+  },
+  "overridable": [
+    "DEVICE_FLASH_SIZE_MB",
+    "PROG_LED_PIN",
+    "PROG_LED_PIN_ACTIVE_ON"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: macro OKNXHW_OPENKNXIAO_RP2350 of the board block"
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "QuinLED-Dig2Go",
+  "deviceMacro": "DEVICE_QUINLED_DIG2GO",
+  "hwId": "0x2100",
+  "name": "QuinLED Dig2Go",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/QuinLed/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO16 (LED 1)",
+      "pins": {
+        "data": 16
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO12 (Relais)",
+      "pins": {
+        "data": 12
+      },
+      "sharedWith": [
+        "relay-1"
+      ]
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "IO12 (Relais)",
+      "pins": {
+        "coil": 12
+      }
+    }
+  ],
+  "defines": {
+    "QUINLED_ADC_GPIO": "QUINLED_EXTRA4_GPIO",
+    "QUINLED_BUTTON_GPIO": "0",
+    "QUINLED_EXTRA1_GPIO": "21",
+    "QUINLED_EXTRA2_GPIO": "22",
+    "QUINLED_EXTRA3_GPIO": "23",
+    "QUINLED_EXTRA4_GPIO": "25",
+    "QUINLED_HAS_AUDIO_INPUT": "0",
+    "QUINLED_HAS_IR": "0",
+    "QUINLED_I2C_SCL_GPIO": "QUINLED_EXTRA2_GPIO",
+    "QUINLED_I2C_SDA_GPIO": "QUINLED_EXTRA1_GPIO",
+    "QUINLED_I2S_SCK_GPIO": "18",
+    "QUINLED_I2S_SD_GPIO": "19",
+    "QUINLED_I2S_WS_GPIO": "4",
+    "QUINLED_IR_GPIO": "5",
+    "QUINLED_LED_DATA1_GPIO": "16",
+    "QUINLED_LED_PORT_COUNT": "1",
+    "QUINLED_RELAY1_GPIO": "12",
+    "QUINLED_RELAY_COUNT": "1"
+  },
+  "overridable": [
+    "DEVICE_FLASH_SIZE_MB",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "QUINLED_HAS_AUDIO_INPUT",
+    "QUINLED_HAS_IR",
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/QuinLed/Devices.h:75"
+}

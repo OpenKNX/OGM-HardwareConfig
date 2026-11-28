@@ -1,0 +1,133 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "QuinLED-Dig-Uno-V3-WiFi-AE-Plus",
+  "deviceMacro": "DEVICE_QUINLED_DIG_UNO_V3_WIFI_AE_PLUS",
+  "hwId": "0x2112",
+  "name": "QuinLED Dig-Uno V3 (WiFi + AE_Plus)",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/QuinLed/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 33
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO16 (LED 1)",
+      "pins": {
+        "data": 16
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO3 (LED 2)",
+      "pins": {
+        "data": 3
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "IO21 (LED 6 / AE+)",
+      "pins": {
+        "data": 21
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "IO17 (LED 7 / AE+)",
+      "pins": {
+        "data": 17
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "IO22 (LED 8 / AE+)",
+      "pins": {
+        "data": 22
+      }
+    },
+    {
+      "id": "port-6",
+      "type": "port",
+      "n": 6,
+      "label": "IO15 (Relais)",
+      "pins": {
+        "data": 15
+      }
+    }
+  ],
+  "defines": {
+    "QUINLED_ADC_GPIO": "36",
+    "QUINLED_AUDIO_INPUT_GPIO": "QUINLED_ADC_GPIO",
+    "QUINLED_BUTTON_GPIO": "33",
+    "QUINLED_DS18B20_GPIO": "13",
+    "QUINLED_ESP32_AE_PLUS": "1",
+    "QUINLED_EXTRA1_GPIO": "QUINLED_Q2_GPIO",
+    "QUINLED_EXTRA2_GPIO": "QUINLED_Q3_GPIO",
+    "QUINLED_EXTRA3_GPIO": "QUINLED_Q4_GPIO",
+    "QUINLED_HAS_AUDIO_INPUT": "1",
+    "QUINLED_HAS_ETHERNET": "0",
+    "QUINLED_I2S_SCK_GPIO": "32",
+    "QUINLED_I2S_SD_GPIO": "25",
+    "QUINLED_I2S_WS_GPIO": "27",
+    "QUINLED_IR_GPIO": "26",
+    "QUINLED_LED_DATA1_GPIO": "16",
+    "QUINLED_LED_DATA2_GPIO": "3",
+    "QUINLED_LED_DATA6_GPIO": "21",
+    "QUINLED_LED_DATA7_GPIO": "17",
+    "QUINLED_LED_DATA8_GPIO": "22",
+    "QUINLED_LED_PORT_COUNT": "2",
+    "QUINLED_Q1_GPIO": "15",
+    "QUINLED_Q2_GPIO": "12",
+    "QUINLED_Q3_GPIO": "2",
+    "QUINLED_Q4_GPIO": "32",
+    "QUINLED_RELAY1_GPIO": "QUINLED_Q1_GPIO",
+    "QUINLED_RELAY_COUNT": "1",
+    "QUINLED_SDCARD_CLK_GPIO": "18",
+    "QUINLED_SDCARD_CS_GPIO": "5",
+    "QUINLED_SDCARD_DI_GPIO": "23",
+    "QUINLED_SDCARD_DO_GPIO": "19",
+    "QUINLED_TEMP_SENSOR_GPIO": "QUINLED_DS18B20_GPIO"
+  },
+  "overridable": [
+    "DEVICE_FLASH_SIZE_MB",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: macro QUINLED_ESP32_AE_PLUS of the board block"
+}

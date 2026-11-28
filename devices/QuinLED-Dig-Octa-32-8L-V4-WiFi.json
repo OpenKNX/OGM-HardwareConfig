@@ -1,0 +1,144 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "QuinLED-Dig-Octa-32-8L-V4-WiFi",
+  "deviceMacro": "DEVICE_QUINLED_DIG_OCTA_32_8L_V4_WIFI",
+  "hwId": "0x2135",
+  "name": "QuinLED Dig-Octa 32-8L V4 (WiFi)",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/QuinLed/logo.png"
+  },
+  "debugSerial": "Serial",
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 34
+    }
+  },
+  "components": [
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO1 (LED 1)",
+      "pins": {
+        "data": 1
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO2 (LED 2)",
+      "pins": {
+        "data": 2
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "IO3 (LED 3)",
+      "pins": {
+        "data": 3
+      }
+    },
+    {
+      "id": "port-4",
+      "type": "port",
+      "n": 4,
+      "label": "IO4 (LED 4)",
+      "pins": {
+        "data": 4
+      }
+    },
+    {
+      "id": "port-5",
+      "type": "port",
+      "n": 5,
+      "label": "IO5 (LED 5)",
+      "pins": {
+        "data": 5
+      }
+    },
+    {
+      "id": "port-6",
+      "type": "port",
+      "n": 6,
+      "label": "IO12 (LED 6)",
+      "pins": {
+        "data": 12
+      }
+    },
+    {
+      "id": "port-7",
+      "type": "port",
+      "n": 7,
+      "label": "IO13 (LED 7)",
+      "pins": {
+        "data": 13
+      }
+    },
+    {
+      "id": "port-8",
+      "type": "port",
+      "n": 8,
+      "label": "IO14 (LED 8)",
+      "pins": {
+        "data": 14
+      }
+    },
+    {
+      "id": "port-9",
+      "type": "port",
+      "n": 9,
+      "label": "IO33 (Relais)",
+      "pins": {
+        "data": 33
+      }
+    }
+  ],
+  "defines": {
+    "KNX_IP_WIFI": null,
+    "QUINLED_BUTTON1_GPIO": "34",
+    "QUINLED_BUTTON2_GPIO": "35",
+    "QUINLED_HAS_AUDIO_INPUT": "1",
+    "QUINLED_HAS_ETHERNET": "0",
+    "QUINLED_I2C_SCL_GPIO": "16",
+    "QUINLED_I2C_SDA_GPIO": "32",
+    "QUINLED_I2S_SD_GPIO": "39",
+    "QUINLED_I2S_WS_GPIO": "17",
+    "QUINLED_LED_DATA1_GPIO": "1",
+    "QUINLED_LED_DATA2_GPIO": "2",
+    "QUINLED_LED_DATA3_GPIO": "3",
+    "QUINLED_LED_DATA4_GPIO": "4",
+    "QUINLED_LED_DATA5_GPIO": "5",
+    "QUINLED_LED_DATA6_GPIO": "12",
+    "QUINLED_LED_DATA7_GPIO": "13",
+    "QUINLED_LED_DATA8_GPIO": "14",
+    "QUINLED_LED_PORT_COUNT": "8",
+    "QUINLED_RELAY1_GPIO": "33",
+    "QUINLED_RELAY_COUNT": "1",
+    "QUINLED_SDCARD_CLK_GPIO": "15",
+    "QUINLED_SDCARD_CS_GPIO": "17",
+    "QUINLED_SDCARD_DI_GPIO": "16",
+    "QUINLED_SDCARD_DO_GPIO": "36"
+  },
+  "overridable": [
+    "KNX_IP_WIFI",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

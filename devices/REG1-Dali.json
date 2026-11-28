@@ -1,0 +1,128 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Dali",
+  "deviceMacro": "DEVICE_REG1_DALI",
+  "hwId": "0x1006",
+  "name": "OpenKNX REG1 Dali Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "stable",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene.\nREG1-App-Dali Erweiterung für den Einsatz als KNX / Dali Gateway.",
+  "links": {
+    "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Dali-Komplettbausatz.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene mit Erweiterung REG1-App-Dali für den Einsatz als KNX/DALI-Gateway."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 25,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 23
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 3
+  },
+  "components": [
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 7
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "gpio",
+        "pin": 6,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "led": {
+        "kind": "gpio",
+        "pin": 24,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "led": {
+        "kind": "gpio",
+        "pin": 22,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_APP_DALI": null,
+    "OKNXHW_REG1_APP_DALI_RX": "REG1_APP_PIN7",
+    "OKNXHW_REG1_APP_DALI_TX": "REG1_APP_PIN6",
+    "OKNXHW_REG1_CONTROLLER2040_V1": null,
+    "OKNXHW_REG1_FRONT_UNIVERSAL": null,
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)",
+    "REG1_FRONT_PIN1": "(6)",
+    "REG1_FRONT_PIN10": "(23)",
+    "REG1_FRONT_PIN3": "(7)",
+    "REG1_FRONT_PIN4": "(24)",
+    "REG1_FRONT_PIN7": "(22)",
+    "REG1_FRONT_PIN8": "(25)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG1-Dali.h",
+    "provides": [
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

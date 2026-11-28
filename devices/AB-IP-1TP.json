@@ -1,0 +1,89 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "AB-IP-1TP",
+  "deviceMacro": "DEVICE_AB_SMARTHOUSE_ESP32_P4_1TP",
+  "hwId": "0x2406",
+  "name": "AB-SmartHouse IP with 1x TP",
+  "hardwareName": "AB-IP-1TP",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/AB-SmartHouse/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 11,
+      "tx": 12
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 19,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 18,
+      "interruptOn": "FALLING"
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 33
+  },
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 21,
+        "scl": 22
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "gpio-expander-1",
+            "type": "gpio-expander",
+            "chip": "PCA9554",
+            "address": "0x20",
+            "props": {
+              "interrupt": "23",
+              "clockHz": 400000,
+              "instance": "Wire"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "defines": {
+    "ETH_PHY_RST": "51",
+    "FRONT_GA_LED_PIN": "0x0103",
+    "FRONT_GA_SWT_PIN": "0x0100",
+    "FRONT_IP_ACTIVE_LED_PIN": "0x0107",
+    "FRONT_IP_FAULT_LED_PIN": "0x0106",
+    "FRONT_LED_PIN_ACTIVE_ON": "HIGH",
+    "FRONT_PA_LED_PIN": "0x0102",
+    "FRONT_PA_SWT_PIN": "0x0101",
+    "FRONT_SWT_PIN_ACTIVE_ON": "LOW",
+    "FRONT_TP_ACTIVE_LED_PIN": "0x0104",
+    "FRONT_TP_FAULT_LED_PIN": "0x0105",
+    "INFO_LED_PIN": "20",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "KNX_ANAOUT_PIN": "32",
+    "KNX_CSB_UC1_PIN": "13",
+    "KNX_MODE1_PIN": "16",
+    "KNX_MODE2_PIN": "15",
+    "KNX_RESETB_PIN": "37",
+    "KNX_SCK_UC2_PIN": "10",
+    "KNX_TREQ_PIN": "14",
+    "KNX_TRIG_PIN": "17"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/AB-IP-1TP.h",
+    "provides": [
+      "DEVICE_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

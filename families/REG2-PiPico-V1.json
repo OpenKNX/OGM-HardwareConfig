@@ -1,0 +1,50 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PiPico-V1",
+  "abstract": true,
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 2,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 20,
+      "mode": "INPUT_PULLUP",
+      "debounceMs": 0
+    }
+  },
+  "defines": {
+    "OKNXHW_REG2_PIPICO_V1_COMMON": null,
+    "REG2_APP_PIN1": "16",
+    "REG2_APP_PIN11": "15",
+    "REG2_APP_PIN12": "14",
+    "REG2_APP_PIN13": "13",
+    "REG2_APP_PIN14": "12",
+    "REG2_APP_PIN15": "11",
+    "REG2_APP_PIN16": "10",
+    "REG2_APP_PIN2": "17",
+    "REG2_APP_PIN3": "18",
+    "REG2_APP_PIN4": "26",
+    "REG2_APP_PIN5": "27",
+    "REG2_APP_PIN6": "28",
+    "REG2_APP_PIN7": "19",
+    "REG2_TERM_PIN10": "22",
+    "REG2_TERM_PIN4": "4",
+    "REG2_TERM_PIN5": "5",
+    "REG2_TERM_PIN6": "6",
+    "REG2_TERM_PIN7": "7",
+    "REG2_TERM_PIN8": "8",
+    "REG2_TERM_PIN9": "9"
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Grundplatine REG2 PiPico V1: KNX über TP, Prog-Taster und -LED, Klemmleiste und Applikationsboard-Stecker"
+}

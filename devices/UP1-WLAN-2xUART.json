@@ -1,0 +1,54 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "UP1-WLAN-2xUART",
+  "deviceMacro": "DEVICE_UP1_WLAN_2XUART",
+  "hwId": "0x1223",
+  "name": "OpenKNX UP1 WLAN UART Gateway",
+  "info": {
+    "text": "UP1-Gerät mit XIAO ESP32-S3 (WLAN): zwei UART-Schnittstellen (je RX/TX) und I2C-Anschluss; in der Variante mit BCU zusätzlich KNX über TP."
+  },
+  "mcu": "ESP32-S3",
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": {
+        "symbol": "D8"
+      },
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": {
+        "symbol": "D7"
+      }
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": {
+      "symbol": "D6"
+    },
+    "savePower": {
+      "pin": {
+        "symbol": "D9"
+      },
+      "offLevel": "LOW",
+      "onLevel": "HIGH"
+    }
+  },
+  "defines": {
+    "I2C_SCL_PIN": "(D1)",
+    "I2C_SDA_PIN": "(D0)",
+    "I2C_WIRE": "Wire",
+    "UART1_RX_PIN": "(D2)",
+    "UART1_TX_PIN": "(D4)",
+    "UART2_RX_PIN": "(D3)",
+    "UART2_TX_PIN": "(D5)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/UP1-WLAN-2xUART.h",
+    "provides": [
+      "DEVICE_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

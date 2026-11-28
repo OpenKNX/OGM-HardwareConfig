@@ -1,0 +1,166 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-GW-RS485",
+  "deviceMacro": "DEVICE_REG1_GW_RS485",
+  "hwId": "0x1007",
+  "name": "OpenKNX REG1 RS485 Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "beta",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nVier isolierte Binäreingänge für potentialfreie Kontakte - z.B. S0\nI2C/UART Sensoranschluss für versch. Sensoren (u.A. SML)",
+  "links": {
+    "source": "https://muster.ing-dom.de/OpenKNX-REG1/OpenKNX-REG1-GW-RS485-Komplettbausatz.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2059817-openknx-rs485-gateway-up1-gw-rs485-und-reg1-gw-rs485",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene: RS485-/Modbus-RTU-Gateway, RS485 galvanisch von KNX getrennt und busversorgt, 4 isolierte Binäreingänge für potentialfreie Kontakte (z. B. S0), I2C/UART-Sensoranschluss (u. a. SML)."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "serial",
+      "index": 0,
+      "color": "Red"
+    },
+    "button": {
+      "pin": 23
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 3
+  },
+  "components": [
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 7
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "func-2",
+      "type": "button",
+      "n": 2,
+      "pins": {
+        "input": 24
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "func-3",
+      "type": "button",
+      "n": 3,
+      "pins": {
+        "input": 22
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "serial",
+        "index": 1,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "led": {
+        "kind": "serial",
+        "index": 2,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "led": {
+        "kind": "serial",
+        "index": 3,
+        "color": "Green"
+      }
+    },
+    {
+      "id": "serial-leds",
+      "type": "serial-led-chain",
+      "pins": {
+        "data": 25
+      },
+      "props": {
+        "count": 4,
+        "calibration": [
+          50,
+          35,
+          63
+        ],
+        "pulseMin": 50
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_APP_GW_RS485_BINARY_INPUT1_PIN": "REG1_APP_PIN7",
+    "OKNXHW_REG1_APP_GW_RS485_BINARY_INPUT2_PIN": "REG1_APP_PIN6",
+    "OKNXHW_REG1_APP_GW_RS485_BINARY_INPUT3_PIN": "REG1_APP_PIN5",
+    "OKNXHW_REG1_APP_GW_RS485_BINARY_INPUT4_PIN": "REG1_APP_PIN4",
+    "OKNXHW_REG1_APP_GW_RS485_BINARY_INPUT_ONLEVEL": "LOW",
+    "OKNXHW_REG1_APP_RS485": null,
+    "OKNXHW_REG1_CONTROLLER2040_V1": null,
+    "OKNXHW_REG1_FRONT_RGB": null,
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)",
+    "REG1_FRONT_PIN1": "(6)",
+    "REG1_FRONT_PIN10": "(23)",
+    "REG1_FRONT_PIN3": "(7)",
+    "REG1_FRONT_PIN4": "(24)",
+    "REG1_FRONT_PIN7": "(22)",
+    "REG1_FRONT_PIN8": "(25)",
+    "RS485_UART_DIR_PIN": "REG1_APP_PIN2",
+    "RS485_UART_RX_PIN": "REG1_APP_PIN3",
+    "RS485_UART_TX_PIN": "REG1_APP_PIN1"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-1Wire-3CH",
+  "deviceMacro": "DEVICE_SMARTMF_1WIRE_3CH",
+  "hwId": "0x2308",
+  "name": "Smart-MF 1-Wire Gateway 3CH",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 11,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 14
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 8
+  },
+  "defines": {
+    "SMARTMF_CH1_I2C1_SCL_PIN": "7",
+    "SMARTMF_CH1_I2C1_SDA_PIN": "6",
+    "SMARTMF_CH2_I2C0_SCL_PIN": "25",
+    "SMARTMF_CH2_I2C0_SDA_PIN": "24",
+    "SMARTMF_CH3_I2C1_SCL_PIN": "23",
+    "SMARTMF_CH3_I2C1_SDA_PIN": "22",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "2",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "3",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "15"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

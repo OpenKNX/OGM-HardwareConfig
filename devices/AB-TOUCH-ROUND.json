@@ -1,0 +1,45 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "AB-TOUCH-ROUND",
+  "deviceMacro": "DEVICE_AB_TOUCH_ROUND_RP2350",
+  "hwId": "0x2405",
+  "name": "AB-SmartHouse Touch Round",
+  "hardwareName": "AB-TOUCH-ROUND",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/AB-SmartHouse/logo.png"
+  },
+  "mcu": "RP2350",
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 13,
+      "tx": 12
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 10,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 9,
+      "interruptOn": "FALLING"
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 0
+  },
+  "defines": {
+    "I2C_SCL_PIN": "27",
+    "I2C_SDA_PIN": "26",
+    "I2C_WIRE": "Wire1",
+    "INFO_LED_PIN": "11",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "TOUCH_LEFT_PIN": "24",
+    "TOUCH_RIGHT_PIN": "25"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/AB-SmartHouse/Devices.h:183"
+}

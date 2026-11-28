@@ -1,0 +1,44 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "UP1-GW-2xUART",
+  "deviceMacro": "DEVICE_UP1_GW_2XUART",
+  "hwId": "0x1222",
+  "name": "OpenKNX UP1 UART Gateway",
+  "info": {
+    "text": "KNX-TP-Unterputzgerät (UP1-Controller2040) mit zwei UART-Schnittstellen (je RX/TX) und I2C-Anschluss."
+  },
+  "mcu": "RP2040",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 6,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "defines": {
+    "I2C_SCL_PIN": "17",
+    "I2C_SDA_PIN": "16",
+    "I2C_WIRE": "Wire",
+    "OKNXHW_UP1_CONTROLLER2040": null,
+    "UART1_RX_PIN": "(21)",
+    "UART1_TX_PIN": "(20)",
+    "UART2_RX_PIN": "(29)",
+    "UART2_TX_PIN": "(28)"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT names Controller2040 (OpenKNX controller with RP2040)"
+}

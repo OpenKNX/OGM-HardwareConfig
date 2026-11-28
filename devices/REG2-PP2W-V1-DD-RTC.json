@@ -1,0 +1,19 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PP2W-V1-DD-RTC",
+  "deviceMacro": "DEVICE_REG2_PIPICO2_W_V1_DD_RTC",
+  "hwId": "0x1132",
+  "name": "OpenKNX REG2 PiPico2 W V1 Display RTC",
+  "info": {
+    "text": "OpenKNX REG2 mit Raspberry Pi Pico 2 W (RP2350), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs, Gerätedisplay 128×64 (I2C) mit Navigationstasten und zwei Front-LEDs, Echtzeituhr (DS3231)."
+  },
+  "extends": [
+    "REG2-PiPico-V1",
+    "REG2-PiPico-SaveInterrupt",
+    "REG2-PP2W",
+    "REG2-Front-DD",
+    "REG2-App-RTC"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

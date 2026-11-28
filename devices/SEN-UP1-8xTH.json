@@ -1,0 +1,52 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SEN-UP1-8xTH",
+  "deviceMacro": "DEVICE_SEN_UP1_8XTH",
+  "hwId": "0x1200",
+  "name": "OpenKNX UP1 8xSensor",
+  "info": {
+    "text": "KNX-TP-Unterputz-Sensormodul (Kennung SEN-UP1-8xTH) mit 8 herausgeführten I2C-Kanälen."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 6,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "defines": {
+    "OKNXHW_SENSOR_A1_SCL_PIN": "(29)",
+    "OKNXHW_SENSOR_A2_SDA_PIN": "(28)",
+    "OKNXHW_SENSOR_B1_SCL_PIN": "(27)",
+    "OKNXHW_SENSOR_B2_SDA_PIN": "(26)",
+    "OKNXHW_SENSOR_C1_SCL_PIN": "(25)",
+    "OKNXHW_SENSOR_C2_SDA_PIN": "(24)",
+    "OKNXHW_SENSOR_D1_SCL_PIN": "(23)",
+    "OKNXHW_SENSOR_D2_SDA_PIN": "(22)",
+    "OKNXHW_SENSOR_E1_SCL_PIN": "(21)",
+    "OKNXHW_SENSOR_E2_SDA_PIN": "(20)",
+    "OKNXHW_SENSOR_F1_SCL_PIN": "(19)",
+    "OKNXHW_SENSOR_F2_SDA_PIN": "(18)",
+    "OKNXHW_SENSOR_G1_SCL_PIN": "(17)",
+    "OKNXHW_SENSOR_G2_SDA_PIN": "(16)",
+    "OKNXHW_SENSOR_H1_SCL_PIN": "(15)",
+    "OKNXHW_SENSOR_H2_SDA_PIN": "(14)",
+    "OKNXHW_UP1_CONTROLLER2040": null
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

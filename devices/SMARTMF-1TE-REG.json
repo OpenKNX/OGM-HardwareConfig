@@ -1,0 +1,36 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-1TE-REG",
+  "deviceMacro": "DEVICE_SMARTMF_1TE_REG",
+  "hwId": "0x2305",
+  "name": "Smart-MF 1TE REG",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "defines": {
+    "DEVICE_SMARTMF_1TE_REG_BASE": null
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

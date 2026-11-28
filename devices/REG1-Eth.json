@@ -1,0 +1,159 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Eth",
+  "deviceMacro": "DEVICE_REG1_ETH",
+  "hwId": "0x1001",
+  "name": "OpenKNX REG1 LAN Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "platform": "REG1",
+  "formFactor": {
+    "type": "reg",
+    "units": 1
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp",
+    "lan"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "stable",
+  "availability": [
+    "opensource",
+    "pcb"
+  ],
+  "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und REG1-App-Eth Erweiterung mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",
+  "links": {
+    "source": "https://muster.ing-dom.de/OpenKNX-REG1/",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1917749-openknx-ip-router",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  },
+  "info": {
+    "text": "KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene mit Erweiterung REG1-App-Eth (10/100Base-T Ethernet), komplett busversorgt, für die Verbindung von KNX und IP.",
+    "url": "https://device.openknx.de/REG1-Eth"
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 25,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 23
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 3
+  },
+  "components": [
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 26,
+        "mosi": 27,
+        "miso": 28
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "eth",
+            "type": "ethernet-spi",
+            "pins": {
+              "cs": 29,
+              "int": 17,
+              "rst": 18
+            },
+            "props": {
+              "instance": "SPI1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 7
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "label": "Info",
+      "led": {
+        "kind": "gpio",
+        "pin": 6,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "label": "IP",
+      "led": {
+        "kind": "gpio",
+        "pin": 24,
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-3",
+      "type": "info-led",
+      "n": 3,
+      "label": "KNX",
+      "led": {
+        "kind": "gpio",
+        "pin": 22,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG1_APP_ETH": null,
+    "OKNXHW_REG1_CONTROLLER2040_V1": null,
+    "OKNXHW_REG1_FRONT_AUTO": null,
+    "OPENKNX_LEDCOLOR_CALIBRATION": "{50, 35, 63}",
+    "OPENKNX_SERIALLED_ENABLE": null,
+    "PIN_SD_SS": "REG1_APP_PIN7",
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)",
+    "REG1_FRONT_PIN1": "(6)",
+    "REG1_FRONT_PIN10": "(23)",
+    "REG1_FRONT_PIN3": "(7)",
+    "REG1_FRONT_PIN4": "(24)",
+    "REG1_FRONT_PIN7": "(22)",
+    "REG1_FRONT_PIN8": "(25)"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/REG1-Eth.h",
+    "provides": [
+      "DEVICE_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

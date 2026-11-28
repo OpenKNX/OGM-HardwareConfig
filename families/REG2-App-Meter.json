@@ -1,0 +1,14 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-App-Meter",
+  "abstract": true,
+  "defines": {
+    "OKNXHW_REG2_METER": null,
+    "OKNXHW_REG2_MSENS_1_SCL0_RX_PIN": "5",
+    "OKNXHW_REG2_MSENS_1_SDA0_TX_PIN": "4",
+    "OKNXHW_REG2_MSENS_2_SCL1_RX_PIN": "7",
+    "OKNXHW_REG2_MSENS_2_SDA1_TX_PIN": "6"
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Zähler-Sensoranschlüsse an der Klemmleiste"
+}

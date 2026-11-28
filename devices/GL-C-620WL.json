@@ -1,0 +1,128 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "GL-C-620WL",
+  "deviceMacro": "DEVICE_GL_C_620WL",
+  "hwId": "0x2002",
+  "name": "Gledopto GL-C-620WL ESP32",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Gledopto/logo.png"
+  },
+  "mcu": "ESP32",
+  "debugSerial": "Serial",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 1,
+      "rx": 36,
+      "tx": 3
+    },
+    "ip": {
+      "default": "lan"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 13
+    }
+  },
+  "components": [
+    {
+      "id": "eth-rmii",
+      "type": "ethernet-rmii",
+      "pins": {
+        "MDC": 23,
+        "MDIO": 33,
+        "POWER": 5
+      },
+      "props": {
+        "phy": "ETH_PHY_LAN8720",
+        "addr": 1,
+        "clockMode": "ETH_CLOCK_GPIO0_IN"
+      }
+    },
+    {
+      "id": "port-1",
+      "type": "port",
+      "n": 1,
+      "label": "IO16 (LED 1)",
+      "pins": {
+        "data": 16
+      }
+    },
+    {
+      "id": "port-2",
+      "type": "port",
+      "n": 2,
+      "label": "IO2 (LED 2)",
+      "pins": {
+        "data": 2
+      }
+    },
+    {
+      "id": "port-3",
+      "type": "port",
+      "n": 3,
+      "label": "IO18 (Relais)",
+      "pins": {
+        "data": 18
+      },
+      "sharedWith": [
+        "relay-1"
+      ]
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "IO18 (Relais)",
+      "pins": {
+        "coil": 18
+      }
+    }
+  ],
+  "defines": {
+    "GLEDOPTO_BUTTON_GPIO": "13",
+    "GLEDOPTO_ETHERNET_CLK_IN_GPIO": "0",
+    "GLEDOPTO_ETHERNET_CLK_MODE": "ETH_CLOCK_GPIO0_IN",
+    "GLEDOPTO_ETHERNET_CRS_DV_GPIO": "27",
+    "GLEDOPTO_ETHERNET_MDC_GPIO": "23",
+    "GLEDOPTO_ETHERNET_MDIO_GPIO": "33",
+    "GLEDOPTO_ETHERNET_POWER_GPIO": "5",
+    "GLEDOPTO_ETHERNET_RXD0_GPIO": "25",
+    "GLEDOPTO_ETHERNET_RXD1_GPIO": "26",
+    "GLEDOPTO_ETHERNET_TXD0_GPIO": "19",
+    "GLEDOPTO_ETHERNET_TXD1_GPIO": "22",
+    "GLEDOPTO_ETHERNET_TXEN_GPIO": "21",
+    "GLEDOPTO_LED_DATA1_GPIO": "16",
+    "GLEDOPTO_LED_DATA2_GPIO": "2",
+    "GLEDOPTO_RELAIS1_GPIO": "18"
+  },
+  "overridable": [
+    "ETH_CLK_MODE",
+    "ETH_PHY_ADDR",
+    "ETH_PHY_MDC",
+    "ETH_PHY_MDIO",
+    "ETH_PHY_POWER",
+    "ETH_PHY_TYPE",
+    "KNX_SERIAL",
+    "KNX_UART_NUM",
+    "KNX_UART_RX_PIN",
+    "KNX_UART_TX_PIN",
+    "PROG_BUTTON_PIN",
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Gledopto/Devices.h:162"
+}

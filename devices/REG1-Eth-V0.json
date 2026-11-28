@@ -1,0 +1,75 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG1-Eth-V0",
+  "deviceMacro": "DEVICE_REG1_ETH_V0",
+  "hwId": "0x1000",
+  "name": "OpenKNX REG1 LAN Gateway V0",
+  "info": {
+    "text": "Frühe Version des REG1 LAN Gateway (Controller2040 V00.01–V00.89): KNX-TP-Reiheneinbaugerät für die 35-mm-Hutschiene mit Erweiterung REG1-App-Eth (Ethernet über SPI)."
+  },
+  "mcu": "RP2040",
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 2,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 6
+  },
+  "components": [
+    {
+      "id": "spi-1",
+      "type": "spi-bus",
+      "pins": {
+        "sck": 26,
+        "mosi": 27,
+        "miso": 28
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "eth",
+            "type": "ethernet-spi",
+            "pins": {
+              "cs": 29,
+              "int": 17,
+              "rst": 18
+            },
+            "props": {
+              "instance": "SPI1"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "defines": {
+    "INFO_LED_PIN": "(3)",
+    "INFO_LED_PIN_ACTIVE_ON": "HIGH",
+    "OKNXHW_REG1_APP_ETH": null,
+    "OKNXHW_REG1_CONTROLLER2040": null,
+    "PIN_SD_SS": "REG1_APP_PIN7",
+    "REG1_APP_PIN1": "(29)",
+    "REG1_APP_PIN2": "(28)",
+    "REG1_APP_PIN3": "(27)",
+    "REG1_APP_PIN4": "(26)",
+    "REG1_APP_PIN5": "(18)",
+    "REG1_APP_PIN6": "(17)",
+    "REG1_APP_PIN7": "(16)"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT names Controller2040 (OpenKNX controller with RP2040)"
+}

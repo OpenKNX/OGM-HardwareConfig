@@ -1,0 +1,91 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-Front-DD",
+  "abstract": true,
+  "components": [
+    {
+      "id": "i2c-1",
+      "type": "i2c-bus",
+      "pins": {
+        "sda": 26,
+        "scl": 27
+      },
+      "props": {
+        "devices": [
+          {
+            "id": "gpio-expander-1",
+            "type": "gpio-expander",
+            "chip": "PCA9557",
+            "address": "0x18",
+            "props": {
+              "clockHz": 400000,
+              "instance": "openknxScheduledWire"
+            }
+          },
+          {
+            "id": "display",
+            "type": "display",
+            "address": "0x3C",
+            "props": {
+              "width": 128,
+              "height": 64,
+              "instance": "openknxScheduledWire"
+            }
+          }
+        ],
+        "scheduler": true
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "label": "rot, links",
+      "led": {
+        "kind": "gpio",
+        "pin": {
+          "expander": "gpio-expander-1",
+          "pin": 1
+        },
+        "activeOn": "HIGH"
+      }
+    },
+    {
+      "id": "info-2",
+      "type": "info-led",
+      "n": 2,
+      "label": "grün, rechts",
+      "led": {
+        "kind": "gpio",
+        "pin": {
+          "expander": "gpio-expander-1",
+          "pin": 2
+        },
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "FRONT_CTRL_DOWN": "0x104",
+    "FRONT_CTRL_LED1_R": "0x101",
+    "FRONT_CTRL_LED2_G": "0x102",
+    "FRONT_CTRL_LEFT": "0x100",
+    "FRONT_CTRL_LEFT2": "0x103",
+    "FRONT_CTRL_OK": "0x106",
+    "FRONT_CTRL_RIGHT": "0x105",
+    "FRONT_CTRL_UP": "0x107",
+    "OKNXHW_REG2_DD_FRONT_LEDS": null,
+    "OKNXHW_REG2_DEVICE_DISPLAY": null,
+    "OKNXHW_REG2_DEVICE_DISPLAY_HEIGHT": "64",
+    "OKNXHW_REG2_DEVICE_DISPLAY_WIDTH": "128",
+    "OKNXHW_REG2_HWDISPLAY_I2C_ADDRESS": "0x3C",
+    "OKNXHW_REG2_HWDISPLAY_I2C_INST": "openknxScheduledWire",
+    "OKNXHW_REG2_HWDISPLAY_I2C_SCL": "27",
+    "OKNXHW_REG2_HWDISPLAY_I2C_SDA": "26",
+    "OKNXHW_REG2_HWRTCLOCK_I2C_ADDRESS": "0x68",
+    "OPENKNX_PCA9557_PINS": "FRONT_CTRL_LEFT, FRONT_CTRL_LED1_R, FRONT_CTRL_LED2_G, FRONT_CTRL_LEFT2, FRONT_CTRL_DOWN, FRONT_CTRL_RIGHT, FRONT_CTRL_OK, FRONT_CTRL_UP",
+    "OPENKNX_PCA9557_PINS_COUNT": "8"
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Gerätedisplay-Frontplatine: Display 128x64 und PCA9557 (Navigationstasten, rote und grüne Front-LED) an I2C GP26/27"
+}

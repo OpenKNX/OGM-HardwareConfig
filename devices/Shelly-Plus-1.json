@@ -1,0 +1,89 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "Shelly-Plus-1",
+  "deviceMacro": "DEVICE_SHELLY_PLUS_1",
+  "hwId": "0x2500",
+  "name": "Shelly Plus 1",
+  "thirdParty": true,
+  "info": {
+    "text": "Shelly Plus 1: 1 Relais (potentialfrei), 1 Schalteingang, Gerätetemperatur. KNX über WLAN.",
+    "url": "https://www.shelly.com",
+    "logo": "HardwareConfig/Others/Shelly/logo.png"
+  },
+  "mcu": "ESP32",
+  "memory": {
+    "flashMB": 4
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 0,
+      "activeOn": "LOW"
+    },
+    "button": {
+      "pin": {
+        "symbol": "SHELLY_BUTTON_GPIO"
+      },
+      "interruptOn": "FALLING"
+    }
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 4
+      }
+    },
+    {
+      "id": "temperature",
+      "type": "temperature-sensor",
+      "props": {
+        "deviceTemperature": true
+      }
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "O1",
+      "pins": {
+        "coil": 26
+      }
+    }
+  ],
+  "defines": {
+    "SHELLY_ADDON_ANALOG_GPIO": "3",
+    "SHELLY_ADDON_DATA_IN_GPIO": "1",
+    "SHELLY_ADDON_DATA_OUT_GPIO": "0",
+    "SHELLY_ADDON_DIGITAL_GPIO": "19",
+    "SHELLY_BUTTON_GPIO": "25",
+    "SHELLY_NTC_GPIO": "32",
+    "SHELLY_RELAY_ACTIVE_ON": "HIGH",
+    "SHELLY_SUPPLY_SENSE_GPIO": "33"
+  },
+  "overridable": [
+    {
+      "macro": "PROG_BUTTON_PIN",
+      "with": [
+        "PROG_BUTTON_PIN_INTERRUPT_ON"
+      ]
+    },
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG",
+    "SHELLY_BUTTON_GPIO"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Shelly/Devices.h:28"
+}

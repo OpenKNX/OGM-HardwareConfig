@@ -1,0 +1,79 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SOM-UP",
+  "deviceMacro": "DEVICE_SMARTMF_SOM_UP",
+  "hwId": "0x2301",
+  "name": "Smart-MF Soundmodul UP",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 2,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 13
+  },
+  "components": [
+    {
+      "id": "func-1",
+      "type": "button",
+      "n": 1,
+      "pins": {
+        "input": 1
+      },
+      "props": {
+        "function": "func"
+      }
+    },
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 4,
+        "2": 5,
+        "3": 19,
+        "4": 18,
+        "pulse": 14
+      }
+    },
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "led": {
+        "kind": "gpio",
+        "pin": 29,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "PLAYER_I2S_BCLK_PIN": "8",
+    "PLAYER_I2S_DATA_PIN": "20",
+    "PLAYER_I2S_MCLK_PIN": "-1",
+    "PLAYER_POWER_PIN": "3",
+    "PLAYER_UART_RX_PIN": "9",
+    "PLAYER_UART_TX_PIN": "8",
+    "SOM_BASE": null,
+    "SmartMF_HardwareRevision_PIN1": "10",
+    "SmartMF_HardwareRevision_PIN2": "11",
+    "SmartMF_HardwareRevision_PIN3": "12"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

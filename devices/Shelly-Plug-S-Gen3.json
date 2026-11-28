@@ -1,0 +1,82 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "Shelly-Plug-S-Gen3",
+  "deviceMacro": "DEVICE_SHELLY_PLUG_S_GEN3",
+  "hwId": "0x2511",
+  "name": "Shelly Plug S MTR Gen3",
+  "thirdParty": true,
+  "info": {
+    "text": "Shelly Plug S MTR Gen3: Zwischenstecker, 1 Relais, Leistungsmessung, Gerätetemperatur, LED-Ring. KNX über WLAN.",
+    "url": "https://www.shelly.com",
+    "logo": "HardwareConfig/Others/Shelly/logo.png"
+  },
+  "mcu": "ESP32-C3",
+  "memory": {
+    "flashMB": 8
+  },
+  "debugSerial": "Serial",
+  "knx": {
+    "ip": {
+      "default": "wifi"
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": -1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 18,
+      "interruptOn": "FALLING"
+    }
+  },
+  "components": [
+    {
+      "id": "power-meter",
+      "type": "power-meter"
+    },
+    {
+      "id": "temperature",
+      "type": "temperature-sensor",
+      "props": {
+        "deviceTemperature": true
+      }
+    },
+    {
+      "id": "relay-1",
+      "type": "relay",
+      "n": 1,
+      "label": "O1",
+      "pins": {
+        "coil": 4
+      }
+    }
+  ],
+  "defines": {
+    "SHELLY_BL0942_RX_GPIO": "6",
+    "SHELLY_BL0942_TX_GPIO": "7",
+    "SHELLY_BUTTON_GPIO": "18",
+    "SHELLY_LED_RING_GPIO": "5",
+    "SHELLY_NTC_GPIO": "3",
+    "SHELLY_PM_BL0942": null,
+    "SHELLY_RELAY_ACTIVE_ON": "HIGH"
+  },
+  "overridable": [
+    {
+      "macro": "PROG_BUTTON_PIN",
+      "with": [
+        "PROG_BUTTON_PIN_INTERRUPT_ON"
+      ]
+    },
+    {
+      "macro": "PROG_LED_PIN",
+      "with": [
+        "PROG_LED_PIN_ACTIVE_ON"
+      ]
+    },
+    "SERIAL_DEBUG"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: include/HardwareConfig/Others/Shelly/Devices.h:214"
+}

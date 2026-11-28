@@ -1,0 +1,140 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "UP1-TAS-4x",
+  "deviceMacro": "DEVICE_UP1_TAS_4X",
+  "hwId": "0x1203",
+  "name": "OpenKNX UP1 Taster",
+  "vendor": "OpenKNX",
+  "category": "control",
+  "platform": "UP1",
+  "formFactor": {
+    "type": "up",
+    "frame": true
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "beta",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP1 Gerät für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme mit handelsüblichen Tastwippen mit oder ohne Status-LED.\nErweiterbar mit einer Taster-Extension für ein weiteres 55mm Feld mit Tastwippen (insgesamt 8 Taster und 4 Status-LED).\n2 Binäreingänge sowie I2C Sensoranschluss für separaten Temp/Feuchtesensor (z.B. SHT31).",
+  "links": {
+    "source": "https://muster.ing-dom.de/OpenKNX-UP1/OpenKNX-UP1-TAS-4x.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2030358-openknx-4fach-taster-mit-2-rgb-statusleuchten",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-UP1"
+  },
+  "info": {
+    "text": "KNX-TP-Gerät für 60-mm-UP-Dosen und 55-mm-Programme mit Tastwippen: 4 Taster, 2 RGB-Status-LEDs, erweiterbar um ein zweites 55-mm-Feld (insgesamt 8 Taster, 4 LEDs); 2 Binäreingänge, I2C-Anschluss für Temperatur-/Feuchtesensor."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 5,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 4
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 2
+  },
+  "components": [
+    {
+      "id": "binary-inputs",
+      "type": "binary-inputs",
+      "pins": {
+        "1": 9,
+        "2": 8
+      },
+      "props": {
+        "onLevel": "LOW"
+      }
+    },
+    {
+      "id": "sled-1",
+      "type": "status-led",
+      "n": 1,
+      "props": {
+        "ledId": "10"
+      }
+    },
+    {
+      "id": "sled-2",
+      "type": "status-led",
+      "n": 2,
+      "props": {
+        "ledId": "11"
+      }
+    },
+    {
+      "id": "sled-3",
+      "type": "status-led",
+      "n": 3,
+      "props": {
+        "ledId": "12"
+      }
+    },
+    {
+      "id": "sled-4",
+      "type": "status-led",
+      "n": 4,
+      "props": {
+        "ledId": "13"
+      }
+    }
+  ],
+  "defines": {
+    "I2C_SCL_PIN": "13",
+    "I2C_SDA_PIN": "12",
+    "I2C_WIRE": "Wire",
+    "LED1_ACTIVE_ON": "LOW",
+    "LED1_B_PIN": "19",
+    "LED1_EXT_ACTIVE_ON": "LOW",
+    "LED1_EXT_B_PIN": "22",
+    "LED1_EXT_G_PIN": "24",
+    "LED1_EXT_R_PIN": "25",
+    "LED1_G_PIN": "17",
+    "LED1_R_PIN": "18",
+    "LED2_ACTIVE_ON": "LOW",
+    "LED2_B_PIN": "7",
+    "LED2_EXT_ACTIVE_ON": "LOW",
+    "LED2_EXT_B_PIN": "15",
+    "LED2_EXT_G_PIN": "14",
+    "LED2_EXT_R_PIN": "20",
+    "LED2_G_PIN": "11",
+    "LED2_R_PIN": "10",
+    "TASTE1_EXT_PIN": "21",
+    "TASTE1_PIN": "26",
+    "TASTE2_EXT_PIN": "23",
+    "TASTE2_PIN": "27",
+    "TASTE3_EXT_PIN": "16",
+    "TASTE3_PIN": "29",
+    "TASTE4_EXT_PIN": "6",
+    "TASTE4_PIN": "28"
+  },
+  "code": {
+    "file": "HardwareConfig/Code/UP1-TAS-4x.h",
+    "provides": [
+      "DEVICE_INIT",
+      "LED_INIT"
+    ]
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PPW-V1",
+  "deviceMacro": "DEVICE_REG2_PIPICO_W_V1",
+  "hwId": "0x1110",
+  "name": "OpenKNX REG2 PiPico W V1",
+  "info": {
+    "text": "OpenKNX REG2 mit Raspberry Pi Pico W (RP2040), KNX über TP oder IP über WLAN (je nach Firmware), Klemmleiste mit 7 GPIOs."
+  },
+  "extends": [
+    "REG2-PiPico-V1",
+    "REG2-PiPico-SaveInterrupt",
+    "REG2-PPW"
+  ],
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: HW_INFO_TEXT"
+}

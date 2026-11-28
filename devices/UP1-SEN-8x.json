@@ -1,0 +1,78 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "UP1-SEN-8x",
+  "deviceMacro": "DEVICE_UP1_SEN_8X",
+  "hwId": "0x1201",
+  "name": "OpenKNX UP1 8xSensor",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "platform": "UP1",
+  "formFactor": {
+    "type": "up",
+    "frame": false
+  },
+  "mcu": "RP2040",
+  "network": [
+    "knx-tp"
+  ],
+  "power": [
+    "bus"
+  ],
+  "status": "stable",
+  "availability": [
+    "opensource",
+    "kit",
+    "pcb"
+  ],
+  "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",
+  "links": {
+    "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-UP1-SEN-8x.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-UP1"
+  },
+  "info": {
+    "text": "KNX-TP-Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3,3 V und GND; an den Klemmen liegen 16 ESD-geschützte GPIOs mit optionalen Pull-ups."
+  },
+  "knx": {
+    "tp": {
+      "serial": "Serial1",
+      "uart": 0,
+      "rx": 1,
+      "tx": 0
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 6,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 7
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 5
+  },
+  "defines": {
+    "OKNXHW_SENSOR_A1_SCL_PIN": "(29)",
+    "OKNXHW_SENSOR_A2_SDA_PIN": "(28)",
+    "OKNXHW_SENSOR_B1_SCL_PIN": "(27)",
+    "OKNXHW_SENSOR_B2_SDA_PIN": "(26)",
+    "OKNXHW_SENSOR_C1_SCL_PIN": "(25)",
+    "OKNXHW_SENSOR_C2_SDA_PIN": "(24)",
+    "OKNXHW_SENSOR_D1_SCL_PIN": "(23)",
+    "OKNXHW_SENSOR_D2_SDA_PIN": "(22)",
+    "OKNXHW_SENSOR_E1_SCL_PIN": "(21)",
+    "OKNXHW_SENSOR_E2_SDA_PIN": "(20)",
+    "OKNXHW_SENSOR_F1_SCL_PIN": "(19)",
+    "OKNXHW_SENSOR_F2_SDA_PIN": "(18)",
+    "OKNXHW_SENSOR_G1_SCL_PIN": "(17)",
+    "OKNXHW_SENSOR_G2_SDA_PIN": "(16)",
+    "OKNXHW_SENSOR_H1_SCL_PIN": "(15)",
+    "OKNXHW_SENSOR_H2_SDA_PIN": "(14)",
+    "OKNXHW_UP1_CONTROLLER2040": null
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25; mcu: catalog origin/v1-registry"
+}

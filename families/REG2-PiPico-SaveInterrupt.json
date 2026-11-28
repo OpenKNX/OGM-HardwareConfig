@@ -1,0 +1,13 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PiPico-SaveInterrupt",
+  "abstract": true,
+  "powerFail": {
+    "saveInterrupt": 21
+  },
+  "defines": {
+    "OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT": null
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Spannungsausfall-Erkennung an GP21"
+}

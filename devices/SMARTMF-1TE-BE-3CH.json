@@ -1,0 +1,43 @@
+{
+  "$schema": "schema.json",
+  "schemaVersion": "1.0",
+  "id": "SMARTMF-1TE-BE-3CH",
+  "deviceMacro": "DEVICE_SMARTMF_1TE_BE_3CH",
+  "hwId": "0x2304",
+  "name": "Smart-MF S0-Zählermodul",
+  "thirdParty": true,
+  "info": {
+    "logo": "HardwareConfig/Others/Smart-MF/logo.png"
+  },
+  "knx": {
+    "tp": {
+      "uart": 0,
+      "rx": 17,
+      "tx": 16
+    }
+  },
+  "prog": {
+    "led": {
+      "kind": "gpio",
+      "pin": 1,
+      "activeOn": "HIGH"
+    },
+    "button": {
+      "pin": 0
+    }
+  },
+  "powerFail": {
+    "saveInterrupt": 29
+  },
+  "defines": {
+    "SMARTMF_BE1_PIN": "14",
+    "SMARTMF_BE2_PIN": "15",
+    "SMARTMF_BE3_PIN": "4",
+    "SMARTMF_BE_VCC_PIN": "5",
+    "SMARTMF_HARDWARE_REVISION_ID1_PIN": "10",
+    "SMARTMF_HARDWARE_REVISION_ID2_PIN": "11",
+    "SMARTMF_HARDWARE_REVISION_ID3_PIN": "12",
+    "SMARTMF_HARDWARE_VARIANT_PIN": "26"
+  },
+  "source": "Migration aus den Board-Headern von OGM-HardwareConfig, Stand 2026-11-25"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../devices/schema.json",
+  "schemaVersion": "1.0",
+  "id": "REG2-PP",
+  "abstract": true,
+  "mcu": "RP2040",
+  "components": [
+    {
+      "id": "info-1",
+      "type": "info-led",
+      "n": 1,
+      "label": "Pico-LED",
+      "led": {
+        "kind": "gpio",
+        "pin": 25,
+        "activeOn": "HIGH"
+      }
+    }
+  ],
+  "defines": {
+    "OKNXHW_REG2_PIPICO_V1_LED1": null,
+    "PREFIX_ID": "\"REG2-PP-V1\"",
+    "PREFIX_NAME": "\"OpenKNX REG2 PiPico V1\""
+  },
+  "source": "Aus den REG2-Gerätedateien der Migration (Stand 2026-11-25) zerlegt; jedes Gerät setzt sich aus Modul und Bausteinen zusammen; Modul Raspberry Pi Pico (RP2040), Pico-LED als Info-LED"
+}
