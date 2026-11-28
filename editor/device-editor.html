@@ -1,0 +1,739 @@
+<!doctype html>
+<!--
+  OpenKNX device editor: edit the device files (devices/*.json, families/*.json) of the device registry.
+  Concept and author: Erkan Çolak
+  One file, no external libraries, works offline (open it in Chrome or Edge).
+  The form is built from schema.json: every field of the schema can be edited, a new field of the schema needs no change here.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Erkan Çolak">
+<title>OpenKNX Geräte-Editor</title>
+<style>
+/* look of the OpenKNX web pages (OFM-Network web/assets/base.css): black navigation, green #449841, white content */
+* { box-sizing:border-box; margin:0; padding:0; }
+body { display:flex; flex-direction:column; min-height:100vh; font-family:sans-serif; font-size:14px; line-height:1.45; background:#fff; color:#111; }
+button, input, select, textarea { font-family:inherit; font-size:inherit; color:inherit; }
+header.top { background:#000; display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; padding:8px 24px; position:sticky; top:0; z-index:2; box-shadow:0 3px 4px rgba(0,0,0,.18); }
+.logo svg { height:38px; width:auto; display:block; }
+.nav-title { color:#fff; font-weight:600; }
+.menu { display:flex; flex-wrap:wrap; align-items:center; gap:4px; flex:1; }
+.menu label { color:#aaa; font-size:.85em; }
+.menu select, .menu input[type=search] { background:#111; color:#ddd; border:1px solid #333; padding:5px 8px; }
+.menu select { min-width:260px; max-width:360px; }
+.menu input[type=search] { width:150px; }
+.menu button { background:none; border:none; border-bottom:3px solid transparent; color:#aaa; padding:8px 12px; cursor:pointer; transition:all .15s; }
+.menu button:hover:not(:disabled) { color:#fff; border-bottom-color:#449841; }
+.menu button.primary { color:#fff; border-bottom-color:#449841; }
+.menu button:disabled { opacity:.4; cursor:default; }
+#state { color:#666; font-size:.8em; margin-left:auto; }
+footer { margin-top:auto; background:#000; color:#666; font-size:.8em; padding:12px 24px; display:flex; flex-wrap:wrap; gap:6px 18px; border-top:1px solid #222; }
+footer .nav-firm { color:#aaa; font-weight:bold; }
+footer a { color:#449841; text-decoration:none; }
+main { flex:1; padding:1.5em 24px 2em; min-width:0; display:flex; flex-direction:column; }
+h1 { font-size:1.25em; font-weight:600; margin-bottom:.3em; color:#111; }
+h2 { font-size:.95em; font-weight:600; margin:1.2em 0 .6em; color:#449841; text-transform:uppercase; letter-spacing:.08em; }
+.meta { color:#666; font-size:.8em; margin-bottom:1em; }
+.toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:1em; }
+button { padding:6px 12px; border:1px solid #bbb; background:#fff; cursor:pointer; }
+button:hover { border-color:#449841; color:#449841; }
+button.primary { background:#449841; border-color:#449841; color:#fff; }
+button.primary:hover { background:#5ab857; color:#fff; }
+button:disabled { opacity:.45; cursor:default; }
+.cols { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:2em; align-items:start; }
+@media (max-width:1100px) { .cols { grid-template-columns:1fr; } }
+.tabs { display:flex; gap:0; margin-bottom:.8em; border-bottom:1px solid #bbb; }
+.tabs button { border:none; border-bottom:3px solid transparent; background:none; padding:6px 14px; color:#666; }
+.tabs button.on { border-bottom-color:#449841; color:#111; font-weight:600; }
+fieldset { border:1px solid #eee; margin:8px 0; padding:4px 12px 10px; }
+legend { color:#449841; font-weight:600; font-size:.8em; text-transform:uppercase; letter-spacing:.08em; padding:0 6px; }
+.row { display:grid; grid-template-columns:170px 1fr auto; gap:6px; align-items:start; margin:5px 0; }
+.row > label { padding-top:6px; color:#888; word-break:break-word; }
+.row input[type=text], .row input[type=number], .row select, .row textarea, .kv > input { width:100%; padding:5px 7px; border:1px solid #bbb; background:#fff; }
+.row input:focus, .row select:focus, .row textarea:focus, .kv > input:focus { outline:none; border-color:#449841; }
+.row textarea { min-height:60px; }
+.help { grid-column:2 / 4; color:#666; font-size:.8em; margin-top:-2px; }
+fieldset > .help { margin:0 0 6px; }
+.x { border:none; background:none; color:#d32f2f; padding:4px 6px; }
+.x:hover { color:#ff5555; }
+.add { margin-top:6px; font-size:.85em; }
+select.add { padding:4px 6px; border:1px dashed #449841; background:#fff; color:#449841; }
+.kv { display:grid; grid-template-columns:150px 1fr auto; gap:6px; margin:3px 0; align-items:start; }
+/* value editor inside a key/value row or a form choice: no own label column */
+.kv > .row, .row > div > .row { grid-template-columns:1fr auto; margin:0; }
+.kv > .row > label, .row > div > .row > label { display:none; }
+.kv > .row > .help, .row > div > .row > .help { grid-column:1 / 3; }
+.item { border-left:3px solid #eee; padding-left:8px; margin:6px 0; }
+.item:hover { border-left-color:#449841; }
+aside.check { position:sticky; top:72px; }
+#errors div { padding:6px 0; border-top:1px solid #eee; font-size:.88em; }
+#errors .e { color:#d32f2f; } #errors .w { color:#b26a00; } #errors .ok { color:#449841; font-weight:600; }
+#json { width:100%; min-height:55vh; font:12px/1.4 ui-monospace,Menlo,Consolas,monospace; border:1px solid #bbb; padding:8px; }
+.steps { padding-left:18px; color:#444; font-size:.88em; }
+.steps li { margin:4px 0; }
+.muted { color:#888; }
+.row > label small, legend small { display:block; color:#aaa; font-size:.75em; font-weight:normal; text-transform:none; letter-spacing:0; }
+legend { cursor:pointer; }
+.bad { border-color:#d32f2f !important; background:#fff5f5 !important; }
+#fieldHelp { font-size:.88em; }
+#fieldHelp h3 { font-size:1em; margin:0 0 2px; }
+#fieldHelp .key { color:#888; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em; }
+#fieldHelp p { margin:6px 0; color:#333; }
+#fieldHelp ul { margin:4px 0 8px 18px; }
+#fieldHelp li { margin:2px 0; }
+#fieldHelp .lbl { color:#449841; font-weight:600; font-size:.8em; text-transform:uppercase; letter-spacing:.06em; margin-top:10px; }
+#fieldHelp .ex { display:flex; gap:6px; align-items:baseline; margin:3px 0; }
+#fieldHelp .ex code { background:#f4f4f4; padding:1px 5px; word-break:break-all; }
+#fieldHelp .ex button { font-size:.8em; padding:1px 8px; }
+code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" title="OpenKNX – Not really open. It's closedKNX" aria-label="OpenKNX – Not really open. It's closedKNX" role="img"><svg viewBox="0 0 402 242" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M1 50C1 34.7 5.1 22.7 13.3 14C21.6 5.3 32.2 1 45.2 1C53.7 1 61.4 3 68.3 7.1C75.1 11.2 80.3 16.9 83.9 24.2C87.5 31.4 89.3 39.7 89.3 48.9C89.3 58.3 87.4 66.7 83.6 74.1C79.9 81.5 74.5 87.1 67.6 90.9C60.6 94.7 53.2 96.6 45.2 96.6C36.5 96.6 28.7 94.5 21.8 90.3C15 86.1 9.8 80.3 6.3 73.1C2.8 65.8 1 58.1 1 50ZM13.6 50.2C13.6 61.3 16.6 70.1 22.5 76.5C28.5 82.9 36.1 86.1 45.1 86.1C54.3 86.1 61.8 82.9 67.8 76.4C73.7 69.9 76.7 60.8 76.7 48.9C76.7 41.4 75.4 34.8 72.9 29.2C70.4 23.6 66.6 19.2 61.7 16.2C56.8 13.1 51.4 11.5 45.3 11.5C36.6 11.5 29.2 14.5 22.9 20.5C16.7 26.4 13.6 36.3 13.6 50.2Z" fill="white"/> <path d="M103.7 121V28.1H114V36.8C116.4 33.4 119.2 30.8 122.3 29.2C125.3 27.4 129 26.6 133.4 26.6C139.1 26.6 144.2 28 148.5 31C152.9 33.9 156.2 38.1 158.4 43.5C160.6 48.8 161.7 54.6 161.7 61C161.7 67.9 160.5 74 158 79.5C155.6 85 152 89.2 147.3 92.1C142.7 95 137.7 96.5 132.6 96.5C128.8 96.5 125.4 95.7 122.4 94.1C119.4 92.5 116.9 90.5 115 88V121H103.7ZM113.9 61.9C113.9 70.5 115.7 76.9 119.2 81C122.7 85.1 126.9 87.2 131.8 87.2C136.9 87.2 141.2 85 144.7 80.8C148.4 76.5 150.2 69.9 150.2 61C150.2 52.4 148.4 46.1 144.9 41.8C141.4 37.6 137.2 35.5 132.3 35.5C127.5 35.5 123.2 37.7 119.5 42.3C115.8 46.8 113.9 53.3 113.9 61.9Z" fill="white"/> <path d="M221.3 73.4L233 74.9C231.1 81.7 227.7 87 222.7 90.8C217.7 94.6 211.3 96.5 203.6 96.5C193.8 96.5 186 93.5 180.3 87.5C174.6 81.4 171.7 73 171.7 62.1C171.7 50.8 174.6 42.1 180.4 35.9C186.2 29.7 193.7 26.6 202.9 26.6C211.9 26.6 219.2 29.6 224.9 35.7C230.5 41.8 233.4 50.4 233.4 61.4C233.4 62.1 233.3 63.1 233.3 64.4H183.4C183.8 71.8 185.9 77.4 189.7 81.3C193.4 85.2 198 87.2 203.6 87.2C207.8 87.2 211.3 86.1 214.3 83.9C217.2 81.7 219.5 78.2 221.3 73.4ZM184 55.1H221.4C220.9 49.5 219.5 45.3 217.1 42.4C213.5 38.1 208.8 35.9 203.1 35.9C197.9 35.9 193.5 37.6 189.9 41.1C186.4 44.6 184.4 49.3 184 55.1Z" fill="white"/> <path d="M247.3 95V28.1H257.5V37.6C262.4 30.2 269.5 26.6 278.8 26.6C282.8 26.6 286.5 27.3 289.9 28.8C293.3 30.2 295.8 32.1 297.5 34.4C299.2 36.8 300.3 39.6 301 42.8C301.4 44.9 301.6 48.6 301.6 53.8V95H290.3V54.3C290.3 49.7 289.9 46.2 289 44C288.1 41.6 286.5 39.8 284.3 38.5C282 37.1 279.4 36.4 276.4 36.4C271.6 36.4 267.4 37.9 263.9 41C260.4 44.1 258.6 49.9 258.6 58.4V95H247.3Z" fill="white"/> <path d="M103.7 242.5V138H124.8V184.4L167.4 138H195.8L156.4 178.7L197.9 242.5H170.6L141.9 193.4L124.8 210.9V242.5H103.7Z" fill="white"/> <path d="M209.1 242.5V138H229.6L272.4 207.8V138H292V242.5H270.8L228.7 174.3V242.5H209.1Z" fill="white"/> <path d="M303.8 242.5L339.5 187.9L307.1 138H331.8L352.8 171.5L373.3 138H397.7L365.2 188.7L400.9 242.5H375.5L352.3 206.3L329.1 242.5H303.8Z" fill="white"/> <line x1="0" y1="116" x2="97.8" y2="116" stroke="#449841" stroke-width="10"/> <line x1="120.8" y1="116" x2="403" y2="116" stroke="#449841" stroke-width="10"/> <line x1="352.8" y1="99" x2="352.8" y2="111" stroke="#449841" stroke-width="10"/> <rect x="318.8" y="28" width="67" height="67" fill="#449841"/> <line x1="45.8" y1="133" x2="45.8" y2="121" stroke="#449841" stroke-width="10"/> <rect x="79.8" y="205" width="67" height="67" transform="rotate(-180 79.8 205)" fill="#449841"/> </svg></div>
+  <div class="nav-title">Geräte-Editor</div>
+  <div class="menu">
+    <button id="btnOpen" class="primary">Ordner öffnen</button>
+    <button id="btnLast" hidden>Letzten Ordner öffnen</button>
+    <label for="fileSelect">Gerät</label>
+    <select id="fileSelect" disabled><option>– erst Ordner öffnen –</option></select>
+    <input id="filter" type="search" placeholder="suchen …">
+    <button id="btnCopy" disabled>Neu als Kopie</button>
+    <button id="btnSave" disabled>Speichern</button>
+  </div>
+  <span id="state"></span>
+</header>
+<main>
+  <h1>Gerätedatei</h1>
+  <div class="meta">Konzept und Autor: Erkan Çolak · Felder und Hilfetexte kommen aus <code>devices/schema.json</code></div>
+  <div class="cols">
+    <section>
+      <div class="tabs"><button id="tabForm" class="on">Formular</button><button id="tabJson">JSON</button></div>
+      <div id="form"><p class="muted">Zuerst „Ordner öffnen“: den Repo-Ordner (mit <code>devices/</code>) wählen.</p></div>
+      <div id="jsonView" hidden>
+        <textarea id="json" spellcheck="false"></textarea>
+        <p style="margin-top:8px"><button id="btnApply">JSON übernehmen</button></p>
+      </div>
+    </section>
+    <aside class="check">
+      <h2 style="margin-top:0">Feld</h2>
+      <div id="fieldHelp" class="muted">Ein Feld anklicken: hier stehen dann Erklärung, erlaubte Werte und Beispiele.</div>
+      <h2>Prüfung</h2>
+      <div id="errors" class="muted">Noch keine Datei geladen.</div>
+      <h2>So geht's</h2>
+      <ol class="steps">
+        <li>„Ordner öffnen“: Repo-Ordner wählen.</li>
+        <li>Gerät oben wählen und bearbeiten, oder ein ähnliches wählen und „Neu als Kopie“.</li>
+        <li>Feld anklicken: rechts stehen Erklärung und Beispiele, „übernehmen“ setzt ein Beispiel ein.</li>
+        <li>Prüfung grün? Dann „Speichern“.</li>
+        <li>Header erzeugen: <code>generator/Build-DeviceHeaders.ps1</code> (oder den Download „generated-headers“ der CI nehmen).</li>
+        <li>Gerätedatei und Header committen, Pull Request: die CI prüft alles.</li>
+      </ol>
+    </aside>
+  </div>
+</main>
+<footer>
+  <span class="nav-firm">OpenKNX Geräte-Registry</span>
+  <span>Konzept und Autor: Erkan Çolak</span>
+  <span>Felder und Hilfetexte aus <code>devices/schema.json</code>, Pins je Prozessor aus <code>devices/mcu-pins.json</code> · einfach erklärt: <code>GERAETEDATEI.md</code></span>
+</footer>
+
+<script id="core">
+// ---------- JSON Schema 2020-12 subset used by schema.json (live check in the editor; the CI checks with ajv) ----------
+const Core = (() => {
+  function resolve(root, s) {
+    while (s && s.$ref) {
+      const parts = s.$ref.replace(/^#\//, "").split("/").map(p => p.replace(/~1/g, "/").replace(/~0/g, "~"));
+      let t = root; for (const p of parts) t = t[p];
+      const rest = Object.assign({}, s); delete rest.$ref;
+      s = Object.keys(rest).length ? { allOf: [t, rest] } : t;
+    }
+    return s;
+  }
+  const typeOf = v => v === null ? "null" : Array.isArray(v) ? "array" : typeof v === "number" ? (Number.isInteger(v) ? "integer" : "number") : typeof v;
+  const typeOk = (t, v) => { const a = typeOf(v); return t === a || (t === "number" && a === "integer"); };
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  // format: only uri is used by schema.json; same test as ajv-formats 2.1.1 (formats.js:138-143), so editor and CI agree
+  const URI = /^(?:[a-z][a-z0-9+\-.]*:)(?:\/?\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:]|%[0-9a-f]{2})*@)?(?:\[(?:(?:(?:(?:[0-9a-f]{1,4}:){6}|::(?:[0-9a-f]{1,4}:){5}|(?:[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){4}|(?:(?:[0-9a-f]{1,4}:){0,1}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){3}|(?:(?:[0-9a-f]{1,4}:){0,2}[0-9a-f]{1,4})?::(?:[0-9a-f]{1,4}:){2}|(?:(?:[0-9a-f]{1,4}:){0,3}[0-9a-f]{1,4})?::[0-9a-f]{1,4}:|(?:(?:[0-9a-f]{1,4}:){0,4}[0-9a-f]{1,4})?::)(?:[0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?))|(?:(?:[0-9a-f]{1,4}:){0,5}[0-9a-f]{1,4})?::[0-9a-f]{1,4}|(?:(?:[0-9a-f]{1,4}:){0,6}[0-9a-f]{1,4})?::)|[Vv][0-9a-f]+\.[a-z0-9\-._~!$&'()*+,;=:]+)\]|(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)|(?:[a-z0-9\-._~!$&'()*+,;=]|%[0-9a-f]{2})*)(?::\d*)?(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*|\/(?:(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)?|(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})+(?:\/(?:[a-z0-9\-._~!$&'()*+,;=:@]|%[0-9a-f]{2})*)*)(?:\?(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?(?:#(?:[a-z0-9\-._~!$&'()*+,;=:@/?]|%[0-9a-f]{2})*)?$/i;
+  const formatOk = (f, v) => f !== "uri" || (/\/|:/.test(v) && URI.test(v));
+  // returns { errors: [{path, msg}], evaluated: Set of property names checked by this schema (for unevaluatedProperties) }
+  function check(root, schema, v, path) {
+    const s = resolve(root, schema); const errs = []; const evald = new Set();
+    if (s === true || s === undefined) return { errors: errs, evaluated: evald };
+    if (s === false) return { errors: [{ path, msg: "nicht erlaubt" }], evaluated: evald };
+    const err = msg => errs.push({ path, msg });
+    if (s.type !== undefined) { const ts = [].concat(s.type); if (!ts.some(t => typeOk(t, v))) { err("Typ " + ts.join("/") + " erwartet"); return { errors: errs, evaluated: evald }; } }
+    if (s.enum && !s.enum.some(e => eq(e, v))) err("erlaubt: " + s.enum.join(", "));
+    if ("const" in s && !eq(s.const, v)) err("muss " + JSON.stringify(s.const) + " sein");
+    if (typeof v === "string") {
+      if (s.minLength !== undefined && [...v].length < s.minLength) err("zu kurz (mindestens " + s.minLength + ")");
+      if (s.maxLength !== undefined && [...v].length > s.maxLength) err("zu lang (höchstens " + s.maxLength + " Zeichen)");
+      if (s.pattern && !new RegExp(s.pattern, "u").test(v)) err("Format passt nicht (" + s.pattern + ")");
+      if (s.format && !formatOk(s.format, v)) err("keine gültige Adresse (" + s.format + ")");
+    }
+    if (typeof v === "number") {
+      if (s.minimum !== undefined && v < s.minimum) err("mindestens " + s.minimum);
+      if (s.maximum !== undefined && v > s.maximum) err("höchstens " + s.maximum);
+    }
+    if (Array.isArray(v)) {
+      if (s.minItems !== undefined && v.length < s.minItems) err("mindestens " + s.minItems + " Einträge");
+      if (s.maxItems !== undefined && v.length > s.maxItems) err("höchstens " + s.maxItems + " Einträge");
+      if (s.uniqueItems && new Set(v.map(x => JSON.stringify(x))).size !== v.length) err("Einträge doppelt");
+      if (s.items) v.forEach((x, i) => errs.push(...check(root, s.items, x, path.concat(i)).errors));
+      if (s.contains !== undefined) {
+        const n = v.filter(x => !check(root, s.contains, x, path).errors.length).length;
+        const lo = s.minContains ?? 1, hi = s.maxContains ?? Infinity;
+        if (n < lo || n > hi) err("Anzahl passender Einträge " + n + " (erlaubt " + lo + (hi === Infinity ? " oder mehr" : " bis " + hi) + ")");
+      }
+    }
+    if (typeOf(v) === "object") {
+      const keys = Object.keys(v);
+      if (s.required) for (const r of s.required) if (!has(v, r)) err("Pflichtfeld fehlt: " + r);
+      if (s.dependentRequired) for (const [k, req] of Object.entries(s.dependentRequired)) if (has(v, k)) for (const r of req) if (!has(v, r)) err("Pflichtfeld fehlt: " + r + " (nötig, weil " + k + " gesetzt ist)");
+      if (s.minProperties !== undefined && keys.length < s.minProperties) err("zu wenig Felder (mindestens " + s.minProperties + ")");
+      if (s.propertyNames) for (const k of keys) for (const e of check(root, s.propertyNames, k, path.concat(k)).errors) errs.push({ path: path.concat(k), msg: "Name: " + e.msg });
+      const props = s.properties || {};
+      for (const k of keys) {
+        if (has(props, k)) { evald.add(k); errs.push(...check(root, props[k], v[k], path.concat(k)).errors); }
+        else if (s.additionalProperties !== undefined) {
+          evald.add(k);
+          if (s.additionalProperties === false) errs.push({ path: path.concat(k), msg: "unbekanntes Feld" });
+          else errs.push(...check(root, s.additionalProperties, v[k], path.concat(k)).errors);
+        }
+      }
+    }
+    const sub = sc => check(root, sc, v, path);
+    const take = r => r.evaluated.forEach(k => evald.add(k));
+    if (s.allOf) for (const a of s.allOf) { const r = sub(a); errs.push(...r.errors); take(r); }
+    if (s.anyOf) { const rs = s.anyOf.map(sub); const ok = rs.filter(r => !r.errors.length); if (!ok.length) err("passt zu keiner erlaubten Form"); ok.forEach(take); }
+    if (s.oneOf) {
+      const rs = s.oneOf.map(sub); const ok = rs.filter(r => !r.errors.length);
+      if (ok.length !== 1) { const best = rs.slice().sort((a, b) => a.errors.length - b.errors.length)[0]; err(ok.length ? "passt zu mehreren Formen, genau eine erlaubt" : "passt zu keiner erlaubten Form" + (best.errors[0] ? " (z. B. " + best.errors[0].msg + ")" : "")); }
+      ok.forEach(take);
+    }
+    if (s.not && !sub(s.not).errors.length) err("diese Kombination ist nicht erlaubt");
+    if (s.if !== undefined) { const r = sub(s.if); if (!r.errors.length) { take(r); if (s.then) { const t = sub(s.then); errs.push(...t.errors); take(t); } } else if (s.else) { const t = sub(s.else); errs.push(...t.errors); take(t); } }
+    if (s.unevaluatedProperties === false && typeOf(v) === "object") for (const k of Object.keys(v)) if (!evald.has(k)) errs.push({ path: path.concat(k), msg: "unbekanntes Feld" });
+    return { errors: errs, evaluated: evald };
+  }
+  function validate(schema, v) {
+    const seen = new Set();
+    return check(schema, schema, v, []).errors.filter(e => { const k = e.path.join("/") + e.msg; if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  return { validate, resolve, check, typeOf };
+})();
+if (typeof module !== "undefined") module.exports = Core;
+</script>
+
+<script>
+// ---------- editor ----------
+const $ = id => document.getElementById(id);
+let schema = null, mcuPins = null, dirHandle = null, files = [], current = null, doc = null, view = "form";
+
+const fmt = o => JSON.stringify(o, null, 2) + "\n";
+const getAt = (o, p) => p.reduce((a, k) => a == null ? a : a[k], o);
+function setAt(p, val) { if (!p.length) { doc = val; return; } const par = getAt(doc, p.slice(0, -1)); par[p[p.length - 1]] = val; }
+function delAt(p) { const par = getAt(doc, p.slice(0, -1)); const k = p[p.length - 1]; Array.isArray(par) ? par.splice(k, 1) : delete par[k]; }
+
+// merged view of a schema for the current value: $ref resolved, allOf and matching if/then folded in (component contracts)
+function view_(s, v) {
+  s = Core.resolve(schema, s);
+  const out = { properties: {}, required: [], parts: [], forbidden: new Set() };
+  const add = x => {
+    x = Core.resolve(schema, x); if (!x || typeof x !== "object") return;
+    if (x.enum && out.enum) out.enum = out.enum.filter(e => x.enum.includes(e));
+    for (const k of ["type", "enum", "items", "additionalProperties", "propertyNames", "default", "minimum", "maximum", "minLength", "maxLength", "pattern", "const", "title", "examples", "minItems", "maxItems"]) if (k in x && !(k in out)) out[k] = x[k];
+    if (x.description) out.parts.push(x.description);
+    if (x.oneOf && !x.properties && !x.type) out.oneOf = x.oneOf;
+    for (const [k, ps] of Object.entries(x.properties || {})) { if (ps === false) { out.forbidden.add(k); continue; } (out.properties[k] = out.properties[k] || []).push(ps); }
+    (x.required || []).forEach(r => out.required.includes(r) || out.required.push(r));
+    (x.allOf || []).forEach(add);
+    if (x.if && v !== undefined && !Core.check(schema, x.if, v, []).errors.length && x.then) add(x.then);
+  };
+  add(s);
+  for (const k of out.forbidden) delete out.properties[k];
+  out.description = out.parts.join(" ");
+  return out;
+}
+const propSchema = list => list.length === 1 ? list[0] : { allOf: list };
+
+function defaultFor(s) {
+  const m = view_(s, undefined);
+  if ("default" in m) return JSON.parse(JSON.stringify(m.default));
+  if (m.enum) return m.enum[0];
+  if (m.oneOf) return defaultFor(m.oneOf[0]);
+  const t = [].concat(m.type || (Object.keys(m.properties).length ? "object" : "string"))[0];
+  if (t === "object") {
+    const o = {};
+    for (let pass = 0; pass < 2; pass++) {
+      const mm = pass ? view_(s, o) : m;
+      mm.required.forEach(r => { if (!(r in o) && mm.properties[r]) o[r] = defaultFor(propSchema(mm.properties[r])); });
+    }
+    return o;
+  }
+  return { array: [], integer: m.minimum || 0, number: 0, boolean: false, null: null }[t] ?? "";
+}
+
+function el(tag, attrs, ...kids) { const e = document.createElement(tag); Object.assign(e, attrs || {}); kids.flat().forEach(k => k != null && e.append(k)); return e; }
+function changed(rerender) { if (current) current.dirty = true; if (rerender) render(); check(); $("json").value = fmt(doc); }
+// after a switch (kind, type): drop fields the new contract forbids, add the ones it requires
+function normalize(s, p) {
+  const o = getAt(doc, p); if (!o || typeof o !== "object" || Array.isArray(o)) return;
+  const m = view_(s, o);
+  for (const k of Object.keys(o)) if (m.forbidden.has(k)) delete o[k];
+  for (const r of m.required) if (!(r in o) && m.properties[r]) o[r] = defaultFor(propSchema(m.properties[r]));
+}
+
+// label of a row: German title of the schema, the JSON key below it
+function labelEl(m, label) {
+  const e = el("label", { title: label ?? "" }, m.title || label || "");
+  if (m.title && label != null && m.title !== label) e.append(el("small", { textContent: label }));
+  return e;
+}
+function editor(s, v, path, label, removable, parentS) {
+  const m = view_(s, v);
+  const hp = { path, m, label, req: label != null && !removable };
+  const help = m.description ? el("div", { className: "help", textContent: m.description }) : null;
+  const rm = removable ? el("button", { className: "x", title: "entfernen", textContent: "✕", onclick: () => { delAt(path); changed(true); } }) : el("span");
+  // choice between differently shaped forms (pin as number, {name}, {expander, pin} ...; colour as name or {palette})
+  if (m.oneOf) {
+    const idx = Math.max(0, m.oneOf.findIndex(o => !Core.check(schema, o, v, []).errors.length));
+    const names = m.oneOf.map((o, i) => { const r = Core.resolve(schema, o); return r.enum ? "Name" : r.type === "string" ? "Name" : r.type === "integer" || (r.$ref || "").includes("gpio") ? "GPIO-Nummer" : r.required ? r.required.join(" + ") : "Form " + (i + 1); });
+    const sel = el("select", { _help: hp, onchange: () => { setAt(path, defaultFor(m.oneOf[sel.value])); changed(true); } }, names.map((n, i) => el("option", { value: i, textContent: n, selected: i === idx })));
+    const inner = editor(m.oneOf[idx], v, path, null, false);
+    return el("div", { className: "row" }, labelEl(m, label), el("div", {}, sel, inner), rm, help);
+  }
+  const t = [].concat(m.type || (Object.keys(m.properties).length ? "object" : m.enum ? "enum" : "string"))[0];
+  if (t === "object") {
+    const fs = el("fieldset", {}, el("legend", { onclick: () => showHelp(hp) }, m.title || label || "Gerätedatei", m.title && label ? el("small", { textContent: label }) : null));
+    if (help) fs.append(el("div", { className: "help", style: "grid-column:auto", textContent: m.description }));
+    const known = Object.keys(m.properties);
+    for (const k of known) if (v && Object.prototype.hasOwnProperty.call(v, k)) fs.append(editor(propSchema(m.properties[k]), v[k], path.concat(k), k, !m.required.includes(k), s));
+    // fields the schema does not know here (typo, or forbidden for this kind/type): shown with a remove button
+    if (v && m.additionalProperties === false || v && m.forbidden.size) for (const k of Object.keys(v).filter(k => !known.includes(k) && (m.additionalProperties === false || m.forbidden.has(k)))) {
+      const bad = el("input", { type: "text", value: JSON.stringify(v[k]), disabled: true, className: "bad" }); bad._help = { path: path.concat(k), m: { title: k, description: "Dieses Feld ist hier nicht erlaubt." }, label: k, req: false };
+      fs.append(el("div", { className: "row" }, el("label", { textContent: k, title: k }), bad, el("button", { className: "x", title: "entfernen", textContent: "✕", onclick: () => { delAt(path.concat(k)); changed(true); } })));
+    }
+    // free keys (pins, macros, defines, translations ...)
+    if (m.additionalProperties && m.additionalProperties !== false || (!known.length && m.additionalProperties === undefined && t === "object")) {
+      const vs = m.additionalProperties && m.additionalProperties !== true ? m.additionalProperties : {};
+      for (const k of Object.keys(v || {}).filter(k => !known.includes(k))) {
+        const key = el("input", { type: "text", value: k, onchange: () => {
+          const nk = key.value.trim(), cur = getAt(doc, path);
+          if (!nk || (nk !== k && Object.prototype.hasOwnProperty.call(cur, nk))) { alert(nk ? "„" + nk + "“ gibt es hier schon." : "Der Name darf nicht leer sein."); key.value = k; return; }
+          const o = {}; for (const [kk, vv] of Object.entries(cur)) o[kk === k ? nk : kk] = vv; setAt(path, o); changed(true); } });
+        fs.append(el("div", { className: "kv" }, key, editor(vs, v[k], path.concat(k), null, false), el("button", { className: "x", textContent: "✕", onclick: () => { delAt(path.concat(k)); changed(true); } })));
+      }
+      fs.append(el("button", { className: "add", textContent: "+ Eintrag", onclick: () => { const o = getAt(doc, path) || {}; let n = "NEU", i = 1; while (n in o) n = "NEU" + ++i; o[n] = defaultFor(vs); setAt(path, o); changed(true); } }));
+    }
+    const missing = known.filter(k => !(v && k in v));
+    if (missing.length) {
+      const sel = el("select", { className: "add", onchange: () => { if (!sel.value) return; const o = getAt(doc, path) || {}; o[sel.value] = defaultFor(propSchema(m.properties[sel.value])); setAt(path, o); changed(true); } },
+        el("option", { value: "", textContent: "+ Feld hinzufügen …" }),
+        missing.map(k => el("option", { value: k, textContent: k, title: view_(propSchema(m.properties[k]), undefined).description })));
+      fs.append(sel);
+    }
+    if (label == null) return fs;
+    return el("div", {}, fs, removable ? el("button", { className: "x", textContent: "✕ " + label + " entfernen", onclick: () => { delAt(path); changed(true); } }) : null);
+  }
+  if (t === "array") {
+    const fs = el("fieldset", {}, el("legend", { onclick: () => showHelp(hp) }, m.title || label, m.title && label ? el("small", { textContent: label }) : null));
+    if (help) fs.append(el("div", { className: "help", style: "grid-column:auto", textContent: m.description }));
+    (v || []).forEach((x, i) => fs.append(el("div", { className: "item" }, editor(m.items || {}, x, path.concat(i), (x && x.type ? x.type : label) + " " + (x && x.id ? x.id : "#" + (i + 1)), true))));
+    fs.append(el("button", { className: "add", textContent: "+ " + (label || "Eintrag"), onclick: () => { const a = getAt(doc, path) || []; a.push(defaultFor(m.items || {})); setAt(path, a); changed(true); } }));
+    if (removable) fs.append(el("button", { className: "x", textContent: "✕ " + label + " entfernen", onclick: () => { delAt(path); changed(true); } }));
+    return fs;
+  }
+  let input;
+  // a switch (kind of a LED, type ...) changes the contract of the parent: normalize it
+  if (m.enum) input = el("select", { onchange: () => { setAt(path, m.enum[input.value]); if (parentS) normalize(parentS, path.slice(0, -1)); changed(true); } }, m.enum.map((e, i) => el("option", { value: i, textContent: String(e), selected: e === v })));
+  else if (t === "boolean") input = el("input", { type: "checkbox", checked: !!v, onchange: () => { setAt(path, input.checked); changed(false); } });
+  // an emptied number stays empty and is reported, never silently 0 (0 is a valid GPIO)
+  else if (t === "integer" || t === "number") input = el("input", { type: "number", value: v ?? "", onchange: () => { setAt(path, input.value === "" ? "" : Number(input.value)); changed(false); } });
+  else if (t === "null") input = el("span", { className: "muted", textContent: "(ohne Wert)" });
+  else {
+    const long = (m.maxLength || 0) > 120 || (typeof v === "string" && v.length > 80);
+    // a textarea has no type property: only an input gets type text
+    // a free-text type of a component decides its contract: rebuild the form when the field is left
+    input = el(long ? "textarea" : "input", Object.assign(long ? {} : { type: "text" }, { value: v ?? "", oninput: () => { setAt(path, input.value); changed(false); },
+      onchange: () => { if (label === "type" && parentS) { normalize(parentS, path.slice(0, -1)); changed(true); } } }));
+  }
+  input._help = hp;
+  return el("div", { className: "row" }, labelEl(m, label), input, rm, help);
+}
+
+// ---------- field help on the right: explanation, allowed values, examples, values of the other files ----------
+function plainRules(m, req) {
+  const r = [];
+  r.push(req ? "Pflichtfeld" : "freiwillig");
+  const t = [].concat(m.type || []);
+  if (m.enum) r.push("Auswahl: " + m.enum.join(", "));
+  else if (t.includes("integer")) r.push("ganze Zahl");
+  else if (t.includes("boolean")) r.push("Häkchen: ja / nein");
+  else if (t.includes("string")) r.push("Text");
+  if (m.minimum !== undefined || m.maximum !== undefined) r.push("Bereich " + (m.minimum ?? "…") + " bis " + (m.maximum ?? "…"));
+  if (m.maxLength !== undefined) r.push("höchstens " + m.maxLength + " Zeichen");
+  if (m.minItems !== undefined || m.maxItems !== undefined) r.push("Einträge: " + (m.minItems ?? 0) + " bis " + (m.maxItems ?? "beliebig"));
+  if (m.pattern) r.push("Format: " + ({ "^0x[0-9A-F]{4}$": "0x und 4 Hex-Ziffern in Großbuchstaben, z. B. 0x1005", "^[A-Za-z0-9_-]+$": "Buchstaben, Ziffern, - und _", "^[A-Za-z_][A-Za-z0-9_]*$": "wie ein C-Makroname: Buchstaben, Ziffern, _", "^1\\.[0-9]+$": "1.<Zahl>, z. B. 1.0" }[m.pattern] || m.pattern));
+  if (m.oneOf) r.push("verschiedene Formen möglich, oben auswählen");
+  return r;
+}
+// values at the same place in the other files; array items of components match by type
+function otherValues(path) {
+  const out = new Set();
+  const walk = (o, i, ref) => {
+    if (o === undefined) return;
+    if (i === path.length) { if (o === null || typeof o !== "object") out.add(JSON.stringify(o)); else if (Object.keys(o).length && JSON.stringify(o).length < 90) out.add(JSON.stringify(o)); return; }
+    const k = path[i];
+    if (typeof k === "number" && Array.isArray(o)) {
+      const mine = getAt(doc, path.slice(0, i + 1));
+      o.forEach(x => { if (!mine || typeof mine !== "object" || !mine.type || (x && x.type === mine.type)) walk(x, i + 1); });
+    } else if (o && typeof o === "object") walk(o[k], i + 1);
+  };
+  for (const f of files) if (f !== current && f.data) walk(f.data, 0);
+  return [...out].slice(0, 8);
+}
+// error text -> what to do (German, for people new to the format)
+function todo(msg) {
+  if (msg.startsWith("Pflichtfeld fehlt: ")) return "„" + msg.slice(19) + "“ fehlt: über „+ Feld hinzufügen …“ ergänzen.";
+  if (msg.startsWith("Format passt nicht")) return "Schreibweise stimmt nicht: siehe Format unter Regeln und die Beispiele.";
+  if (msg.startsWith("zu lang")) return msg + ": Text kürzen.";
+  if (msg.startsWith("zu kurz")) return "Feld ist leer: einen Wert eintragen.";
+  if (msg === "unbekanntes Feld") return "Dieses Feld kennt das Schema hier nicht: Tippfehler? Sonst mit ✕ entfernen.";
+  if (msg.startsWith("passt zu keiner erlaubten Form") || msg.startsWith("diese Kombination")) return "Diese Kombination geht nicht (z. B. Pin und LED-Ketten-Position zugleich): eines davon entfernen. " + msg;
+  if (msg.startsWith("erlaubt: ")) return "Einen Wert aus der Liste wählen: " + msg.slice(9);
+  if (msg.includes("hat schon")) return msg + ": einen eigenen, freien Wert nehmen.";
+  if (msg.includes(" doppelt: ")) return msg + ": einen anderen Pin nehmen, oder beide Bauteile als geteilt markieren (shared / sharedWith), wenn das auf der Platine so ist.";
+  if (msg.includes(" gibt es auf ") || msg.includes(" zum Flash")) return msg + ": anderen Pin nehmen (Schaltplan prüfen).";
+  if (msg.includes(" nur Eingang")) return msg + ": diesen GPIO nur für Taster oder Eingänge nutzen.";
+  if (msg.includes("Nummer ") && msg.includes("geändert")) return msg + ". Alte Nummer wieder eintragen; Neues bekommt die nächste freie Nummer.";
+  if (msg.startsWith("Typ ")) return "Wert fehlt oder hat die falsche Art: " + msg + ".";
+  if (msg === "nicht erlaubt") return "Dieses Feld passt nicht zur gewählten Art (kind/type): mit ✕ entfernen.";
+  if (msg.startsWith("keine gültige Adresse")) return "Vollständige Adresse ohne Leerzeichen eintragen, z. B. https://github.com/OpenKNX/…";
+  return msg;
+}
+let lastErrors = [], helpNow = null;
+function showHelp(h) {
+  if (!h) return;
+  helpNow = h;
+  const box = $("fieldHelp"); box.innerHTML = ""; box.classList.remove("muted");
+  const m = h.m;
+  box.append(el("h3", { textContent: m.title || h.label || "Gerätedatei" }), el("div", { className: "key", textContent: h.path.join(" › ") || "(ganze Datei)" }));
+  if (m.description) box.append(el("p", { textContent: m.description }));
+  const mine = lastErrors.filter(e => e.path && e.path.join("/") === h.path.join("/"));
+  if (mine.length) box.append(el("div", { className: "lbl", style: "color:#d32f2f", textContent: "Was zu tun ist" }), el("ul", {}, mine.map(e => el("li", { style: "color:#d32f2f", textContent: todo(e.msg) }))));
+  else if (doc) box.append(el("div", { className: "lbl", textContent: "✓ Feld in Ordnung" }));
+  box.append(el("div", { className: "lbl", textContent: "Regeln" }), el("ul", {}, plainRules(m, h.req).map(t => el("li", { textContent: t }))));
+  const exampleRow = val => el("div", { className: "ex" }, el("code", { textContent: val }),
+    h.path.length ? el("button", { textContent: "übernehmen", onclick: () => { setAt(h.path, JSON.parse(val)); if (current) current.dirty = true; changed(true); showHelp(h); } }) : null);
+  const ex = (m.examples || []).map(x => JSON.stringify(x));
+  if (ex.length) box.append(el("div", { className: "lbl", textContent: "Beispiele" }), ...ex.map(exampleRow));
+  const other = otherValues(h.path).filter(x => !ex.includes(x));
+  if (other.length) box.append(el("div", { className: "lbl", textContent: "So steht es in anderen Dateien" }), ...other.map(exampleRow));
+  if (!ex.length && !other.length && !m.description) box.append(el("p", { className: "muted", textContent: "Keine Beispiele vorhanden." }));
+}
+document.addEventListener("focusin", e => { if (e.target._help) showHelp(e.target._help); });
+
+function render() {
+  const f = $("form"); const y = window.scrollY; f.innerHTML = "";
+  if (!doc) return;
+  f.append(editor(schema, doc, [], null, false));
+  window.scrollTo(0, y);
+}
+
+// ---------- checks the schema cannot make: merged view (extends), GPIO twice, numbering, pins of the chip ----------
+function mergeObj(a, b) {
+  // lists of objects (components, bus devices): same id = merged, entries without id are added; other lists are replaced
+  if (Array.isArray(a) && Array.isArray(b) && b.length && b.every(x => x && typeof x === "object" && !Array.isArray(x))) {
+    const out = a.slice(); for (const x of b) { const i = x.id === undefined ? -1 : out.findIndex(y => y && y.id === x.id); if (i >= 0) out[i] = mergeObj(out[i], x); else out.push(x); } return out;
+  }
+  if (a && b && typeof a === "object" && typeof b === "object" && !Array.isArray(a) && !Array.isArray(b)) {
+    const out = Object.assign({}, a); for (const k of Object.keys(b)) out[k] = Object.prototype.hasOwnProperty.call(a, k) ? mergeObj(a[k], b[k]) : b[k]; return out;
+  }
+  return b;
+}
+function merged(d, seen) {
+  seen = seen || new Set(); let base = {};
+  for (const id of [].concat(d.extends || [])) {
+    const fam = files.find(x => x.data && x.data.id === id && x.data.abstract);
+    if (fam && !seen.has(id)) { seen.add(id); base = mergeObj(base, merged(fam.data, seen)); }
+  }
+  // id, abstract, reference, $schema and source belong to the file itself (schema: extends)
+  for (const k of ["id", "abstract", "reference", "$schema", "source"]) delete base[k];
+  return mergeObj(base, d);
+}
+// pin roles that drive the pin (an input-only GPIO cannot do them)
+const OUT_ROLES = new Set(["data", "coil", "power", "led", "tx", "sck", "mosi", "sda", "scl", "cs", "rst", "reset", "clk", "mdc", "mdio", "txd0", "txd1", "tx_en", "r", "g", "b", "savepower"]);
+function pinUses(m, comps) {
+  const uses = [], names = (m.pinNames && m.pinNames.pins) || {};
+  const res = p => typeof p === "number" ? { key: "GPIO " + p, gpio: p }
+    : p && typeof p === "object" && p.name !== undefined ? (typeof names[p.name] === "number" ? { key: "GPIO " + names[p.name], gpio: names[p.name] } : null)
+    : p && typeof p === "object" && p.expander !== undefined ? { key: "Expander " + p.expander + " Pin " + p.pin, gpio: null } : null;
+  const add = (pin, owner, role, path, c) => { const r = res(pin); if (r && r.gpio !== -1) uses.push(Object.assign({ owner, role, path, shared: !!(c && c.shared), sharedWith: (c && c.sharedWith) || [] }, r)); };
+  const led = (l, owner, path, c) => { if (!l) return; if (l.kind === "gpio") add(l.pin, owner, "led", path.concat("pin"), c); if (l.kind === "rgb") ["r", "g", "b"].forEach(k => add(l[k], owner, k, path.concat(k), c)); };
+  if (m.prog) { led(m.prog.led, "prog.led", ["prog", "led"]); if (m.prog.button) add(m.prog.button.pin, "prog.button", "input", ["prog", "button", "pin"]); }
+  if (m.knx && m.knx.tp) { add(m.knx.tp.rx, "knx.tp", "rx", ["knx", "tp", "rx"]); add(m.knx.tp.tx, "knx.tp", "tx", ["knx", "tp", "tx"]); }
+  if (m.powerFail) { add(m.powerFail.saveInterrupt, "powerFail", "saveInterrupt", ["powerFail", "saveInterrupt"]); if (m.powerFail.savePower) add(m.powerFail.savePower.pin, "powerFail", "savePower", ["powerFail", "savePower", "pin"]); }
+  if (m.infoLed) add(m.infoLed.pin, "infoLed", "led", ["infoLed", "pin"]);
+  (comps || []).forEach((c, ci) => {
+    const name = c.id || (c.type + " #" + (ci + 1));
+    const own = c.id !== undefined ? (doc.components || []).findIndex(x => x && x.id === c.id) : (doc.components || []).indexOf(c);
+    const base = own >= 0 ? ["components", own] : null;
+    const at = (...k) => base ? base.concat(k) : null;
+    for (const [role, pin] of Object.entries(c.pins || {})) add(pin, name, role, at("pins", role), c);
+    led(c.led, name, base ? base.concat("led") : [], c);
+    ((c.props && c.props.devices) || []).forEach((bd, j) => { for (const [role, pin] of Object.entries(bd.pins || {})) add(pin, bd.id, role, at("props", "devices", j, "pins", role), bd); });
+  });
+  return uses;
+}
+function crossChecks() {
+  const out = [], push = (cls, path, msg) => out.push({ cls, path, msg });
+  const m = merged(doc);
+  // pins: base set, and base plus each assembly option (its parts replace or add by id)
+  const sets = [{ name: "", comps: m.components || [] }].concat((m.options || []).map(o => ({ name: " (mit Option " + o.flag + ")", comps: mergeObj(m.components || [], o.components || []) })));
+  const seenMsg = new Set();
+  for (const set of sets) {
+    const uses = pinUses(m, set.comps), by = {};
+    uses.forEach(u => (by[u.key] = by[u.key] || []).push(u));
+    for (const [key, list] of Object.entries(by)) {
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+        const a = list[i], b = list[j];
+        // rules.md check 5: allowed when one side is shared or one names the other in sharedWith; never one part under two roles
+        const ok = a.owner !== b.owner && (a.shared || b.shared || a.sharedWith.includes(b.owner) || b.sharedWith.includes(a.owner));
+        if (!ok) { const msg = key + " doppelt: " + a.owner + " (" + a.role + ") und " + b.owner + " (" + b.role + ")" + set.name; if (!seenMsg.has(msg)) { seenMsg.add(msg); push("e", b.path || a.path, msg); } }
+      }
+    }
+    const caps = mcuPins && m.mcu && mcuPins[m.mcu];
+    if (caps) for (const u of uses) {
+      if (u.gpio === null) continue;
+      const g = u.gpio, where = u.owner + " (" + u.role + ")";
+      const msg = (txt) => { const k = txt + set.name; if (!seenMsg.has(k)) { seenMsg.add(k); return true; } return false; };
+      if (g >= caps.count || caps.invalid.includes(g)) { if (msg(where + g)) push("e", u.path, "GPIO " + g + " gibt es auf " + m.mcu + " nicht: " + where); }
+      else if (caps.flash.includes(g)) { if (msg(where + g)) push("e", u.path, "GPIO " + g + " gehört auf " + m.mcu + " zum Flash: " + where); }
+      else {
+        if (caps.flashOptional.includes(g) && msg(where + g + "o")) push("w", u.path, "GPIO " + g + " ist auf " + m.mcu + " mit PSRAM bzw. Octal-Flash belegt: " + where);
+        if (caps.inputOnly.includes(g) && OUT_ROLES.has(String(u.role).toLowerCase()) && msg(where + g + "i")) push("e", u.path, "GPIO " + g + " ist auf " + m.mcu + " nur Eingang, " + where + " braucht einen Ausgang");
+        if (caps.countPackageA && g >= caps.countPackageA && msg(where + g + "a")) push("w", u.path, "GPIO " + g + " gibt es nur beim " + m.mcu + "B (48 GPIO), nicht beim A: " + where);
+      }
+    }
+  }
+  // numbering: port and relay 1..N without gaps, every n once per type
+  const byType = {};
+  (m.components || []).forEach(c => { if (typeof c.n === "number") (byType[c.type] = byType[c.type] || []).push(c); });
+  for (const [t, list] of Object.entries(byType)) {
+    const ns = list.map(c => c.n).sort((a, b) => a - b);
+    const dup = ns.filter((n, i) => ns.indexOf(n) !== i);
+    dup.forEach(n => push("e", null, t + " Nummer " + n + " doppelt"));
+    if ((t === "port" || t === "relay") && ns.length && ns[ns.length - 1] !== new Set(ns).size) push("e", null, t + ": Nummern 1.." + ns[ns.length - 1] + " ohne Lücke nötig (vorhanden: " + [...new Set(ns)].join(", ") + ")");
+  }
+  // numbers never move: compare with the file as it was loaded (ETS stores n - 1)
+  const saved = current && current.data && !current.isNew ? current.data : null;
+  // parts without id cannot be followed across edits; they are checked for gaps and doubles only
+  if (saved) for (const c of saved.components || []) {
+    if (!c || typeof c.n !== "number" || c.id === undefined) continue;
+    const now = (doc.components || []).find(x => x && x.id === c.id);
+    const idx = (doc.components || []).indexOf(now);
+    if (!now) push("e", null, c.type + " " + c.id + " (Nummer " + c.n + ") wurde entfernt: Nummern bleiben, ein Bauteil fällt nicht weg");
+    else if (now.n !== c.n) push("e", ["components", idx, "n"], c.type + " " + c.id + ": Nummer " + c.n + " → " + now.n + " geändert; ETS speichert die Nummer, sie darf sich nicht ändern");
+  }
+  // hwId main group and third party belong together (README of the repo)
+  if (typeof doc.hwId === "string" && /^0x[0-9A-F]{4}$/.test(doc.hwId) && !doc.reference) {
+    const g = doc.hwId[2];
+    if (g === "2" && !m.thirdParty) push("e", ["thirdParty"], "hwId " + doc.hwId + " ist Hauptgruppe 0x2 (Drittanbieter): thirdParty muss true sein");
+    if (g !== "2" && m.thirdParty) push("e", ["hwId"], "thirdParty ist gesetzt, die hwId liegt aber nicht in Hauptgruppe 0x2");
+  }
+  const flags = (m.options || []).map(o => o.flag); flags.filter((f, i) => flags.indexOf(f) !== i).forEach(f => push("e", ["options"], "Option " + f + " doppelt"));
+  const macros = new Set(files.map(f => f.data && f.data.deviceMacro).concat([m.deviceMacro]).filter(Boolean));
+  const baseIds = new Set((m.components || []).map(c => c.id).filter(Boolean));
+  (m.options || []).forEach((o, oi) => {
+    if (macros.has(o.flag)) push("e", ["options", oi, "flag"], "Option " + o.flag + " ist der Build-Schalter eines Geräts");
+    (o.components || []).forEach((c, ci) => { if (baseIds.has(c.id)) push("e", ["options", oi, "components", ci, "id"], "Bauteil " + c.id + " der Option " + o.flag + " gibt es schon im Gerät: eine Option ersetzt nichts, eine andere Bestückung ist ein eigenes Gerät"); });
+  });
+  // binary inputs 1..N without gaps (rules.md check 6)
+  (m.components || []).filter(c => c.type === "binary-inputs").forEach(c => {
+    const ns = Object.keys(c.pins || {}).filter(k => /^\d+$/.test(k)).map(Number).sort((a, b) => a - b);
+    if (ns.length && ns[ns.length - 1] !== ns.length) push("e", null, "binary-inputs " + (c.id || "") + ": Eingänge 1.." + ns[ns.length - 1] + " ohne Lücke nötig (vorhanden: " + ns.join(", ") + ")");
+  });
+  // colours from ledPalette exist (rules.md check 9)
+  const pal = m.ledPalette || {};
+  const colors = [];
+  const led0 = (l, path) => { if (l && l.color && typeof l.color === "object" && l.color.palette !== undefined) colors.push([l.color.palette, path]); };
+  if (m.prog) led0(m.prog.led, ["prog", "led", "color"]);
+  (m.components || []).forEach(c => { const i = (doc.components || []).indexOf(c); led0(c.led, i >= 0 ? ["components", i, "led", "color"] : null); });
+  colors.forEach(([n, path]) => { if (!Object.prototype.hasOwnProperty.call(pal, n)) push("e", path, "Farbe " + n + " fehlt in ledPalette"); });
+  if (!m.mcu && !m.abstract) push("w", ["mcu"], "mcu fehlt: Pins werden nicht gegen den Prozessor geprüft");
+  return out;
+}
+
+function check() {
+  const box = $("errors"); box.innerHTML = "";
+  if (!doc) return;
+  const raw = Core.validate(schema, doc);
+  lastErrors = raw.slice();
+  const errs = raw.map(e => ({ cls: "e", text: (e.path.join(" › ") || "Datei") + ": " + e.msg, path: e.path }));
+  // checks across files that the schema cannot make (the CI makes them too)
+  const name = current && current.name.replace(/\.json$/, "");
+  // devices/ and families/: file name = id (rules.md check 2); files outside them (tests) are free
+  if (doc.id && name && current.dir && doc.id !== name) { errs.push({ cls: "e", text: "id „" + doc.id + "“ ≠ Dateiname „" + name + "“: die id eines Geräts bleibt; ein neues Gerät mit „Neu als Kopie“ anlegen", path: ["id"] }); lastErrors.push({ path: ["id"], msg: "id ≠ Dateiname" }); }
+  for (const e of crossChecks()) { errs.push({ cls: e.cls, text: e.msg, path: e.path }); if (e.path) lastErrors.push({ path: e.path, msg: e.msg }); }
+  for (const o of files) {
+    if (o === current || !o.data) continue;
+    if (doc.hwId && o.data.hwId === doc.hwId) { errs.push({ cls: "e", text: "hwId " + doc.hwId + " hat schon " + o.name, path: ["hwId"] }); lastErrors.push({ path: ["hwId"], msg: "hwId " + doc.hwId + " hat schon " + o.name }); }
+    if (doc.deviceMacro && o.data.deviceMacro === doc.deviceMacro) { errs.push({ cls: "e", text: "deviceMacro " + doc.deviceMacro + " hat schon " + o.name, path: ["deviceMacro"] }); lastErrors.push({ path: ["deviceMacro"], msg: "deviceMacro " + doc.deviceMacro + " hat schon " + o.name }); }
+    if (doc.id && o.data.id === doc.id && o.dir === (current && current.dir)) errs.push({ cls: "e", text: "id " + doc.id + " gibt es schon (" + o.name + ")" });
+  }
+  if (!errs.some(e => e.cls === "e")) box.append(el("div", { className: "ok", textContent: "✓ Alles gültig – speichern, Header erzeugen, committen." + (errs.length ? " Hinweise unten beachten." : "") }));
+  if (!mcuPins) box.append(el("div", { className: "w", textContent: "devices/mcu-pins.json nicht geladen: Pins werden nicht gegen den Prozessor geprüft." }));
+  errs.forEach(e => box.append(el("div", { className: e.cls, textContent: e.text, style: e.path ? "cursor:pointer" : "", onclick: () => jumpTo(e.path) })));
+  // red frame on every field with an error, live while typing
+  const bad = new Set(lastErrors.map(e => (e.path || []).join("/")));
+  document.querySelectorAll("#form input, #form select, #form textarea").forEach(i => { if (i._help) i.classList.toggle("bad", bad.has(i._help.path.join("/"))); });
+  if (helpNow) showHelp(helpNow);
+  $("state").textContent = current ? (current.dir ? current.dir + "/" : "") + current.name + (current.dirty ? " (geändert)" : "") : "";
+}
+
+// click on an error: scroll to the field and focus it
+function jumpTo(path) {
+  if (!path) return;
+  const k = path.join("/");
+  const i = [...document.querySelectorAll("#form input, #form select, #form textarea")].find(x => x._help && x._help.path.join("/") === k)
+    || [...document.querySelectorAll("#form input, #form select, #form textarea")].find(x => x._help && k.startsWith(x._help.path.join("/") + "/"));
+  if (i) { i.scrollIntoView({ block: "center" }); i.focus(); }
+}
+
+function listFiles() {
+  const sel = $("fileSelect"); sel.innerHTML = ""; const q = $("filter").value.toLowerCase();
+  sel.append(el("option", { value: "", textContent: files.length ? "– Gerät wählen (" + files.length + ") –" : "– erst Ordner öffnen –" }));
+  const groups = {};
+  files.forEach((f, i) => {
+    const label = (f.data && f.data.name) ? f.data.name : f.name;
+    if (q && !(f.name + " " + label).toLowerCase().includes(q)) return;
+    const g = f.dir || "Hauptordner";
+    if (!groups[g]) { groups[g] = el("optgroup", { label: g }); sel.append(groups[g]); }
+    groups[g].append(el("option", { value: i, textContent: f.name.replace(/\.json$/, ""), title: label, selected: f === current }));
+  });
+  sel.disabled = !files.length;
+}
+$("fileSelect").onchange = () => { const v = $("fileSelect").value; if (v !== "") openFile(files[Number(v)]); else listFiles(); };
+
+function openFile(f) {
+  if (typeof jsonPending !== "undefined" && jsonPending && !leaveJson()) return;
+  if (current && current.dirty && !confirm("Änderungen an " + current.name + " verwerfen?")) return;
+  if (current) current.dirty = false;
+  current = f; doc = JSON.parse(JSON.stringify(f.data)); $("json").value = fmt(doc);
+  $("btnCopy").disabled = false; $("btnSave").disabled = false;
+  render(); check(); listFiles();
+}
+
+async function readDir(handle) {
+  const out = [];
+  const sub = async (name) => { try { return await handle.getDirectoryHandle(name); } catch (e) { return null; } };
+  // device files only: every file with schemaVersion (library.json, mcu-pins.json ... are no device files)
+  const readJson = async (h, dir) => { for await (const [n, fh] of h.entries()) if (fh.kind === "file" && n.endsWith(".json") && n !== "schema.json") { let d = null; try { d = JSON.parse(await (await fh.getFile()).text()); } catch (e) { d = null; } if (d && d.schemaVersion !== undefined) out.push({ name: n, dir, handle: fh, data: d }); else if (d === null && dir) out.push({ name: n, dir, handle: fh, data: null }); } };
+  let sh = null; const dev = await sub("devices");
+  if (dev) { try { sh = await dev.getFileHandle("schema.json"); } catch (e) {} }
+  if (!sh) { try { sh = await handle.getFileHandle("schema.json"); } catch (e) {} }
+  if (!sh) { alert("Keine schema.json gefunden (devices/schema.json oder schema.json). Bitte den Repo-Ordner wählen."); return null; }
+  schema = JSON.parse(await (await sh.getFile()).text());
+  mcuPins = null; if (dev) { try { mcuPins = JSON.parse(await (await (await dev.getFileHandle("mcu-pins.json")).getFile()).text()); } catch (e) {} }
+  if (dev) await readJson(dev, "devices");
+  const fam = await sub("families"); if (fam) await readJson(fam, "families");
+  await readJson(handle, "");
+  out.sort((a, b) => (a.dir + a.name).localeCompare(b.dir + b.name));
+  return out;
+}
+
+const idb = (mode, fn) => new Promise((ok, no) => { const rq = indexedDB.open("openknx-device-editor", 1); rq.onupgradeneeded = () => rq.result.createObjectStore("kv"); rq.onerror = () => no(rq.error); rq.onsuccess = () => { const db = rq.result; try { const tx = db.transaction("kv", mode); const r = fn(tx.objectStore("kv")); tx.oncomplete = () => { db.close(); ok(r && r.result); }; tx.onerror = () => { db.close(); no(tx.error); }; tx.onabort = () => { db.close(); no(tx.error); }; } catch (e) { db.close(); no(e); } }; });
+async function openDir(handle) {
+  dirHandle = handle;
+  try { await idb("readwrite", st => st.put(handle, "dir")); } catch (e) {}
+  const r = await readDir(dirHandle); if (!r) return;
+  files = r; current = null; doc = null; render(); listFiles(); $("errors").textContent = files.length + " Dateien geladen. Oben ein Gerät wählen.";
+  $("btnLast").hidden = true;
+}
+$("btnOpen").onclick = async () => {
+  if (!window.showDirectoryPicker) { alert("Dieser Browser kann keine Ordner öffnen. Bitte Chrome oder Edge nehmen."); return; }
+  let h; try { h = await window.showDirectoryPicker({ mode: "readwrite" }); } catch (e) { return; }
+  openDir(h);
+};
+$("btnLast").onclick = async () => {
+  let h = null; try { h = await idb("readonly", st => st.get("dir")); } catch (e) {}
+  if (!h) { $("btnLast").hidden = true; return; }
+  try { if ((await h.requestPermission({ mode: "readwrite" })) !== "granted") return; } catch (e) { return; }
+  openDir(h);
+};
+(async () => { try { const h = await idb("readonly", st => st.get("dir")); if (h) { $("btnLast").hidden = false; $("btnLast").textContent = "Letzten Ordner öffnen (" + h.name + ")"; } } catch (e) {} })();
+
+$("btnCopy").onclick = () => {
+  if (current.dirty && !confirm("Ungespeicherte Änderungen an " + current.name + " kommen nur in die Kopie; " + current.name + " bleibt wie gespeichert. Weiter?")) return;
+  const id = (prompt("id der neuen Datei (= DEVICE_ID, z. B. REG1-Neu):", (doc.id || "") + "-Kopie") || "").trim();
+  if (!id) return;
+  if (files.some(f => f.dir === current.dir && f.name.toLowerCase() === (id + ".json").toLowerCase())) { alert(id + ".json gibt es schon."); return; }
+  current.dirty = false;
+  const copy = JSON.parse(JSON.stringify(doc)); copy.id = id;
+  // identity of the new device: the copy must not keep the HW-ID and the device macro of its source
+  delete copy.hwId; delete copy.deviceMacro; if ("name" in copy) copy.name = "";
+  // the code file belongs to the source device; the copy gets its own when it needs one
+  const hadCode = "code" in copy; delete copy.code;
+  const f = { name: id + ".json", dir: current.dir, handle: null, data: copy, isNew: true };
+  files.push(f); files.sort((a, b) => (a.dir + a.name).localeCompare(b.dir + b.name));
+  current = null; openFile(f); f.dirty = true; check();
+  alert("Kopie angelegt. Noch eintragen: name, hwId (nächste freie in der Gruppe des Herstellers), deviceMacro – dann die Felder des neuen Geräts anpassen." + (hadCode ? " Die C-Datei der Vorlage gehört zur Vorlage; braucht das neue Gerät Code, bekommt es eine eigene (code)." : ""));
+};
+
+$("btnSave").onclick = async () => {
+  if (!leaveJson()) return;
+  // an existing file keeps its name (renaming = new device, rules.md check 17); a new copy is named after its id
+  if (!current.isNew && current.dir && doc.id !== current.name.replace(/\.json$/, "")) { alert("Die id passt nicht zum Dateinamen " + current.name + ". Eine id ändert man nicht; für ein neues Gerät „Neu als Kopie“."); return; }
+  if (current.isNew && !doc.id) { alert("Bitte zuerst die id eintragen."); return; }
+  const name = current.isNew ? doc.id + ".json" : current.name;
+  const text = fmt(doc);
+  if (dirHandle) {
+    try {
+      const dir = current.dir ? await dirHandle.getDirectoryHandle(current.dir) : dirHandle;
+      if (current.isNew) {
+        let exists = true; try { await dir.getFileHandle(name); } catch (e) { exists = false; }
+        if (exists) { alert(name + " gibt es schon. Eine andere id wählen."); return; }
+      }
+      const fh = await dir.getFileHandle(name, { create: true });
+      const w = await fh.createWritable(); await w.write(text); await w.close();
+      current.name = name; current.handle = fh; current.data = JSON.parse(text); current.dirty = false; current.isNew = false;
+      listFiles(); check(); $("state").textContent = "gespeichert: " + (current.dir ? current.dir + "/" : "") + name;
+      return;
+    } catch (e) { alert("Speichern im Ordner ging nicht (" + e.message + "), die Datei wird heruntergeladen."); }
+  }
+  const a = el("a", { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: name }); a.click();
+};
+
+$("btnApply").onclick = () => { try { doc = JSON.parse($("json").value); jsonPending = false; changed(true); } catch (e) { alert("JSON-Fehler: " + e.message); } };
+let jsonPending = false;
+$("json").addEventListener("input", () => { jsonPending = true; if (current) { current.dirty = true; $("state").textContent = (current.dir ? current.dir + "/" : "") + current.name + " (geändert)"; } });
+function leaveJson() {
+  if (!jsonPending) return true;
+  if (confirm("Den geänderten JSON-Text übernehmen?")) { try { doc = JSON.parse($("json").value); } catch (e) { alert("JSON-Fehler: " + e.message); return false; } }
+  else $("json").value = fmt(doc || {});
+  jsonPending = false; return true;
+}
+$("tabForm").onclick = () => { if (!leaveJson()) return; view = "form"; $("form").hidden = false; $("jsonView").hidden = true; $("tabForm").classList.add("on"); $("tabJson").classList.remove("on"); render(); };
+$("tabJson").onclick = () => { view = "json"; $("form").hidden = true; $("jsonView").hidden = false; $("tabJson").classList.add("on"); $("tabForm").classList.remove("on"); $("json").value = fmt(doc || {}); };
+$("filter").oninput = listFiles;
+window.addEventListener("beforeunload", e => { if (current && current.dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+// ?schema=<url>&file=<url>[&mcu=<url>][&more=<url>,<url>]: open one file over http (preview, tests); saving then downloads.
+// more = further device or family files (for extends and the duplicate checks), mcu = devices/mcu-pins.json
+(async () => {
+  const q = new URLSearchParams(location.search);
+  if (!q.get("schema") || !q.get("file")) return;
+  schema = await (await fetch(q.get("schema"), { cache: "no-store" })).json();
+  if (q.get("mcu")) mcuPins = await (await fetch(q.get("mcu"), { cache: "no-store" })).json();
+  const load = async u => ({ name: u.split("/").pop(), dir: (u.match(/(devices|families)\/[^/]+$/) || [])[1] || "", handle: null, data: await (await fetch(u, { cache: "no-store" })).json() });
+  files = [await load(q.get("file"))];
+  for (const u of (q.get("more") || "").split(",").filter(Boolean)) files.push(await load(u));
+  openFile(files[0]);
+})();
+</script>
+</body>
+</html>
