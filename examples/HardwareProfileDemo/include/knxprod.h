@@ -11,15 +11,13 @@
 #define ETS_ModuleId_NONE 0
 #define ETS_ModuleId_BASE 1
 #define ETS_ModuleId_UCT 2
-#define ETS_ModuleId_HWP 3
-#define ETS_ModuleId_DEMO 4
-#define ETS_ModuleId_DEMOCH 5
-#define ETS_ModuleId_DEMOPM 6
-#define ETS_ModuleId_HWPDEV 7
+#define ETS_ModuleId_DEMO 3
+#define ETS_ModuleId_DEMOCH 4
+#define ETS_ModuleId_DEMOPM 5
 #define MAIN_FirmwareName "OpenKNX Hardware-Profil Demo"
 #define MAIN_OpenKnxId 0xAD
 #define MAIN_ApplicationNumber 240
-#define MAIN_ApplicationVersion 51
+#define MAIN_ApplicationVersion 52
 #define MAIN_ApplicationEncoding iso-8859-15
 #define MAIN_ParameterSize 204
 #define MAIN_MaxKoNumber 106
@@ -106,21 +104,15 @@
 #define BASE_ModuleEnabled_UCT                   110      // 1 Bit, Bit 6
 #define     BASE_ModuleEnabled_UCTMask 0x40
 #define     BASE_ModuleEnabled_UCTShift 6
-#define BASE_ModuleEnabled_HWP                   110      // 1 Bit, Bit 5
-#define     BASE_ModuleEnabled_HWPMask 0x20
-#define     BASE_ModuleEnabled_HWPShift 5
-#define BASE_ModuleEnabled_DEMO                  110      // 1 Bit, Bit 4
-#define     BASE_ModuleEnabled_DEMOMask 0x10
-#define     BASE_ModuleEnabled_DEMOShift 4
-#define BASE_ModuleEnabled_DEMOCH                110      // 1 Bit, Bit 3
-#define     BASE_ModuleEnabled_DEMOCHMask 0x08
-#define     BASE_ModuleEnabled_DEMOCHShift 3
-#define BASE_ModuleEnabled_DEMOPM                110      // 1 Bit, Bit 2
-#define     BASE_ModuleEnabled_DEMOPMMask 0x04
-#define     BASE_ModuleEnabled_DEMOPMShift 2
-#define BASE_ModuleEnabled_HWPDEV                110      // 1 Bit, Bit 1
-#define     BASE_ModuleEnabled_HWPDEVMask 0x02
-#define     BASE_ModuleEnabled_HWPDEVShift 1
+#define BASE_ModuleEnabled_DEMO                  110      // 1 Bit, Bit 5
+#define     BASE_ModuleEnabled_DEMOMask 0x20
+#define     BASE_ModuleEnabled_DEMOShift 5
+#define BASE_ModuleEnabled_DEMOCH                110      // 1 Bit, Bit 4
+#define     BASE_ModuleEnabled_DEMOCHMask 0x10
+#define     BASE_ModuleEnabled_DEMOCHShift 4
+#define BASE_ModuleEnabled_DEMOPM                110      // 1 Bit, Bit 3
+#define     BASE_ModuleEnabled_DEMOPMMask 0x08
+#define     BASE_ModuleEnabled_DEMOPMShift 3
 
 // Zeitbasis
 #define ParamBASE_StartupDelayBase                    ((knx.paramByte(BASE_StartupDelayBase) & BASE_StartupDelayBaseMask) >> BASE_StartupDelayBaseShift)
@@ -203,16 +195,12 @@
 #define ParamBASE_Dummy                               (knx.paramByte(BASE_Dummy))
 // UCT
 #define ParamBASE_ModuleEnabled_UCT                   ((bool)(knx.paramByte(BASE_ModuleEnabled_UCT) & BASE_ModuleEnabled_UCTMask))
-// HWP
-#define ParamBASE_ModuleEnabled_HWP                   ((bool)(knx.paramByte(BASE_ModuleEnabled_HWP) & BASE_ModuleEnabled_HWPMask))
 // DEMO
 #define ParamBASE_ModuleEnabled_DEMO                  ((bool)(knx.paramByte(BASE_ModuleEnabled_DEMO) & BASE_ModuleEnabled_DEMOMask))
 // DEMOCH
 #define ParamBASE_ModuleEnabled_DEMOCH                ((bool)(knx.paramByte(BASE_ModuleEnabled_DEMOCH) & BASE_ModuleEnabled_DEMOCHMask))
 // DEMOPM
 #define ParamBASE_ModuleEnabled_DEMOPM                ((bool)(knx.paramByte(BASE_ModuleEnabled_DEMOPM) & BASE_ModuleEnabled_DEMOPMMask))
-// HWPDEV
-#define ParamBASE_ModuleEnabled_HWPDEV                ((bool)(knx.paramByte(BASE_ModuleEnabled_HWPDEV) & BASE_ModuleEnabled_HWPDEVMask))
 
 #define BASE_KoHeartbeat 1
 #define BASE_KoTime 2

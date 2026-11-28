@@ -249,3 +249,38 @@ function HWP_conflictCheck(input, output, context) {
 // RL function of the conflict calculation: the flags are outputs only
 function HWP_conflictNone(input, output, context) {
 }
+
+// OFM-ConfigTransfer: board dependent parameters, read by the import to adapt a transfer string to the selected board
+var uctHardware = {
+    select: "HWP_HardwareSelect",
+    boards: {
+        4129: { slot: 3, name: "OpenKNX REG1 Basismodul LAN+TP", ports: [] },
+        4130: { slot: 4, name: "OpenKNX REG1 Basismodul LAN", ports: [] },
+        4402: { slot: 2, name: "OpenKNX REG2 PiPico2 V1 WiFi Display RTC", ports: [] },
+        4611: { slot: 5, name: "OpenKNX UP1 Taster", ports: [] },
+        4880: { slot: 0, name: "OpenKNXiao V1 KNeoPix RP2350", ports: ["D1", "D2", "D3", "D4", "D5", "D8", "D9", "D10"] },
+        4896: { slot: 1, name: "OpenKNXiao V1 KNeoPix ESP32S3", ports: ["D1", "D2", "D3", "D4", "D5", "D8", "D9", "D10"] },
+        8481: { slot: 7, name: "QuinLED Dig-Quad V3 (Ethernet)", ports: ["IO16 (LED 1)", "IO3 (LED 2)", "IO1 (LED 3)", "IO4 (LED 4)", "IO15 (Relais)"] },
+        9216: { slot: 6, name: "AB-SmartHouse Push Buttons for Gira", ports: [] },
+        16128: { slot: 8, name: "Demo Raumcontroller Basic \u2013 Temp./Feuchte", ports: [] },
+        16129: { slot: 9, name: "Demo Raumcontroller Plus \u2013 CO2, Lux, 2 Info-LEDs", ports: [] },
+        16130: { slot: 10, name: "Demo Raumcontroller Pro \u2013 Pr\u00E4senz, Steckplatz, Info 3 fest", ports: [] },
+        16144: { slot: 11, name: "Demo Shelly Plus 1 \u2013 1 Relais, WLAN", ports: [] },
+        16145: { slot: 12, name: "Demo Shelly Plus 1PM \u2013 1 Relais, Messung", ports: [] },
+        16146: { slot: 13, name: "Demo Shelly Plus 2PM \u2013 2 Relais, Messung", ports: [] },
+        16147: { slot: 14, name: "Demo Shelly Plus i4 \u2013 4 Eing\u00E4nge, kein Relais", ports: [] },
+        16148: { slot: 15, name: "Demo Shelly Plug S \u2013 Stecker, Messung, Front", ports: [] }
+    },
+    families: [
+    ],
+    filters: [
+        { carrier: "^Function$", slots: { 16144: 0, 16145: 1, 16146: 2, 16147: 3, 16148: 4 }, values: { 0: [0, 1, 2], 1: [0, 1, 2, 4], 2: [0, 1, 2, 3, 4], 3: [0, 5], 4: [0, 1, 4] } },
+        { carrier: "^TimeSource$", slots: { 4129: 0, 4130: 0, 4611: 1, 4880: 1, 4896: 1, 8481: 0, 9216: 1, 16128: 1, 16129: 1, 16130: 1, 16144: 2, 16145: 2, 16146: 2, 16147: 2, 16148: 2 }, values: { 0: [0, 1, 3], 1: [0, 1], 2: [0, 1, 3] } },
+        { carrier: "^Ch~Function$", slots: { 16144: 0, 16145: 1, 16146: 1, 16147: 0, 16148: 1 }, values: { 0: [0, 1], 1: [0, 1, 3] } }
+    ],
+    fixes: [
+        { ref: "_UP-1000020_R-100002001$", values: { 16129: 3, 16130: 3 } },
+        { ref: "_UP-1000021_R-100002101$", values: { 16129: 4 } },
+        { ref: "_UP-0099849_R-009984901$", values: { 4129: 0, 4130: 0, 4402: 0, 4611: 0, 4880: 0, 4896: 0, 8481: 0, 9216: 0, 16128: 0, 16129: 0, 16144: 0, 16145: 0, 16146: 0, 16147: 0, 16148: 0 } }
+    ]
+};
