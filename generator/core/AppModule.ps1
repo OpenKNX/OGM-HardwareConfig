@@ -823,29 +823,34 @@ function New-DevShareXml($M, $Boards) {
     }
     & $sep "Module und Funktionen" ' UIHint="Headline"'
     foreach ($line in @(Get-BoardFeatureLines $M $b)) { & $sep $line "" }
-    & $sep "Ports" ' UIHint="Headline"'
-    if ($b.Ports.Count -eq 0) { & $sep "keine" "" }
-    else {
-      # table: number, label, GPIO, ETS value (port number - 1)
-      [void]$sb.AppendLine("                  <ParameterBlock Id=`"%AID%_PB-nnn`" Name=`"DevPorts`" Inline=`"true`" Layout=`"Grid`">")
-      [void]$sb.Append("                    <Rows>")
-      for ($r = 1; $r -le $b.Ports.Count + 1; $r++) { [void]$sb.Append(("<Row Id=`"%AID%_PB-nnn_R-{0}`" Name=`"Row{0}`" />" -f $r)) }
-      [void]$sb.AppendLine("</Rows>")
-      [void]$sb.AppendLine("                    <Columns><Column Id=`"%AID%_PB-nnn_C-1`" Name=`"Col1`" Width=`"10%`" /><Column Id=`"%AID%_PB-nnn_C-2`" Name=`"Col2`" Width=`"40%`" /><Column Id=`"%AID%_PB-nnn_C-3`" Name=`"Col3`" Width=`"15%`" /><Column Id=`"%AID%_PB-nnn_C-4`" Name=`"Col4`" Width=`"15%`" /></Columns>")
-      $col = 1
-      foreach ($h in @("Nr.", "Beschriftung", "GPIO", "Wert")) {
-        [void]$sb.AppendLine(("                    <ParameterSeparator Id=`"%AID%_PS-nnn`" Text=`"{0}`" Cell=`"1,{1}`" UIHint=`"Headline`" />" -f $h, $col)); $col++
-      }
-      $row = 2
-      foreach ($pt in $b.Ports) {
-        $cells = @([string]$pt.N, [string]$pt.Label, [string]$pt.Gpio, [string]($pt.N - 1))
-        for ($k = 0; $k -lt 4; $k++) {
-          if ($cells[$k].Length -gt 255) { Stop-WithError (T "developer view: text longer than 255 characters (ETS limit): {0}" $cells[$k]) }
-          [void]$sb.AppendLine(("                    <ParameterSeparator Id=`"%AID%_PS-nnn`" Text=`"{0}`" Cell=`"{1},{2}`" />" -f (ConvertTo-XmlText $cells[$k]), $row, ($k + 1)))
+    # one table per port list: the ports (HW_PORT_*), then every <Ports list="Name"> (HW_<NAME>_*)
+    $devTables = @(@{ Title = "Ports"; Entries = @($b.Ports); Block = "DevPorts" })
+    foreach ($lst in @($M.PortLists)) { $devTables += @{ Title = "Liste $lst"; Entries = @(Get-BoardPortList $b $lst); Block = "DevList$lst" } }
+    foreach ($dt in $devTables) {
+      & $sep $dt.Title ' UIHint="Headline"'
+      if ($dt.Entries.Count -eq 0) { & $sep "keine" "" }
+      else {
+        # table: number, label, GPIO, ETS value (port number - 1)
+        [void]$sb.AppendLine(("                  <ParameterBlock Id=`"%AID%_PB-nnn`" Name=`"{0}`" Inline=`"true`" Layout=`"Grid`">" -f $dt.Block))
+        [void]$sb.Append("                    <Rows>")
+        for ($r = 1; $r -le $dt.Entries.Count + 1; $r++) { [void]$sb.Append(("<Row Id=`"%AID%_PB-nnn_R-{0}`" Name=`"Row{0}`" />" -f $r)) }
+        [void]$sb.AppendLine("</Rows>")
+        [void]$sb.AppendLine("                    <Columns><Column Id=`"%AID%_PB-nnn_C-1`" Name=`"Col1`" Width=`"10%`" /><Column Id=`"%AID%_PB-nnn_C-2`" Name=`"Col2`" Width=`"40%`" /><Column Id=`"%AID%_PB-nnn_C-3`" Name=`"Col3`" Width=`"15%`" /><Column Id=`"%AID%_PB-nnn_C-4`" Name=`"Col4`" Width=`"15%`" /></Columns>")
+        $col = 1
+        foreach ($h in @("Nr.", "Beschriftung", "GPIO", "Wert")) {
+          [void]$sb.AppendLine(("                    <ParameterSeparator Id=`"%AID%_PS-nnn`" Text=`"{0}`" Cell=`"1,{1}`" UIHint=`"Headline`" />" -f $h, $col)); $col++
         }
-        $row++
+        $row = 2
+        foreach ($pt in $dt.Entries) {
+          $cells = @([string]$pt.N, [string]$pt.Label, [string]$pt.Gpio, [string]($pt.N - 1))
+          for ($k = 0; $k -lt 4; $k++) {
+            if ($cells[$k].Length -gt 255) { Stop-WithError (T "developer view: text longer than 255 characters (ETS limit): {0}" $cells[$k]) }
+            [void]$sb.AppendLine(("                    <ParameterSeparator Id=`"%AID%_PS-nnn`" Text=`"{0}`" Cell=`"{1},{2}`" />" -f (ConvertTo-XmlText $cells[$k]), $row, ($k + 1)))
+          }
+          $row++
+        }
+        [void]$sb.AppendLine("                  </ParameterBlock>")
       }
-      [void]$sb.AppendLine("                  </ParameterBlock>")
     }
     & $sep "Fest verdrahtete Relais" ' UIHint="Headline"'
     if ($b.Relays.Count -eq 0) { & $sep "keine" "" }

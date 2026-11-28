@@ -11,7 +11,7 @@ FILEPATH: OGM-HardwareConfig/generator/core/Header.ps1
 
 .DESCRIPTION
     Part of Build-HardwareProfile.ps1, dot-sourced into its script scope (uses its constants and $script: state).
-    Functions: Get-RuntimeCapMask, New-Header, New-ReservedGpioHeader, New-PortValuesHeader.
+    Functions: Get-RuntimeCapMask, New-Header, New-ReservedGpioHeader, New-PortValuesHeader, New-PortListsHeader.
 
 .NOTES
     AUTHOR : Erkan Colak
@@ -188,7 +188,49 @@ function New-Header($M, $Boards) {
     }
   }
   if ($null -ne $M.PortManual) { [void]$sb.Append((New-PortValuesHeader $M)) }
+  if (@($M.PortLists).Count -gt 0) { [void]$sb.Append((New-PortListsHeader $M $Boards)) }
   if ($M.Conflicts -and $M.Conflicts.Reserved) { [void]$sb.Append((New-ReservedGpioHeader $M)) }
+  return $sb.ToString()
+}
+# @brief Firmware part of the further port lists (<Ports list="Name">): hw<Name>Gpio(value) = HW_<NAME>_<value+1>_GPIO of the own
+#        board header (<prefix> of <Ports list>, default HW_<NAME>_; 255 = no entry), as hwPortGpio for HW_PORT_*; with
+#        portManualValue also HardwareProfile::signal<Name>Gpio()
+#        (as signalGpio). The chain covers the highest entry number the boards of this run offer.
+function New-PortListsHeader($M, $Boards) {
+  $p = $M.Prefix
+  $sb = New-Object System.Text.StringBuilder
+  foreach ($lst in @($M.PortLists)) {
+    $pre = $M.PortListPrefixes[$lst]
+    $max = 0
+    foreach ($b in $Boards) { foreach ($e in @(Get-BoardPortList $b $lst)) { if ($e.N -gt $max) { $max = $e.N } } }
+    [void]$sb.AppendLine("")
+    [void]$sb.AppendLine(("// Port list {0} (HardwareManifest.xml <Ports list=`"{0}`">): value = entry number - 1, from {1}<n>_GPIO of the board header" -f $lst, $pre))
+    [void]$sb.AppendLine(("/// @brief GPIO of entry value + 1 of port list {0}; 255 when the board does not describe it" -f $lst))
+    [void]$sb.AppendLine(("constexpr uint8_t hw{0}Gpio(uint8_t value)" -f $lst))
+    [void]$sb.AppendLine("{")
+    [void]$sb.AppendLine("    return")
+    for ($n = 1; $n -le $max; $n++) {
+      [void]$sb.AppendLine(("#ifdef {0}{1}_GPIO" -f $pre, $n))
+      [void]$sb.AppendLine(("        value == {0} ? (uint8_t)({1}{2}_GPIO) :" -f ($n - 1), $pre, $n))
+      [void]$sb.AppendLine("#endif")
+    }
+    [void]$sb.AppendLine("        (uint8_t)255;")
+    [void]$sb.AppendLine("}")
+    if ($null -ne $M.PortManual) {
+      [void]$sb.AppendLine("namespace HardwareProfile")
+      [void]$sb.AppendLine("{")
+      [void]$sb.AppendLine(("/// @brief GPIO of a signal from its selection in port list {0}: PORT_MANUAL -> manualGpio, an entry of the board -> hw{0}Gpio(), else GPIO_NONE" -f $lst))
+      [void]$sb.AppendLine(("/// @param selected ETS hardware selection (Param{0}_HardwareSelect); not this board -> GPIO_NONE" -f $p))
+      [void]$sb.AppendLine(("constexpr uint8_t signal{0}Gpio(uint16_t selected, uint8_t value, uint8_t manualGpio)" -f $lst))
+      [void]$sb.AppendLine("{")
+      [void]$sb.AppendLine("    return !selectionIsOwn(selected) ? GPIO_NONE")
+      [void]$sb.AppendLine("         : value == PORT_MANUAL ? manualGpio")
+      [void]$sb.AppendLine("         : value == PORT_NONE ? GPIO_NONE")
+      [void]$sb.AppendLine(("         : hw{0}Gpio(value);" -f $lst))
+      [void]$sb.AppendLine("}")
+      [void]$sb.AppendLine("} // namespace HardwareProfile")
+    }
+  }
   return $sb.ToString()
 }
 # @brief Firmware part of <Conflicts reserved="true">: HardwareProfile::isReservedGpio(gpio) of the own board, the pins of the ETS

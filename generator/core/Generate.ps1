@@ -99,6 +99,11 @@ function Get-ProductBoards($m) {
       $relA = (@($first.Relays) | ForEach-Object { "{0}={1}/{2}" -f $_.N, $_.Gpio, $_.Label }) -join " "
       $relB = (@($o.Relays) | ForEach-Object { "{0}={1}/{2}" -f $_.N, $_.Gpio, $_.Label }) -join " "
       if ($relA -cne $relB) { Stop-WithError (T "0x{0:X4}: env {1} has other relays than env {2}" ([int]$first.HwId) $o.Env $first.Env) }
+      foreach ($lst in @($m.PortLists)) {
+        $la = (@(Get-BoardPortList $first $lst) | ForEach-Object { "{0}={1}/{2}" -f $_.N, $_.Gpio, $_.Label }) -join " "
+        $lb = (@(Get-BoardPortList $o $lst) | ForEach-Object { "{0}={1}/{2}" -f $_.N, $_.Gpio, $_.Label }) -join " "
+        if ($la -cne $lb) { Stop-WithError (T "0x{0:X4}: env {1} has another port list {2} than env {3}" ([int]$first.HwId) $o.Env $lst $first.Env) }
+      }
       if ($o.InfoUrl -ne $first.InfoUrl) { Stop-WithError (T "0x{0:X4}: env {1} has another info URL than env {2}" ([int]$first.HwId) $o.Env $first.Env) }
       if ($o.InfoText -cne $first.InfoText) { Stop-WithError (T "0x{0:X4}: env {1} has another HW_INFO_TEXT than env {2}" ([int]$first.HwId) $o.Env $first.Env) }
       if ($o.InfoText2 -cne $first.InfoText2) { Stop-WithError (T "0x{0:X4}: env {1} has another HW_INFO_TEXT2 than env {2}" ([int]$first.HwId) $o.Env $first.Env) }
@@ -192,6 +197,13 @@ function Update-SlotsAndPorts($m, $boards) {
       foreach ($pt in @($b.Ports)) {
         foreach ($kv in @(@("portManualValue", $m.PortManual), @("portNoneValue", $m.PortNone))) {
           if (($pt.N - 1) -eq $kv[1]) { Stop-WithError (T "{0}: ETS offers port {1}, its port value {3} (port number - 1) is {2} - leave the port out with <Ports use=...> or choose other values (e.g. 254 / 255)" $b.Define $pt.N $kv[0] $kv[1]) }
+        }
+      }
+      foreach ($lst in @($m.PortLists)) {
+        foreach ($pt in @(Get-BoardPortList $b $lst)) {
+          foreach ($kv in @(@("portManualValue", $m.PortManual), @("portNoneValue", $m.PortNone))) {
+            if (($pt.N - 1) -eq $kv[1]) { Stop-WithError (T "{0}: ETS offers {1} {2}, its value {4} (number - 1) is {3} - leave it out with <Ports list=`"{1}`" use=...> or choose other values (e.g. 254 / 255)" $b.Define $lst $pt.N $kv[0] $kv[1]) }
+          }
         }
       }
     }

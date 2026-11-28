@@ -95,6 +95,12 @@ function Resolve-Conflicts($M, $Boards) {
         if (@($sets.Rsv) -contains $pt.Gpio) { Write-Warn (T "<Conflicts reserved>: {0} offers port {1} on GPIO {2}, which the board reserves" $b.Define $pt.N $pt.Gpio) }
         elseif (@($sets.Tp) -contains $pt.Gpio) { Write-Warn (T "<Conflicts reserved>: {0} offers port {1} on GPIO {2}, the KNX UART of its TP firmware" $b.Define $pt.N $pt.Gpio) }
       }
+      foreach ($lst in @($M.PortLists)) {
+        foreach ($pt in @(Get-BoardPortList $b $lst)) {
+          if (@($sets.Rsv) -contains $pt.Gpio) { Write-Warn (T "<Conflicts reserved>: {0} offers {1} {2} on GPIO {3}, which the board reserves" $b.Define $lst $pt.N $pt.Gpio) }
+          elseif (@($sets.Tp) -contains $pt.Gpio) { Write-Warn (T "<Conflicts reserved>: {0} offers {1} {2} on GPIO {3}, the KNX UART of its TP firmware" $b.Define $lst $pt.N $pt.Gpio) }
+        }
+      }
     }
   }
   if ($maxWired -gt 0) {
@@ -144,7 +150,8 @@ function New-ConflictsJs($M, $Boards) {
     $mv = -1; if ($null -ne $u.Manual) { $mv = $u.Manual }
     $xv = -1; if ($null -ne $u.None) { $xv = $u.None }
     $gv = 0; if ($u.Value -eq "gpio") { $gv = 1 }
-    $rows += ("    {{ n: {0}, w: {1}, g: {2}, m: {3}, x: {4}, man: [{5}], r: {6}, p: {7} }}" -f (ConvertTo-JsString $u.Name), (ConvertTo-ConflictJsCondition $u.When $cf), $gv, $mv, $xv, ($man -join ", "), $u.Wired, $u.Mode)
+    $lv = $(if ($u.List) { ", l: " + (ConvertTo-JsString $u.List) } else { "" })
+    $rows += ("    {{ n: {0}, w: {1}, g: {2}, m: {3}, x: {4}, man: [{5}], r: {6}, p: {7}{8} }}" -f (ConvertTo-JsString $u.Name), (ConvertTo-ConflictJsCondition $u.When $cf), $gv, $mv, $xv, ($man -join ", "), $u.Wired, $u.Mode, $lv)
   }
   [void]$sb.AppendLine(($rows -join ",`n"))
   [void]$sb.AppendLine("];")
@@ -152,19 +159,29 @@ function New-ConflictsJs($M, $Boards) {
   if ($cf.Reserved) { [void]$sb.AppendLine("// rsv: GPIOs the board reserves (flag 2); tp: KNX UART GPIOs of a board with TP and IP firmware variants (flag 3)") }
   [void]$sb.AppendLine("var ${p}_conflictBoards = {")
   $rows = @()
-  foreach ($b in $Boards) {
-    $maxN = 0; foreach ($pt in @($b.Ports)) { if ($pt.N -gt $maxN) { $maxN = $pt.N } }
+  # GPIO per port value of a list of entries (N, Gpio); null: entry not offered
+  $gpiosOf = {
+    param($Entries)
+    $maxN = 0; foreach ($pt in @($Entries)) { if ($pt.N -gt $maxN) { $maxN = $pt.N } }
     $ports = @()
     for ($n = 1; $n -le $maxN; $n++) {
-      $pt = @($b.Ports | Where-Object { $_.N -eq $n })
+      $pt = @(@($Entries) | Where-Object { $_.N -eq $n })
       if ($pt.Count -gt 0) { $ports += [string]$pt[0].Gpio } else { $ports += "null" }
     }
+    "[" + ($ports -join ", ") + "]"
+  }
+  # further port lists used by a <Use list>: lists: { Name: [GPIO per value] }
+  $usedLists = @($cf.Uses | Where-Object { $_.List } | ForEach-Object { $_.List } | Select-Object -Unique)
+  foreach ($b in $Boards) {
+    $ports = & $gpiosOf $b.Ports
     $relays = @($b.Relays | ForEach-Object { [string]$_.Gpio })
+    $lists = ""
+    if ($usedLists.Count -gt 0) { $lists = ", lists: { " + ((@($usedLists | ForEach-Object { "{0}: {1}" -f $_, (& $gpiosOf (Get-BoardPortList $b $_)) })) -join ", ") + " }" }
     if ($cf.Reserved) {
       $sets = Get-BoardReservedSets $b
-      $rows += ("    {0}: {{ s: {1}, ports: [{2}], relays: [{3}], rsv: [{4}], tp: [{5}] }}" -f $b.HwId, $b.Slot, ($ports -join ", "), ($relays -join ", "), (@($sets.Rsv) -join ", "), (@($sets.Tp) -join ", "))
+      $rows += ("    {0}: {{ s: {1}, ports: {2}{3}, relays: [{4}], rsv: [{5}], tp: [{6}] }}" -f $b.HwId, $b.Slot, $ports, $lists, ($relays -join ", "), (@($sets.Rsv) -join ", "), (@($sets.Tp) -join ", "))
     }
-    else { $rows += ("    {0}: {{ s: {1}, ports: [{2}], relays: [{3}] }}" -f $b.HwId, $b.Slot, ($ports -join ", "), ($relays -join ", ")) }
+    else { $rows += ("    {0}: {{ s: {1}, ports: {2}{3}, relays: [{4}] }}" -f $b.HwId, $b.Slot, $ports, $lists, ($relays -join ", ")) }
   }
   [void]$sb.AppendLine(($rows -join ",`n"))
   [void]$sb.AppendLine("};")
@@ -229,7 +246,8 @@ function ${p}_conflictGpio(input, u, i, board) {
     }
     if (u.x >= 0 && v == u.x) return -1;
     if (u.g) return (v >= 0 && v < 255) ? v : -1;
-    if (v >= 0 && v < board.ports.length && board.ports[v] !== null) return board.ports[v];
+    var ports = u.l ? board.lists[u.l] : board.ports;
+    if (v >= 0 && v < ports.length && ports[v] !== null) return ports[v];
     return -1;
 }
 

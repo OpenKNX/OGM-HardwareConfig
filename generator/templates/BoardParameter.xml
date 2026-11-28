@@ -9,12 +9,13 @@
 @@# Where (script block, $_ = board) limits the boards.
 @@# Transfer = 'ports' (Part Parameter): the value is a port of the board (port number - 1); OFM-ConfigTransfer maps it to the
 @@# port with the same label when a transfer string of another board is imported (uctHardware.families in the script).
-@@params Part! Number! Name Type Text Value Offset Alias HelpContext Body CalcId CalcName Function RLFunction InAlias Target OutAlias Where Transfer
+@@# List = the port list of the value (<Ports list="Name">), default the HW_PORT_* ports.
+@@params Part! Number! Name Type Text Value Offset Alias HelpContext Body CalcId CalcName Function RLFunction InAlias Target OutAlias Where Transfer List
 @@default BitOffset = '0'
 @@default IndentLevel = '1'
 @@set $family = $null
 @@if $P.Part -eq 'Parameter' -and $P.Transfer
-@@set $family = Register-TransferFamily $P.Transfer
+@@set $family = Register-TransferFamily $P.Transfer $P.List
 @@end
 @@for $b in (Select-TBoards $Boards $P.Where)
 @@set $num = Expand $P.Number

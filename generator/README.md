@@ -291,6 +291,7 @@ Eigene Fähigkeiten der Applikation (`<Capability>`) trägt der Entwickler danac
 | `<Capability feature featureOn featureOff featureInvert featureNote featureNoteWhen>` | Zeile der Entwickleransicht (`<Page features>`): `feature` = Bezeichnung (Standard `text`), `featureOn`/`featureOff` = Wert, wenn das Board die Fähigkeit hat / nicht hat (Standard „ja“/„nein“); unterscheiden sich die Envs des Boards: „je nach Firmware-Variante“, mit `featureOn`/`featureOff` „<off> oder <on> (je nach Firmware-Variante)“. `featureInvert="true"`: das Board hat das Merkmal, wenn die Fähigkeit fehlt. `featureNote` wird an den Wert für „hat“ angehängt (`featureOn`, Standard „ja“: „ja (<Note>)“), wenn das Board auch die Fähigkeit `featureNoteWhen` hat (beide zusammen) |
 | `<Value relays names>` | `relays="true"`: der Wert zählt Relais; die ersten `HW_RELAY_COUNT` sind die fest verdrahteten des Boards, jedes weitere belegt einen Port (Entwickleransicht: „1, fest verdrahtet“, „bis 4, Port wählbar“, „bis 2, 1 fest verdrahtet, 1 Port wählbar“, 0 = „nein“); `names="a b c"`: Anzeigename je Wert 0, 1, 2, … in der Entwickleransicht |
 | `<Ports board use excludeRelayPins max>` | angebotene Hardware-Ports der passenden Boards (siehe „Ports“) |
+| `<Ports list prefix board use excludeRelayPins max>` | eine weitere Port-Liste des Board-Headers (`<prefix>*`, Vorgabe `HW_<LIST>_*`), siehe „Weitere Port-Listen“ |
 | `<Generate template output [finalNewline]>` | ganze Datei aus einer Vorlage (siehe „Vorlagen“); `<Param name value>` → `$P.<name>`; `@hw/` = Ordner `templates` |
 | `<InfoImage style define default module version width urlFont supersample urlColor logo badge thirdPartyWhen>` mit `<Logo board file>` | Gerätekarte der Hardware-Seite; `<Logo>`: eigenes Bild oder keines je Board, siehe [Hardware-Seite](#hardware-seite-gerätekarte) |
 | `<Page text icon help title label intro queryTitle query button queryHelp queryImage unselectedTitle infoDefault unselectedInfo unselectedText updateInfo firmware changeInfo features dev>` | Hardware-Seite als OpenKNX-Seite, siehe [Hardware-Seite](#hardware-seite-gerätekarte) |
@@ -812,6 +813,30 @@ beschriebenen Ports, z. B. `<Ports board="*" excludeRelayPins="true" />`.
 `max="n"`: höchste Portnummer, die die knxprod speichern kann (z. B. weil Wert n eine andere Bedeutung hat). Beschreibt ein
 passendes Board mehr Ports, bricht der Lauf ab, statt einen Port auf einen belegten Wert zu legen.
 
+### Weitere Port-Listen (`<Ports list>`)
+
+Ein Board-Header kann neben den Ports (`HW_PORT_*`) weitere Listen beschreiben, mit demselben Aufbau und eigenem Präfix:
+`HW_<LIST>_COUNT`, `HW_<LIST>_<n>_GPIO`, `HW_<LIST>_<n>_LABEL` (lückenlos nummeriert, GPIO 0..254). Das Manifest nennt jede Liste,
+die das Produkt anbietet; `list` ist der Name, sein Großbuchstaben-Text das Präfix, sofern `prefix` kein anderes nennt:
+
+```xml
+<Ports list="Extra" board="*" excludeRelayPins="true" max="10" />   <!-- liest HW_EXTRA_* -->
+```
+
+`prefix="..."` nennt das Präfix der Makros selbst (z. B. `prefix="SEN_HW_"` liest `SEN_HW_COUNT`, `SEN_HW_<n>_GPIO`, `SEN_HW_<n>_LABEL`);
+es endet auf `_`, ist nicht `HW_PORT_` / `HW_RELAY_` und gilt für alle `<Ports list>` derselben Liste. Zwei Listen mit demselben Präfix brechen ab.
+`board`, `use`, `excludeRelayPins` und `max` wirken wie bei `<Ports>`, nur auf diese Liste; ohne passenden Eintrag bietet ein Board alle
+beschriebenen Einträge an. Je Liste und Board höchstens ein Eintrag; `Port` und `Relay` sind keine Listennamen. Ein Board ohne die Makros hat
+eine leere Liste. Wert = Eintragsnummer − 1, mit `portManualValue` / `portNoneValue` gilt dieselbe Prüfung wie für Ports.
+Eine Liste ist eine eigene Auswahl je Nutzung, kein Filter der Ports: sie enthält auch GPIOs, die kein Port sind (z. B. Pads, die nur
+lesen können), und lässt Ports weg, die nur ausgeben (gepufferte LED-Klemmen).
+
+Verwendung: `@hw/PortListTypes.xml` und `@hw/BoardParameter.xml` mit `List = '<Name>'`, `<Conflicts><Use list="<Name>">`; die
+Firmware bekommt `hw<Name>Gpio(value)` und, mit `portManualValue`, `HardwareProfile::signal<Name>Gpio(selected, value, manualGpio)`
+(wie `hwPortGpio` / `signalGpio`). Für den Konfigurationstransfer führt `uctHardware.boards[].lists` die Namen je Liste und eine
+Familie mit `list` ordnet über diese Namen zu. `@hw/JsBoardPorts.js` / `@hw/JsBoardPortGpios.js` nehmen `List` ebenso; die Entwickleransicht
+(`<Page dev>`) zeigt je Liste eine Tabelle „Liste <Name>“.
+
 ## Port-Auswahl in der Firmware
 
 Mit `portManualValue` / `portNoneValue` an der Wurzel schreibt der Generator in den Firmware-Header (`<Output header>`,
@@ -870,6 +895,7 @@ Parameter, deren IDs bleiben. Ohne `<Conflicts>` ändert sich keine Ausgabe.
 | `<Use name text>` | eine Nutzung eines GPIO, `name` alphanumerisch und eindeutig (Flag `Conflict<name>`, Block `Conflict_<name>`) |
 | `<Use when>` | Bedingung, unter der die Nutzung aktiv ist: `<Param> <op> <Zahl>` mit `==` `!=` `<` `<=` `>` `>=` (in XML `&lt;`) oder `<Param> in <Zahl> <Zahl> …`, verbunden mit `and` / `or` (`and` bindet stärker, keine Klammern; `and`, `or`, `in` klein geschrieben; Zahlen 32 Bit); ohne `when` immer aktiv |
 | `<Use port>` | ParamRefId der Auswahl je Board; `{{ }}` sind Ausdrücke wie in Vorlagen mit `$b` (Board), `$tt` (ModuleType des Hardware-Moduls, zweistellig, für die GPIO-Rollen), `$Boards`, `$M`. Ergibt der Ausdruck für alle Boards dieselbe ID (z. B. ohne `{{ }}`), ist es ein Parameter für alle Boards |
+| `<Use list>` | der Port-Wert ist ein Eintrag der Port-Liste `<Ports list>` statt eines Ports (braucht `value="port"`) |
 | `<Use value>` | `port`: Port-Wert (0..n-1 = Port n des Boards aus seinen angebotenen Ports, `portManualValue`, `portNoneValue`, jeder andere Wert = kein GPIO); `gpio`: der Wert ist der GPIO (0..254, 255 = keiner), z. B. eine GPIO-Rolle |
 | `<Use wiredRelay="n">` | auf Boards mit mindestens n fest verdrahteten Relais (`HW_RELAY_<n>_GPIO`) ist die Nutzung dieses Relais: GPIO fest, **immer** belegt (auch ohne `when`), kein Port-Parameter; auf den übrigen Boards gilt `port` (fehlt `port`, ist sie dort nicht belegt). Hat ein Board mehr feste Relais, als `wiredRelay` nennt, gibt es eine Warnung |
 | `<Manual ref when>` | manueller GPIO bei `portManualValue`: der erste `<Manual>`, dessen `when` gilt; ein `<Manual>` ohne `when` ist der letzte. Wert 255 = kein GPIO. Braucht `value="port"` und `portManualValue` |
@@ -1001,15 +1027,15 @@ Bausteine in `templates/`:
 | Baustein | erzeugt | Parameter |
 |---|---|---|
 | `HardwareSelectType.xml` | ParameterType der Hardware-Auswahl (Wert = HW-ID, nicht gewählt = 0) | `Name`, `UnselectedText`, `SizeInBit` |
-| `PortListTypes.xml` | je Board ein ParameterType mit seinen Ports (Wert = Portnummer − 1) | `Name`, `PlaceholderText/Value`, `ExtraText/Value`, `EmptyText`, `EmptyFillerText/Value`, `SizeInBit` |
+| `PortListTypes.xml` | je Board ein ParameterType mit seinen Ports (Wert = Portnummer − 1), mit `List` mit den Einträgen dieser Port-Liste | `Name`, `PlaceholderText/Value`, `ExtraText/Value`, `EmptyText`, `EmptyFillerText/Value`, `SizeInBit`, `List` |
 | `ValueRangeType.xml` | ParameterType 0..Maximum eines `<Value>` (eine Liste für alle Boards) | `Name`, `Value`, `ZeroText`, `SizeInBit`, `UIHint` |
 | `ValueRangeParameter.xml` | Auswahl 0..n mit n = Wert der **gewählten** Hardware: je vorkommendem n ein Typ und ein Parameter, alle in einer Union auf einem Byte; n = 0 versteckt (`Assign` 0), `Fixed` n schreibgeschützt (`Assign` n), sonst Liste `ZeroText`, 1..n; nicht gewählt: bei `showAll` die längste Liste. Teile `Type`, `Parameter` (der Aufrufer setzt `<Union><Memory/>` darum), `ParameterRef`, `Choose`. Beispiel: Demo `src/hw/Ranges.xml` | `Part`, `Value`, `Name`, `Number` (mit `$n`), `Text`, `ZeroText`, `Default` (Zahl oder `max`), `Fixed` (Skriptblock, `$_` = n), `SelectRef`, `IndentLevel`, `UIHint`, `SizeInBit` |
-| `BoardParameter.xml` | je Board Parameter / ParameterRef / ParameterRefRef / `<when>` / Kopier-Berechnung; `Transfer = 'ports'` (Teil `Parameter`, Wert = Portnummer − 1) trägt die Parameter in `uctHardware.families` ein (Konfigurationstransfer, siehe unten) | `Part`, `Number` und je Teil `Name`, `Type`, `Text`, `Value`, `Offset`, `Alias`, `IndentLevel`, `HelpContext`, `Body`, `CalcId`, `CalcName`, `Function`, `RLFunction`, `InAlias`, `Target`, `OutAlias`, `Where`, `Transfer` |
+| `BoardParameter.xml` | je Board Parameter / ParameterRef / ParameterRefRef / `<when>` / Kopier-Berechnung; `Transfer = 'ports'` (Teil `Parameter`, Wert = Portnummer − 1) trägt die Parameter in `uctHardware.families` ein (Konfigurationstransfer, siehe unten) | `Part`, `Number` und je Teil `Name`, `Type`, `Text`, `Value`, `Offset`, `Alias`, `IndentLevel`, `HelpContext`, `Body`, `CalcId`, `CalcName`, `Function`, `RLFunction`, `InAlias`, `Target`, `OutAlias`, `Where`, `Transfer`, `List` (Port-Liste des Werts bei `Transfer`) |
 | `BoardWhens.xml` | je Board `<when test>` mit Inhalt | `Body`, `Test`, `Where` |
 | `JsBoardEntries.js` | JavaScript-Objekteinträge `key: value,  // Kommentar` | `Key`, `Value`, `Comment`, `Indent`, `Where` |
 | `JsBoardInline.js` | eine Zeile `Prefix item, item Suffix` | `Item`, `Prefix`, `Suffix`, `Sep`, `Where` |
-| `JsBoardPorts.js` | Portnamen je Board als JavaScript-Array, Index = Portwert (Portnummer − 1), nicht angebotener Port = `null` | `Indent`, `Key` |
-| `JsBoardPortGpios.js` | GPIO-Nummern der Ports je Board als JavaScript-Array (Index wie `JsBoardPorts.js`), z. B. für eine Konfliktprüfung „manueller GPIO = GPIO eines gewählten Ports“ | `Indent`, `Key` |
+| `JsBoardPorts.js` | Portnamen je Board als JavaScript-Array, Index = Portwert (Portnummer − 1), nicht angebotener Port = `null`; mit `List` die Namen dieser Port-Liste | `Indent`, `Key`, `List` |
+| `JsBoardPortGpios.js` | GPIO-Nummern der Ports je Board als JavaScript-Array (Index wie `JsBoardPorts.js`), z. B. für eine Konfliktprüfung „manueller GPIO = GPIO eines gewählten Ports“; mit `List` die GPIOs dieser Port-Liste | `Indent`, `Key`, `List` |
 
 Fest eingebaut: `ThirdParty` = `defined(DEVICE_THIRD_PARTY)` im Board-Header, immer Bit 0 der Geräteabfrage (Gerätekarte und `<Notice when="ThirdParty">` brauchen sie); ein Manifest oder Paket darf sie nicht neu definieren.
 
@@ -1022,8 +1048,8 @@ ohne eine Version von OFM-ConfigTransfer, die es liest, ist es wirkungslos.
 | Eintrag | Inhalt | Quelle |
 |---|---|---|
 | `select` | Name des Auswahl-Parameters (`<Präfix>_HardwareSelect`) | Manifest |
-| `boards` | je HW-ID: Slot, Name, Portnamen (Index = Portwert) | Boards, `<Ports>` |
-| `families` | je Port-Parameter einer Vorlage: Name je Slot (Kanal-Token als `~`, wie ConfigTransfer die Namen führt) | `BoardParameter.xml` mit `Transfer = 'ports'` |
+| `boards` | je HW-ID: Slot, Name, Portnamen (Index = Portwert); `lists`: die Namen je weiterer Port-Liste | Boards, `<Ports>`, `<Ports list>` |
+| `families` | je Port-Parameter einer Vorlage: Name je Slot (Kanal-Token als `~`, wie ConfigTransfer die Namen führt), `list` bei einer weiteren Port-Liste | `BoardParameter.xml` mit `Transfer = 'ports'` (und `List`) |
 | `filters` | Träger (regulärer Ausdruck über die Namen, Tokens als `.*`), Slot der kürzeren Liste je HW-ID, Werte je Slot | `<Filters>` |
 | `fixes` | Ref (regulärer Ausdruck über die ParameterRef-Id), Wert je HW-ID; nur Refs mit Modulziffern: eine Ref mit Tokens nennt eine Nummer in einem Modul, das der Generator nicht kennt, und träfe dieselbe Nummer in jedem Modul. `show="editable"` ist eine Vorgabe und fehlt | `<Fixes>` |
 

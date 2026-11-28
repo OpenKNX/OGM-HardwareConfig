@@ -80,6 +80,11 @@
   <!--
   <Ports board="DEVICE_MY_BOARD_*" use="1 2 3" excludeRelayPins="true" max="10" />
   -->
+  <!-- a further port list per board for one purpose (HW_<NAME>_COUNT / _<n>_GPIO / _<n>_LABEL of the header), used with
+       @hw/PortListTypes.xml List = 'Extra' and <Conflicts><Use list="Extra"> -->
+  <!--
+  <Ports list="Extra" board="*" excludeRelayPins="true" max="10" />
+  -->
 
   <!-- pins the application never offers and reports as reserved (macro names of the board headers) -->
   <!--

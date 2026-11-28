@@ -62,7 +62,7 @@ $script:ManifestNodes = @{
   ReservedPins    = @("macros", "")
   Board           = @("define flags", "")
   Boards          = @("platformio exclude project", "")
-  Ports           = @("board use max excludeRelayPins", "")
+  Ports           = @("board use max excludeRelayPins list prefix", "")
   GpioRole        = @("name number text count", "Pins")
   Pins            = @("board label scan", "Pin")
   Pin             = @("gpio label", "")
@@ -373,19 +373,40 @@ function Read-ManifestBoards($root, $m, $baseDir) {
   if ($m.Boards.Count -lt 1 -and $m.EnvPatterns.Count -lt 1) { Stop-WithError (T "No <Board> or <Boards platformio=...> entry") }
 }
 
-# @brief Read-Manifest: <Ports board use max excludeRelayPins>: offered hardware ports per board
+# @brief Read-Manifest: <Ports board use max excludeRelayPins list>: offered hardware ports per board
 function Read-ManifestPorts($root, $m) {
   # <Ports board="pattern" use="1 3 5-8"/>: the hardware port numbers offered on the matching boards
+  # list="Name": a further port list of the board header (<prefix>COUNT / <prefix><n>_GPIO / <prefix><n>_LABEL) instead of
+  # HW_PORT_*; prefix="..." names the macro prefix, default HW_<NAME>_
   $m.PortSets = New-Object System.Collections.Generic.List[object]
+  $m.PortLists = New-Object System.Collections.Generic.List[string]
+  $m.PortListPrefixes = @{}
   foreach ($ps in $root.SelectNodes("Ports")) {
     $pat = "$($ps.board)"; $use = "$($ps.use)"
+    $lst = "$($ps.list)"
+    if ($ps.HasAttribute("prefix") -and -not $ps.HasAttribute("list")) { Stop-WithError (T "<Ports board=`"{0}`">: prefix needs list=..." $pat) }
+    if ($ps.HasAttribute("list")) {
+      if ($lst -cnotmatch '^[A-Z][A-Za-z0-9]*$' -or $lst.ToUpperInvariant() -eq "PORT" -or $lst.ToUpperInvariant() -eq "RELAY") { Stop-WithError (T "<Ports list=`"{0}`">: list must be a name like Extra (letters and digits, upper-case first, not Port or Relay)" $lst) }
+      $pre = $(if ($ps.HasAttribute("prefix")) { "$($ps.prefix)" } else { "HW_" + $lst.ToUpperInvariant() + "_" })
+      if ($pre -cnotmatch '^[A-Za-z_][A-Za-z0-9_]*_$' -or $pre -ceq "HW_PORT_" -or $pre -ceq "HW_RELAY_") { Stop-WithError (T "<Ports list=`"{0}`">: prefix {1} must be the start of a macro name ending in _ (not HW_PORT_ or HW_RELAY_)" $lst $pre) }
+      if ($m.PortListPrefixes.ContainsKey($lst)) {
+        if ($m.PortListPrefixes[$lst] -cne $pre) { Stop-WithError (T "<Ports list=`"{0}`">: prefix {1} differs from prefix {2} of another <Ports list=`"{0}`">" $lst $pre $m.PortListPrefixes[$lst]) }
+      }
+      else {
+        $same = @($m.PortLists | Where-Object { $m.PortListPrefixes[$_] -ceq $pre -or $_.ToUpperInvariant() -eq $lst.ToUpperInvariant() })
+        if ($same.Count -gt 0) { Stop-WithError (T "<Ports list=`"{0}`">: list {1} has the same name or prefix ({2})" $lst $same[0] $pre) }
+        $m.PortLists.Add($lst)
+        $m.PortListPrefixes[$lst] = $pre
+      }
+    }
     # excludeRelayPins="true": a port whose GPIO is a relay of the board (HW_RELAY_<n>_GPIO) is not offered
     $xr = "$($ps.excludeRelayPins)"
     if ($xr -and $xr -ne "true" -and $xr -ne "false") { Stop-WithError (T "<Ports board=`"{0}`">: excludeRelayPins must be true or false" $pat) }
     # max="n": the highest port number the product can store (its value layout); a board with more ports stops the run
     $mx = "$($ps.max)"
     if ($mx -and ($mx -notmatch '^\d+$' -or [int]$mx -lt 1 -or [int]$mx -gt $MAX_PORTS)) { Stop-WithError (T "<Ports board=`"{0}`">: max must be 1..{1}" $pat $MAX_PORTS) }
-    if (-not $pat -or (-not $use -and $xr -ne "true" -and -not $mx)) { Stop-WithError (T "<Ports> needs board=... and use=... (or excludeRelayPins=`"true`" or max=...)") }
+    # with list= alone: every port of that list on the matching boards
+    if (-not $pat -or (-not $use -and $xr -ne "true" -and -not $mx -and -not $lst)) { Stop-WithError (T "<Ports> needs board=... and use=... (or excludeRelayPins=`"true`" or max=...)") }
     $nums = @()
     foreach ($tok in @($use -split '\s+' | Where-Object { $_ })) {
       if ($tok -match '^(\d+)-(\d+)$') { $from = [int]$Matches[1]; $to = [int]$Matches[2] }
@@ -398,7 +419,7 @@ function Read-ManifestPorts($root, $m) {
       }
     }
     if ($mx -and @($nums | Where-Object { $_ -gt [int]$mx }).Count -gt 0) { Stop-WithError (T "<Ports board=`"{0}`">: use lists a port above max {1}" $pat $mx) }
-    $m.PortSets.Add(@{ Board = $pat; Use = @($nums | Sort-Object); All = (-not $use); ExcludeRelayPins = ($xr -eq "true"); Max = $(if ($mx) { [int]$mx } else { 0 }); Hits = 0 })
+    $m.PortSets.Add(@{ Board = $pat; Use = @($nums | Sort-Object); All = (-not $use); ExcludeRelayPins = ($xr -eq "true"); Max = $(if ($mx) { [int]$mx } else { 0 }); Hits = 0; List = $lst })
   }
 }
 
@@ -989,7 +1010,7 @@ function Read-ConflictsNode($M, $Node, [string]$BaseDir) {
   foreach ($un in $Node.SelectNodes("Use")) {
     $uName = $un.GetAttribute("name")
     $uw = "<Conflicts><Use name=`"$uName`">"
-    $uAllowed = @("name", "text", "when", "port", "value", "wiredRelay", "error")
+    $uAllowed = @("name", "text", "when", "port", "value", "wiredRelay", "error", "list")
     foreach ($at in $un.Attributes) { if ($uAllowed -cnotcontains $at.Name) { Stop-WithError (T "{0}: attribute {1} is not supported (allowed: {2})" $uw $at.Name ($uAllowed -join ", ")) } }
     if ($uName -notmatch '^[A-Za-z][A-Za-z0-9]*$') { Stop-WithError (T "{0}: name=... is required, alphanumeric" $uw) }
     # output alias F_<name>: ETS allows 50 characters (String50_t)
@@ -1000,6 +1021,12 @@ function Read-ConflictsNode($M, $Node, [string]$BaseDir) {
     if (-not $u.Text) { $u.Text = $uName }
     $u.Value = "$($un.GetAttribute('value'))"; if (-not $u.Value) { $u.Value = $cf.Value }
     if ($u.Value -ne "port" -and $u.Value -ne "gpio") { Stop-WithError (T "{0}: value must be port or gpio" $uw) }
+    # list="Name": the port value is an entry of that port list (<Ports list="Name">) instead of a HW_PORT_* port
+    $u.List = "$($un.GetAttribute('list'))"
+    if ($u.List) {
+      if ($u.Value -ne "port") { Stop-WithError (T "{0}: list needs value=`"port`"" $uw) }
+      if (-not $M.PortLists.Contains($u.List)) { Stop-WithError (T "{0}: list {1} is not declared: add <Ports list=`"{1}`" board=`"*`" />" $uw $u.List) }
+    }
     # manual / none: the port value encoding of the root (portManualValue / portNoneValue); a GPIO value has none (10 is GPIO 10)
     $u.Manual = $null; $u.None = $null
     if ($u.Value -eq "port") { $u.Manual = $M.PortManual; $u.None = $M.PortNone }

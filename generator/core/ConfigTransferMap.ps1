@@ -31,10 +31,11 @@ function Reset-TransferFamilies {
 }
 Reset-TransferFamilies
 
-# @brief New port family of one template call; returns it for Add-TransferMember. Kind: ports (value = port number - 1)
-function Register-TransferFamily([string]$Kind) {
+# @brief New port family of one template call; returns it for Add-TransferMember. Kind: ports (value = port number - 1);
+#        List: the port list of the value (<Ports list="Name">), "" = the HW_PORT_* ports
+function Register-TransferFamily([string]$Kind, [string]$List = "") {
   if (@("ports") -cnotcontains $Kind) { throw ("BoardParameter: Transfer must be 'ports', got '{0}'" -f $Kind) }
-  $family = @{ Kind = $Kind; Names = [ordered]@{} }
+  $family = @{ Kind = $Kind; Names = [ordered]@{}; List = $List }
   $script:TransferFamilies.Add($family)
   return $family
 }
@@ -90,16 +91,26 @@ function New-ConfigTransferMapJs($M, $Boards) {
   [void]$sb.AppendLine("// OFM-ConfigTransfer: board dependent parameters, read by the import to adapt a transfer string to the selected board")
   [void]$sb.AppendLine("var uctHardware = {")
   [void]$sb.AppendLine("    select: " + (ConvertTo-JsString "${p}_HardwareSelect") + ",")
-  # boards: slot, name, port labels by port value (port number - 1; a port <Ports use> leaves out is null)
-  $rows = @()
-  foreach ($b in $Boards) {
-    $max = 0; foreach ($port in $b.Ports) { if ($port.N -gt $max) { $max = $port.N } }
+  # boards: slot, name, port labels by port value (port number - 1; a port <Ports use> leaves out is null); lists: the same for
+  # every further port list (<Ports list="Name">)
+  $labelsOf = {
+    param($Entries)
+    $max = 0; foreach ($port in @($Entries)) { if ($port.N -gt $max) { $max = $port.N } }
     $labels = @()
     for ($n = 1; $n -le $max; $n++) {
-      $port = @($b.Ports | Where-Object { $_.N -eq $n })
+      $port = @(@($Entries) | Where-Object { $_.N -eq $n })
       $labels += $(if ($port.Count -gt 0) { ConvertTo-JsString $port[0].Label } else { "null" })
     }
-    $rows += ("        {0}: {{ slot: {1}, name: {2}, ports: [{3}] }}" -f $b.HwId, $b.Slot, (ConvertTo-JsString $b.Name), ($labels -join ", "))
+    "[" + ($labels -join ", ") + "]"
+  }
+  $rows = @()
+  foreach ($b in $Boards) {
+    $lists = ""
+    if (@($M.PortLists).Count -gt 0) {
+      $parts = @($M.PortLists | ForEach-Object { "{0}: {1}" -f $_, (& $labelsOf (Get-BoardPortList $b $_)) })
+      $lists = ", lists: { " + ($parts -join ", ") + " }"
+    }
+    $rows += ("        {0}: {{ slot: {1}, name: {2}, ports: {3}{4} }}" -f $b.HwId, $b.Slot, (ConvertTo-JsString $b.Name), (& $labelsOf $b.Ports), $lists)
   }
   [void]$sb.AppendLine("    boards: {")
   if ($rows.Count -gt 0) { [void]$sb.AppendLine(($rows -join ",`n")) }
@@ -108,7 +119,8 @@ function New-ConfigTransferMapJs($M, $Boards) {
   $rows = @()
   foreach ($f in $script:TransferFamilies) {
     $names = @($f.Names.Keys | ForEach-Object { "{0}: {1}" -f $_, (ConvertTo-JsString $f.Names[$_]) })
-    if ($names.Count -gt 0) { $rows += ("        {{ names: {{ {0} }} }}" -f ($names -join ", ")) }
+    $list = $(if ($f.List) { ", list: " + (ConvertTo-JsString $f.List) } else { "" })
+    if ($names.Count -gt 0) { $rows += ("        {{ names: {{ {0} }}{1} }}" -f ($names -join ", "), $list) }
   }
   [void]$sb.AppendLine("    families: [")
   if ($rows.Count -gt 0) { [void]$sb.AppendLine(($rows -join ",`n")) }

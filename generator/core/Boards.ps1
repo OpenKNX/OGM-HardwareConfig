@@ -379,6 +379,67 @@ function Resolve-VariantPin([string]$Text, [hashtable]$Consts) {
   if ($Consts.ContainsKey($t)) { return $Consts[$t] }
   return $Text
 }
+# @brief Entries of a port list of board $b: "" = the HW_PORT_* ports ($b.Ports), else <Ports list="Name"> ($b.Lists[Name]);
+#        an unknown name stops the run (the caller wraps the result in @())
+function Get-BoardPortList($B, [string]$List) {
+  if (-not $List) { return $B.Ports }
+  if ($null -eq $B.Lists -or -not $B.Lists.ContainsKey($List)) { Stop-WithError (T "Port list {0} is not declared: add <Ports list=`"{0}`" board=`"*`" /> to the manifest" $List) }
+  # an empty list comes back from the board cache as $null: emit only real entries (an empty list emits nothing)
+  foreach ($e in @($B.Lists[$List])) { if ($null -ne $e) { $e } }
+}
+
+# @brief Port list <Name> of a board header (<Ports list="Name" prefix>): <prefix>COUNT, <prefix><n>_GPIO, <prefix><n>_LABEL,
+#        numbered without gaps like HW_PORT_*, then the <Ports list="Name"> of the board (use, excludeRelayPins, max) applied;
+#        returns the offered entries (N, Gpio, Label) as an array
+function Read-BoardPortList($M, $BoardEntry, $Res, [string]$List, $Relays) {
+  $u = $List.ToUpperInvariant()
+  $pre = $M.PortListPrefixes[$List]
+  $def = $BoardEntry.Define
+  $count = 0
+  if ($Res.ContainsKey("L${u}COUNT")) {
+    $count = ConvertFrom-CInteger $Res["L${u}COUNT"]
+    if ($null -eq $count -or $count -lt 0 -or $count -gt $MAX_PORTS) { Stop-WithError (T "{0}: {1}COUNT must be 0..{2}: {3}" $def $pre $MAX_PORTS $Res["L${u}COUNT"]) }
+  }
+  $entries = New-Object System.Collections.Generic.List[object]
+  $gap = 0
+  for ($n = 1; $n -le $MAX_PORTS; $n++) {
+    if (-not $Res.ContainsKey("L${u}GPIO$n")) { if ($n -le $count -and $gap -eq 0) { $gap = $n }; continue }
+    if ($n -gt $count) { Stop-WithError (T "{0}: {1}{2}_GPIO is outside {1}COUNT ({3})" $def $pre $n $count) }
+    if ($gap -gt 0) { Stop-WithError (T "{0}: {1}{2}_GPIO is missing but {1}{3}_GPIO is defined - the list must be numbered without gaps" $def $pre $gap $n) }
+    $g = ConvertFrom-CInteger $Res["L${u}GPIO$n"]
+    if ($null -eq $g -or $g -lt 0 -or $g -gt 254) { Stop-WithError (T "{0}: {1}{2}_GPIO must resolve to a GPIO 0..254: {3}" $def $pre $n $Res["L${u}GPIO$n"]) }
+    $label = "$List $n"
+    if ($Res.ContainsKey("L${u}LABEL$n")) {
+      $label = ConvertFrom-CString $Res["L${u}LABEL$n"]
+      if ($null -eq $label) { Stop-WithError (T "{0}: {1}{2}_LABEL is not a string: {3}" $def $pre $n $Res["L${u}LABEL$n"]) }
+    }
+    $entries.Add(@{ N = $n; Gpio = $g; Label = $label })
+  }
+  if ($gap -gt 0) { Stop-WithError (T "{0}: {1}COUNT {2}, but {1}{3}_GPIO is missing" $def $pre $count $gap) }
+  $sets = @($M.PortSets | Where-Object { $_.List -ceq $List -and (Test-Wildcard $_.Board $def) })
+  if ($sets.Count -gt 1) { Stop-WithError (T "{0}: matched by {1} <Ports list=`"{2}`"> entries ({3}) - one board, one entry per list" $def $sets.Count $List (($sets | ForEach-Object { $_.Board }) -join ", ")) }
+  if ($sets.Count -eq 0) { return $entries.ToArray() }
+  $set = $sets[0]
+  $set.Hits++
+  if ($set.Max -gt 0 -and $entries.Count -gt $set.Max) { Stop-WithError (T "{0}: describes {1} entries of list {2}, <Ports list=`"{2}`" board=`"{3}`" max=`"{4}`"> - the product stores 1..{4} only" $def $entries.Count $List $set.Board $set.Max) }
+  $keep = @($entries | ForEach-Object { $_.N })
+  if (-not $set.All) {
+    foreach ($n in $set.Use) {
+      if ($keep -notcontains $n) { Stop-WithError (T "{0}: <Ports list=`"{1}`" board=`"{2}`"> offers entry {3}, the header describes 1..{4}" $def $List $set.Board $n $entries.Count) }
+    }
+    $keep = $set.Use
+  }
+  $relayGpios = @($Relays | ForEach-Object { $_.Gpio })
+  $out = New-Object System.Collections.Generic.List[object]
+  foreach ($e in $entries) {
+    if ($keep -notcontains $e.N) { continue }
+    # a left-out entry stays a hole: the others keep their numbers (ETS value N-1)
+    if ($set.ExcludeRelayPins -and ($relayGpios -contains $e.Gpio)) { continue }
+    $out.Add($e)
+  }
+  return $out.ToArray()
+}
+
 function Resolve-Board($M, $BoardEntry) {
   # the PlatformIO toolchain and the framework defines of the env's MCU: the board header sees what the firmware sees
   $script:CompilerPath = Get-BoardCompiler "$($BoardEntry.Mcu)"
@@ -467,6 +528,23 @@ function Resolve-Board($M, $BoardEntry) {
     [void]$sb.AppendLine(("@@ `"PORTLABEL{0}`" HW_PORT_{0}_LABEL" -f $n))
     [void]$sb.AppendLine("#endif")
     [void]$sb.AppendLine("#endif")
+  }
+
+  # further port lists of the manifest (<Ports list="Name" prefix>): <prefix>COUNT, <prefix><n>_GPIO, <prefix><n>_LABEL
+  foreach ($lst in @($M.PortLists)) {
+    $u = $lst.ToUpperInvariant()
+    $pre = $M.PortListPrefixes[$lst]
+    [void]$sb.AppendLine(("#ifdef {1}COUNT" -f $u, $pre))
+    [void]$sb.AppendLine(("@@ `"L{0}COUNT`" {1}COUNT" -f $u, $pre))
+    [void]$sb.AppendLine("#endif")
+    for ($n = 1; $n -le $MAX_PORTS; $n++) {
+      [void]$sb.AppendLine(("#if defined({2}{1}_GPIO)" -f $u, $n, $pre))
+      [void]$sb.AppendLine(("@@ `"L{0}GPIO{1}`" {2}{1}_GPIO" -f $u, $n, $pre))
+      [void]$sb.AppendLine(("#ifdef {2}{1}_LABEL" -f $u, $n, $pre))
+      [void]$sb.AppendLine(("@@ `"L{0}LABEL{1}`" {2}{1}_LABEL" -f $u, $n, $pre))
+      [void]$sb.AppendLine("#endif")
+      [void]$sb.AppendLine("#endif")
+    }
   }
 
   # relay description of the board header: HW_RELAY_COUNT, HW_RELAY_<n>_GPIO, HW_RELAY_<n>_LABEL (hard-wired relays)
@@ -736,7 +814,7 @@ function Resolve-Board($M, $BoardEntry) {
   }
   $board.Relays = $board.Relays.ToArray()
   # <Ports use>: offer only these hardware ports; each port keeps its number N (ETS value N-1)
-  $sets = @($M.PortSets | Where-Object { Test-Wildcard $_.Board $BoardEntry.Define })
+  $sets = @($M.PortSets | Where-Object { -not $_.List -and (Test-Wildcard $_.Board $BoardEntry.Define) })
   if ($sets.Count -gt 1) { Stop-WithError (T "{0}: matched by {1} <Ports> entries ({2}) - one board, one port list" $BoardEntry.Define $sets.Count (($sets | ForEach-Object { $_.Board }) -join ", ")) }
   if ($sets.Count -eq 1) {
     $sets[0].Hits++
@@ -760,6 +838,9 @@ function Resolve-Board($M, $BoardEntry) {
   }
   # a plain array: PowerShell 7 fails on @() over a generic list of hashtables ("Argument types do not match")
   $board.Ports = $board.Ports.ToArray()
+  # further port lists (<Ports list="Name">): $b.Lists[Name], entries as $b.Ports (N, Gpio, Label)
+  $board.Lists = @{}
+  foreach ($lst in @($M.PortLists)) { $board.Lists[$lst] = @(Read-BoardPortList $M $BoardEntry $res $lst $board.Relays) }
   # <BoardTable>: Any / All = index -> value; one env here, merged over the envs of the board later
   if ($M.BoardTables.Count -gt 0) {
     $board.Tables = @{}

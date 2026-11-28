@@ -1295,6 +1295,67 @@ Add-Test "conflicts-moduletype" (T "Conflicts: moduleType puts its digits instea
   $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'moduleType must be a number 1..99' (T "stop message")
 }
 
+# @brief Base project with two own boards: TST_EX_A has the port list Extra (GPIO 21 "E1", 22 "E2"), TST_EX_B an empty one (COUNT 0); $ExtraLines
+#        replace the HW_EXTRA_* lines of TST_EX_A, $Extra goes into the manifest
+function Copy-BaseWithExtraBoards([string]$Name, [string[]]$ExtraLines, [string]$Extra) {
+  $d = Copy-Base $Name
+  $real = [System.IO.Path]::Combine($RepoDir, "include", "HardwareConfig.h") -replace '\\', '/'
+  if ($null -eq $ExtraLines) { $ExtraLines = @('#define HW_EXTRA_COUNT 2', '#define HW_EXTRA_1_GPIO 21', '#define HW_EXTRA_1_LABEL "E1"', '#define HW_EXTRA_2_GPIO 22', '#define HW_EXTRA_2_LABEL "E2"') }
+  $board = { param($def, $id, $lines) @(('#ifdef ' + $def), ('#define DEVICE_HW_ID ' + $id), ('#define DEVICE_ID "' + $def + '"'), ('#define DEVICE_NAME "' + $def + '"'), '#define HW_PORT_COUNT 2', '#define HW_PORT_1_GPIO 2', '#define HW_PORT_1_LABEL "P1"', '#define HW_PORT_2_GPIO 4', '#define HW_PORT_2_LABEL "P2"') + $lines + @('#endif') }
+  Write-Text ([System.IO.Path]::Combine($d, "include", "HardwareConfig.h")) ((@('#pragma once', ('#include "' + $real + '"')) +
+    (& $board 'TST_EX_A' '0x3F80' $ExtraLines) + (& $board 'TST_EX_B' '0x3F81' @('#define HW_EXTRA_COUNT 0'))) -join "`n")
+  Write-Text ([System.IO.Path]::Combine($d, "src", "L.templ.xml")) (@('<?xml version="1.0" encoding="utf-8"?>', '<KNX xmlns="http://knx.org/xml/project/20">',
+    "@@use @hw/PortListTypes.xml @{ Name = 'TEx'; List = 'Extra'; PlaceholderText = 'none'; PlaceholderValue = 15; EmptyText = 'empty'; EmptyFillerText = 'fill'; EmptyFillerValue = 97 }",
+    '</KNX>') -join "`n")
+  Write-Text ([System.IO.Path]::Combine($d, "src", "J.templ.js")) (@('var gpios = {', "@@use @hw/JsBoardPortGpios.js @{ List = 'Extra' }", '};', 'var labels = {', "@@use @hw/JsBoardPorts.js @{ List = 'Extra' }", '};') -join "`n")
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) '</HardwareManifest>' (@(
+    '  <IncludePath>include</IncludePath>'
+    '  <Board define="TST_EX_A" />'
+    '  <Board define="TST_EX_B" />'
+    $Extra
+    '</HardwareManifest>') -join "`n")
+  return $d
+}
+
+Add-Test "ports-list" (T "Ports list: a further port list of the header (HW_EXTRA_*) for ETS types, conflict check, ConfigTransfer and firmware; gap, unknown list and reserved name stop") {
+  $uses = '  <Page text="Ger&#228;t" dev="src/T.dev.gen.xml" />' + "`n" + '  <Generate template="src/J.templ.js" output="src/J.gen.js" />' + "`n" + '  <Ports list="Extra" board="*" />' + "`n" + '  <Conflicts output="src/T.conflicts.gen.xml" number="900"><Use name="I1" list="Extra" port="%AID%_P-%TT%00050_R-%TT%0005001" /><Use name="P1" port="%AID%_P-%TT%00051_R-%TT%0005101" /></Conflicts>' + "`n" + '  <Generate template="src/L.templ.xml" output="src/L.gen.xml" />'
+  $d = Copy-BaseWithExtraBoards "ports-list1" $null $uses
+  # .pio: the board cache is on (a second run below reads the boards from it)
+  [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($d, ".pio"))
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $h = Read-Text ([System.IO.Path]::Combine($d, "include", "T.h"))
+  Assert-True ($h.Contains('constexpr uint8_t hwExtraGpio(uint8_t value)') -and $h.Contains('        value == 1 ? (uint8_t)(HW_EXTRA_2_GPIO) :') -and -not $h.Contains('value == 2 ? (uint8_t)(HW_EXTRA_3_GPIO)')) (T "firmware: hwExtraGpio over entries 1..2 expected")
+  $js = Read-Text ([System.IO.Path]::Combine($d, "src", "T.script.js"))
+  Assert-True ($js.Contains('16256: { s: ') -and $js.Contains('ports: [2, 4], lists: { Extra: [21, 22] }') -and $js.Contains('ports: [2, 4], lists: { Extra: [] }') -and $js.Contains('l: "Extra"')) (T "conflict check: GPIOs of the list per board and the list of the use expected")
+  Assert-True ($js.Contains('ports: ["P1", "P2"], lists: { Extra: ["E1", "E2"] }')) (T "ConfigTransfer: labels of the list per board expected")
+  $l = Read-Text ([System.IO.Path]::Combine($d, "src", "L.gen.xml"))
+  Assert-True ($l.Contains('Text="E2" Value="1"') -and $l.Contains('Text="empty" Value="15"') -and -not $l.Contains('Text="P1"')) (T "ETS types: entries of the list, empty list on the board without")
+  $j = Read-Text ([System.IO.Path]::Combine($d, "src", "J.gen.js"))
+  Assert-True ($j.Contains('0x3F80: [  // TST_EX_A') -and $j.Contains("  'E2'") -and $j.Contains('    22') -and -not $j.Contains('0x3F81') -and -not $j.Contains("'P1'")) (T "JS templates: entries of the list, boards without the list left out")
+  $dev = Read-Text ([System.IO.Path]::Combine($d, "src", "T.dev.gen.xml"))
+  Assert-True ($dev.Contains('Text="Liste Extra" UIHint="Headline"') -and $dev.Contains('Name="DevListExtra"') -and $dev.Contains('Text="E2" Cell="3,2"')) (T "developer view: one table per port list")
+  # run from the board cache (the first run wrote the slot file, an input of the cache key; the second one stores the cache):
+  # the empty list of TST_EX_B (COUNT 0) stays empty, no entry with value -1
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $r = Invoke-Generator $d @("-Force"); Assert-Exit $r 0; Assert-Out $r 'cache, inputs unchanged' (T "board cache: the second run must reuse the boards")
+  $l = Read-Text ([System.IO.Path]::Combine($d, "src", "L.gen.xml"))
+  Assert-True ($l.Contains('Text="empty" Value="15"') -and -not $l.Contains('Value="-1"')) (T "board cache: an empty list stays empty")
+  $d = Copy-BaseWithExtraBoards "ports-list2" @('#define HW_EXTRA_COUNT 2', '#define HW_EXTRA_2_GPIO 22') $uses
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'HW_EXTRA_1_GPIO is missing but HW_EXTRA_2_GPIO is defined' (T "stop message")
+  $d = Copy-BaseWithExtraBoards "ports-list3" $null ($uses -replace 'list="Extra" port=', 'list="Other" port=')
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'list Other is not declared' (T "stop message")
+  $d = Copy-BaseWithExtraBoards "ports-list4" $null '  <Ports list="Port" board="*" />'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'list must be a name like Extra' (T "stop message")
+  # prefix="SEN_HW_": the list reads SEN_HW_COUNT / SEN_HW_<n>_GPIO / _LABEL instead of HW_EXTRA_*
+  $d = Copy-BaseWithExtraBoards "ports-list5" @('#define SEN_HW_COUNT 1', '#define SEN_HW_1_GPIO 23', '#define SEN_HW_1_LABEL "S1"') ($uses -replace '<Ports list="Extra" board="\*" />', '<Ports list="Extra" prefix="SEN_HW_" board="*" />')
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $h = Read-Text ([System.IO.Path]::Combine($d, "include", "T.h"))
+  $js = Read-Text ([System.IO.Path]::Combine($d, "src", "T.script.js"))
+  Assert-True ($h.Contains('        value == 0 ? (uint8_t)(SEN_HW_1_GPIO) :') -and $js.Contains('lists: { Extra: [23] }') -and $js.Contains('lists: { Extra: ["S1"] }')) (T "prefix: list from SEN_HW_* expected")
+  $d = Copy-BaseWithExtraBoards "ports-list6" $null '  <Ports list="Extra" prefix="HW_PORT_" board="*" />'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'prefix HW_PORT_ must be the start of a macro name' (T "stop message")
+}
+
 Add-Test "init-second" (T "-Init: a second hardware module is refused") {
   $d = [System.IO.Path]::Combine($Work, "init-second")
   [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($d, "src"))
