@@ -413,7 +413,6 @@
         #define QUINLED_ETHERNET_CLK_OUT_GPIO 17 // Ethernet Clock Out
         #define QUINLED_ETHERNET_MDIO_GPIO 18    // Ethernet MDIO
         #define QUINLED_ETHERNET_TXD0_GPIO 19    // Ethernet TXD0
-        #define QUINLED_ETHERNET_TXEN_GPIO 21    // Ethernet TXEN
         #define QUINLED_ETHERNET_TXD1_GPIO 22    // Ethernet TXD1
         #define QUINLED_ETHERNET_MDC_GPIO 23     // Ethernet MDC
         #define QUINLED_ETHERNET_RXD0_GPIO 25    // Ethernet RXD0
@@ -602,7 +601,7 @@
     #ifndef QUINLED_ETHERNET_CRS_DV_GPIO
         #define QUINLED_ETHERNET_CRS_DV_GPIO 27
     #endif
-    #if !defined(QUINLED_ETHERNET_TX_EN_GPIO) && !defined(QUINLED_ETHERNET_TXEN_GPIO)
+    #ifndef QUINLED_ETHERNET_TX_EN_GPIO
         #define QUINLED_ETHERNET_TX_EN_GPIO 21
     #endif
     #ifndef ETH_PHY_TYPE
