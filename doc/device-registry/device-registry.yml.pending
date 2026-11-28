@@ -1,0 +1,194 @@
+# Example (concept, not active): checks the device files and the board headers generated from them.
+# Concept and author: Erkan Çolak
+# Target place in the repo: .github/workflows/device-registry.yml (replaces the check-only workflow of v1-registry).
+#
+# Model: the author generates the headers (generator/Build-DeviceHeaders.ps1) and commits them with the device file; the CI
+# only checks, like the -Check of the HW-Profiler. It never pushes: no bot commit, no write access, works for forks and
+# protected branches alike. When the committed headers differ, the job fails and offers the regenerated headers as the
+# artifact "generated-headers" (download, unpack into the repo root, commit).
+#
+# Script, PowerShell 5.1, pure ASCII, like the HW-Profiler:
+#   generator/Build-DeviceHeaders.ps1            reads devices/*.json + families/*.json and the table devices/mapping.json,
+#                                                writes include/HardwareConfig/Generated/ and the tables of mapping.md
+#   generator/Build-DeviceHeaders.ps1 -Check     writes nothing; exit 1 when a generated header or mapping.md differs
+#   generator/Build-DeviceHeaders.ps1 -Test      renders tests/device-registry/valid/*.json, compares with *.generated.h
+#   generator/Build-DeviceHeaders.ps1 -Rules -Base <ref>
+#                                                rules.md section 2: hwId, GPIO twice, numbering, pins of the chip (mcu-pins.json),
+#                                                code files exist and define exactly "provides", append-only against <ref>,
+#                                                "a device file is never deleted"; without -Base only the checks of the files themselves
+name: Device registry
+
+on:
+  push:
+    paths:
+      - "devices/**"
+      - "families/**"
+      - "include/HardwareConfig/Code/**"
+      - "include/HardwareConfig/Generated/**"
+      - "tests/device-registry/**"
+      - "doc/device-registry/mapping.md"
+      - "editor/device-editor.html"
+      - "generator/Build-DeviceHeaders.ps1"
+      - "generator/core/**"
+      - ".github/workflows/device-registry.yml"
+  pull_request:
+    paths:
+      - "devices/**"
+      - "families/**"
+      - "include/HardwareConfig/Code/**"
+      - "include/HardwareConfig/Generated/**"
+      - "tests/device-registry/**"
+      - "doc/device-registry/mapping.md"
+      - "editor/device-editor.html"
+      - "generator/Build-DeviceHeaders.ps1"
+      - "generator/core/**"
+      - ".github/workflows/device-registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Checkout OGM-HardwareConfig
+        uses: actions/checkout@v4
+        with:
+          # full history: the append-only check compares with the base of the change
+          fetch-depth: 0
+
+      - name: Checkout OGM-Common (ini files and InfoLed.part.xml of the demo)
+        uses: actions/checkout@v4
+        with:
+          repository: OpenKNX/OGM-Common
+          ref: ec/v1dev-ec
+          path: _deps/OGM-Common
+
+      - name: Tools (JSON Schema 2020-12 validator, PlatformIO, C++ preprocessor)
+        run: |
+          $ErrorActionPreference = "Continue"
+          npm install --no-save --silent ajv-cli@5.0.0 ajv-formats@2.1.1
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          python -m pip install --quiet platformio
+          if (-not (Get-Command g++ -ErrorAction SilentlyContinue)) { choco install mingw -y --no-progress }
+          g++ --version
+
+      - name: Schema (device files valid, test files invalid)
+        run: |
+          # GitHub runs "powershell" with $ErrorActionPreference = 'stop': in PowerShell 5.1 the stderr of ajv (2>&1) would stop the step
+          $ErrorActionPreference = "Continue"
+          # --strict-types=false: no warnings for "required" without "type"; unknown keywords still stop (strict)
+          $ajv = @("validate", "--spec=draft2020", "--strict-types=false", "-c", "ajv-formats", "-s", "devices/schema.json")
+          # reference files (every field once) live in tests/device-registry/valid
+          $good = @(Get-ChildItem devices/*.json, families/*.json, tests/device-registry/valid/*.json | Where-Object { @("schema.json", "mcu-pins.json", "mapping.json") -notcontains $_.Name })
+          $fail = 0
+          foreach ($f in $good) { npx ajv @ajv -d $f.FullName; if ($LASTEXITCODE -ne 0) { $fail++ } }
+          foreach ($f in @(Get-ChildItem tests/device-registry/invalid/*.json)) {
+            $null = npx ajv @ajv -d $f.FullName 2>&1
+            if ($LASTEXITCODE -eq 0) { Write-Host "::error file=$($f.Name)::test file is accepted, the schema misses this rule"; $fail++ }
+          }
+          if ($fail -gt 0) { exit 1 }
+          # GitHub appends "exit $LASTEXITCODE": the last ajv call (an invalid test file) would fail the step
+          exit 0
+
+      - name: Editor check equals the schema check (ajv)
+        run: |
+          $ErrorActionPreference = "Continue"
+          # the editor validates with its own code (<script id="core">); it must decide every file like ajv
+          $html = [System.IO.File]::ReadAllText((Resolve-Path "editor/device-editor.html"))
+          $core = [regex]::Match($html, '(?s)<script id="core">(.*?)</script>').Groups[1].Value
+          if (-not $core) { Write-Host "::error::no <script id=`"core`"> in the editor"; exit 1 }
+          $runner = $core + @'
+
+          const fs = require("fs"); const schema = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+          for (const f of process.argv.slice(3)) console.log((Core.validate(schema, JSON.parse(fs.readFileSync(f, "utf8"))).length ? "invalid " : "valid ") + f);
+          '@
+          $tmp = Join-Path $env:RUNNER_TEMP "editor-core.js"
+          [System.IO.File]::WriteAllText($tmp, $runner, (New-Object System.Text.UTF8Encoding($false)))
+          $ajv = @("validate", "--spec=draft2020", "--strict-types=false", "-c", "ajv-formats", "-s", "devices/schema.json")
+          $all = @(Get-ChildItem devices/*.json, families/*.json, tests/device-registry/valid/*.json, tests/device-registry/invalid/*.json | Where-Object { @("schema.json", "mcu-pins.json", "mapping.json") -notcontains $_.Name })
+          $editor = @{}
+          foreach ($line in @(node $tmp devices/schema.json @($all | ForEach-Object { $_.FullName }))) { $p = $line.Split(" ", 2); $editor[$p[1]] = $p[0] }
+          $diff = 0
+          foreach ($f in $all) {
+            $null = npx ajv @ajv -d $f.FullName 2>&1
+            $a = if ($LASTEXITCODE -eq 0) { "valid" } else { "invalid" }
+            if ($editor[$f.FullName] -ne $a) { Write-Host "::error file=$($f.Name)::editor says $($editor[$f.FullName]), ajv says $a"; $diff++ }
+          }
+          if ($diff -gt 0) { exit 1 }
+          # GitHub appends "exit $LASTEXITCODE": the last ajv call (an invalid test file) would fail the step
+          exit 0
+
+      - name: Rules
+        run: |
+          # git cat-file reports a missing commit on stderr: not a reason to stop
+          $ErrorActionPreference = "Continue"
+          # base of the change: the PR base, the commit before the push if it still exists (not after a force push),
+          # else the merge base with the default branch; a manual run checks the files only
+          $base = ""
+          if ("${{ github.event_name }}" -eq "pull_request") { $base = "origin/${{ github.base_ref }}" }
+          elseif ("${{ github.event_name }}" -eq "push") {
+            $before = "${{ github.event.before }}"
+            $null = git cat-file -e "$before^{commit}" 2>&1
+            if ($before -notmatch '^0+$' -and $LASTEXITCODE -eq 0) { $base = $before }
+            else { $base = (git merge-base HEAD "origin/${{ github.event.repository.default_branch }}") }
+          }
+          # PowerShell 5.1 drops an empty string argument: pass -Base only with a value
+          $ruleArgs = @("-Rules"); if ($base) { $ruleArgs += @("-Base", $base) }
+          powershell -NoProfile -File generator/Build-DeviceHeaders.ps1 @ruleArgs
+          exit $LASTEXITCODE
+
+      - name: Generator reference files (-Test)
+        run: |
+          $ErrorActionPreference = "Continue"
+          powershell -NoProfile -File generator/Build-DeviceHeaders.ps1 -Test
+          exit $LASTEXITCODE
+
+      - name: Generated headers are current (-Check)
+        id: headers
+        run: |
+          $ErrorActionPreference = "Continue"
+          powershell -NoProfile -File generator/Build-DeviceHeaders.ps1 -Check
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          powershell -NoProfile -File generator/Build-DeviceHeaders.ps1
+          $changed = @(git status --porcelain -uall -- include/HardwareConfig/Generated doc/device-registry/mapping.md)
+          "changed=1" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding ascii
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          $fence = ([string][char]96) * 3
+          $text = "## Generated board headers are not current`n`nRun ``generator/Build-DeviceHeaders.ps1`` and commit the result, or download the artifact **generated-headers** of this run and unpack it into the repo root (it keeps the paths ``include/HardwareConfig/Generated`` and ``doc/device-registry``).`n`n$fence`n" + ($changed -join "`n") + "`n$fence`n"
+          [System.IO.File]::AppendAllText($env:GITHUB_STEP_SUMMARY, $text, $utf8)
+          exit 1
+
+      - name: Regenerated headers for download
+        if: failure() && steps.headers.outputs.changed == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-headers
+          path: |
+            include/HardwareConfig/Generated
+            doc/device-registry/mapping.md
+
+      - name: Demo library links
+        run: |
+          $lib = "examples/HardwareProfileDemo/lib"
+          New-Item -ItemType Directory -Force -Path $lib | Out-Null
+          New-Item -ItemType Junction -Path "$lib/OGM-Common" -Target (Resolve-Path "_deps/OGM-Common") | Out-Null
+          New-Item -ItemType Junction -Path "$lib/OGM-HardwareConfig" -Target (Resolve-Path ".") | Out-Null
+
+      - name: Board headers through the preprocessor (HW-Profiler -ListIds)
+        run: |
+          powershell -NoProfile -File generator/Build-HardwareProfile.ps1 -ListIds
+          exit $LASTEXITCODE
+
+      - name: Hardware profile of the demo still current (HW-Profiler -Check)
+        working-directory: examples/HardwareProfileDemo
+        run: |
+          powershell -NoProfile -File ../../generator/Build-HardwareProfile.ps1 -Check
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          $utf8 = New-Object System.Text.UTF8Encoding($false)
+          [System.IO.File]::AppendAllText($env:GITHUB_STEP_SUMMARY, "## The change alters the hardware profile of the demo`n`nRun the HW-Profiler in examples/HardwareProfileDemo, raise the ApplicationVersion of the demo and commit both.`n", $utf8)
+          exit 1
