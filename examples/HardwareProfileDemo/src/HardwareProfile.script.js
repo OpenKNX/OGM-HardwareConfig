@@ -272,7 +272,12 @@ var uctHardware = {
         16148: { slot: 15, name: "Demo Shelly Plug S \u2013 Stecker, Messung, Front", ports: [] }
     },
     families: [
+        { names: { 3: "Out1DataB3", 4: "Out1DataB4", 2: "Out1DataB2", 5: "Out1DataB5", 0: "Out1DataB0", 1: "Out1DataB1", 7: "Out1DataB7", 6: "Out1DataB6", 8: "Out1DataB8", 9: "Out1DataB9", 10: "Out1DataB10", 11: "Out1DataB11", 12: "Out1DataB12", 13: "Out1DataB13", 14: "Out1DataB14", 15: "Out1DataB15" } },
+        { names: { 3: "Out1ClockB3", 4: "Out1ClockB4", 2: "Out1ClockB2", 5: "Out1ClockB5", 0: "Out1ClockB0", 1: "Out1ClockB1", 7: "Out1ClockB7", 6: "Out1ClockB6", 8: "Out1ClockB8", 9: "Out1ClockB9", 10: "Out1ClockB10", 11: "Out1ClockB11", 12: "Out1ClockB12", 13: "Out1ClockB13", 14: "Out1ClockB14", 15: "Out1ClockB15" } },
+        { names: { 3: "Out2DataB3", 4: "Out2DataB4", 2: "Out2DataB2", 5: "Out2DataB5", 0: "Out2DataB0", 1: "Out2DataB1", 7: "Out2DataB7", 6: "Out2DataB6", 8: "Out2DataB8", 9: "Out2DataB9", 10: "Out2DataB10", 11: "Out2DataB11", 12: "Out2DataB12", 13: "Out2DataB13", 14: "Out2DataB14", 15: "Out2DataB15" } },
+        { names: { 3: "Out2ClockB3", 4: "Out2ClockB4", 2: "Out2ClockB2", 5: "Out2ClockB5", 0: "Out2ClockB0", 1: "Out2ClockB1", 7: "Out2ClockB7", 6: "Out2ClockB6", 8: "Out2ClockB8", 9: "Out2ClockB9", 10: "Out2ClockB10", 11: "Out2ClockB11", 12: "Out2ClockB12", 13: "Out2ClockB13", 14: "Out2ClockB14", 15: "Out2ClockB15" } }
     ],
+    fillers: [97],
     filters: [
         { carrier: "^Function$", slots: { 16144: 0, 16145: 1, 16146: 2, 16147: 3, 16148: 4 }, values: { 0: [0, 1, 2], 1: [0, 1, 2, 4], 2: [0, 1, 2, 3, 4], 3: [0, 5], 4: [0, 1, 4] } },
         { carrier: "^TimeSource$", slots: { 4129: 0, 4130: 0, 4611: 1, 4880: 1, 4896: 1, 8481: 0, 9216: 1, 16128: 1, 16129: 1, 16130: 1, 16144: 2, 16145: 2, 16146: 2, 16147: 2, 16148: 2 }, values: { 0: [0, 1, 3], 1: [0, 1], 2: [0, 1, 3] } },

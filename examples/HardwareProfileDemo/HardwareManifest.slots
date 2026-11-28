@@ -50,4 +50,4 @@ filter TimeSource capability:Lan = 0
 filter TimeSource board:* = 1
 filter TimeSource capability:Wifi = 2
 # ETS content per product XML: ets "<file>" <ApplicationVersion> <fingerprint>; kept until the version changes
-ets "HardwareProfileDemo.xml" 3.5 6994814C71649335
+ets "HardwareProfileDemo.xml" 3.5 B0969774E5A8679C

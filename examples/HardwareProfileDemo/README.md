@@ -51,6 +51,23 @@ sein muss. Geprüft im Viewer (Demo 2.9):
 
 „Nicht gewählt“ zeigt alles (`unselected="showAll"`).
 
+## Konfigurationstransfer zwischen Geräten
+
+Die Seite Konfigurationstransfer exportiert ein Modul mit der Zeile `#hw=0x<HW-ID>` des gewählten Geräts; der Import passt
+die Werte an das im Zielgerät gewählte Gerät an (`uctHardware` im erzeugten Script, wirksam ab OFM-ConfigTransfer mit
+`uctHardware*`, Branch `ec/v1dev`). Das Hardware-Modul selbst steht nicht in der Modulliste (`noConfigTransfer="true"`):
+im Zielgerät zuerst das Gerät wählen, dann importieren. Zum Ausprobieren:
+
+| Fall | Quelle (Gerät, Einstellung) | Modul | Ziel | Ergebnis des Imports |
+|---|---|---|---|---|
+| Port je Board (`Transfer = 'ports'` in `src/hw/Outputs.xml`) | KNeoPix RP2350, 7 GPIO-Konflikte: Ausgang 1 = D4, Ausgang 2 = D2 | Demo-Funktionen | KNeoPix ESP32-S3 | D4 und D2 (gleicher Portname) |
+| | | | QuinLED Dig-Quad | beide „nicht verwendet“, je eine Warnung (Port fehlt) |
+| Liste je Gerät (`<Filters>`) | Shelly Plus 1PM, 3 Listen je Hardware: Schaltfunktion „Leistung messen“ | Demo-Funktionen | Shelly Plus 2PM | „Leistung messen“ |
+| | | | Shelly Plus i4 | Vorgabe, Warnung (Wert nicht in der Liste des Geräts) |
+| Wert fest je Gerät (`<Fixes>`) | beliebig, OpenKNX → Info LEDs: Funktion Info 1 | BASE | Raumcontroller Plus | fester Wert des Geräts (Hinweis) |
+
+Gemessen im OpenKNX-Viewer mit 3.5 und in ETS 6.4 mit NeoPixel (Skill `configtransfer-map`).
+
 ## Bauen
 
 Einmalig `lib/` anlegen (Links, `lib/` ist nicht im Repo):
