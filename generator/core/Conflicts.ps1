@@ -109,7 +109,7 @@ function Resolve-Conflicts($M, $Boards) {
     if ($cf.Channels.Count -eq 0) { $u.FlagNum = "{0:D5}" -f ($cf.Number + $i) }
     elseif ($u.ContainsKey("Channel")) { $u.FlagNum = "{0:D5}" -f ($cf.Number + $cf.ChannelStep * $u.Channel.Group + $u.Channel.N) }
     else { $u.FlagNum = "{0:D5}" -f ($cf.Number + $free); $free++ }
-    $u.FlagRef = "%AID%_P-%TT%{0}_R-%TT%{0}01" -f $u.FlagNum
+    $u.FlagRef = "%AID%_P-{1}{0}_R-{1}{0}01" -f $u.FlagNum, $cf.Tt
   }
 }
 # @brief Condition as a JavaScript table: [[[alias, op, [values]], ...AND], ...OR]; null = always
@@ -266,7 +266,8 @@ function ${p}_conflictCheck(input, output, context) {
 }
 
 # @brief Parts file of <Conflicts output>: ParameterType, flag Parameters (no memory) and ParameterRefs, the calculation,
-#        one UI block Conflict_<Name> per use; the application includes each part into its own module (%TT%)
+#        one UI block Conflict_<Name> per use; the application includes each part into its own module (%TT%, or the digits
+#        of <Conflicts moduleType>: then the UI blocks also work in a template of another module)
 function New-ConflictsXml($M, $Boards) {
   $p = $M.Prefix
   $cf = $M.Conflicts
@@ -284,14 +285,14 @@ function New-ConflictsXml($M, $Boards) {
   [void]$sb.AppendLine('  </ParameterTypes></Static></ApplicationProgram></ApplicationPrograms></Manufacturer></ManufacturerData>')
   [void]$sb.AppendLine('  <Block name="Parameters">')
   foreach ($u in $cf.Uses) {
-    [void]$sb.AppendLine(("    <Parameter Id=`"%AID%_P-%TT%{0}`" Name=`"Conflict{1}`" ParameterType=`"%AID%_PT-{2}ConflictFlag`" Text=`"{3}`" Value=`"0`" Access=`"None`" />" -f $u.FlagNum, $u.Name, $p, (ConvertTo-XmlText ("Konflikt " + $u.Text))))
+    [void]$sb.AppendLine(("    <Parameter Id=`"%AID%_P-{4}{0}`" Name=`"Conflict{1}`" ParameterType=`"%AID%_PT-{2}ConflictFlag`" Text=`"{3}`" Value=`"0`" Access=`"None`" />" -f $u.FlagNum, $u.Name, $p, (ConvertTo-XmlText ("Konflikt " + $u.Text)), $cf.Tt))
   }
   [void]$sb.AppendLine('  </Block>')
   [void]$sb.AppendLine('  <Block name="ParameterRefs">')
-  foreach ($u in $cf.Uses) { [void]$sb.AppendLine(("    <ParameterRef Id=`"{0}`" RefId=`"%AID%_P-%TT%{1}`" />" -f $u.FlagRef, $u.FlagNum)) }
+  foreach ($u in $cf.Uses) { [void]$sb.AppendLine(("    <ParameterRef Id=`"{0}`" RefId=`"%AID%_P-{2}{1}`" />" -f $u.FlagRef, $u.FlagNum, $cf.Tt)) }
   [void]$sb.AppendLine('  </Block>')
   [void]$sb.AppendLine('  <Block name="Calculation">')
-  [void]$sb.AppendLine(("    <ParameterCalculation Id=`"%AID%_PC-%TT%{0:D5}`" Language=`"JavaScript`" Name=`"{1}GpioConflicts`" LRTransformationFunc=`"{1}_conflictCheck`" RLTransformationFunc=`"{1}_conflictNone`">" -f $cf.Number, $p))
+  [void]$sb.AppendLine(("    <ParameterCalculation Id=`"%AID%_PC-{2}{0:D5}`" Language=`"JavaScript`" Name=`"{1}GpioConflicts`" LRTransformationFunc=`"{1}_conflictCheck`" RLTransformationFunc=`"{1}_conflictNone`">" -f $cf.Number, $p, $cf.Tt))
   [void]$sb.AppendLine('      <LParameters>')
   foreach ($in in $cf.Inputs) { [void]$sb.AppendLine(("        <ParameterRefRef RefId=`"{0}`" AliasName=`"{1}`" />" -f (ConvertTo-XmlText $in.Ref), $in.Alias)) }
   [void]$sb.AppendLine('      </LParameters>')
@@ -316,7 +317,7 @@ function New-ConflictsXml($M, $Boards) {
   foreach ($ch in $cf.Channels) {
     # in a channel template: the channel token (channel n, w digits) completes the flag number of the n-th use (number + 10^w k + n)
     $head = ([string][int](($cf.Number + $cf.ChannelStep * $ch.Index) / $cf.ChannelStep)).PadLeft(5 - $cf.ChannelWidth, '0')
-    $ref = "%AID%_P-%TT%{0}{1}_R-%TT%{0}{1}01" -f $head, $cf.ChannelToken
+    $ref = "%AID%_P-{2}{0}{1}_R-{2}{0}{1}01" -f $head, $cf.ChannelToken, $cf.Tt
     [void]$sb.AppendLine(("  <Block name=`"ConflictChannel_{0}`">" -f $ch.Name))
     [void]$sb.AppendLine(("    <ParameterRefRef RefId=`"{0}`" />" -f $ref))
     [void]$sb.AppendLine(("    <choose ParamRefId=`"{0}`">" -f $ref))

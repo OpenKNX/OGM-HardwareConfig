@@ -1276,6 +1276,25 @@ Add-Test "conflicts-channeltoken" (T "Conflicts: <ChannelBlock> with channelToke
   $r = Invoke-Generator $d @(); Assert-Exit $r 0; Assert-Out $r 'channel 1 = flag 01001 of B' (T "warning on a template id")
 }
 
+Add-Test "conflicts-moduletype" (T "Conflicts: moduleType puts its digits instead of %TT% into flag and calculation ids (one digit gets a trailing 0), out of range stops") {
+  $cb = '    <ChannelBlock name="Ch" text="Kanal %C%" uses="A B" />' + "`n  </Conflicts>"
+  $d = Copy-BaseWithLedBoards "conflicts-mt1"
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) 'number="900" reserved="true">' 'number="900" reserved="true" moduleType="40">'
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) '  </Conflicts>' $cb
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $f = Read-Text ([System.IO.Path]::Combine($d, "src", "T.conflicts.gen.xml"))
+  Assert-True ($f.Contains('<Parameter Id="%AID%_P-4000911"') -and $f.Contains('<ParameterRef Id="%AID%_P-4000911_R-400091101" RefId="%AID%_P-4000911" />') -and $f.Contains('<ParameterCalculation Id="%AID%_PC-4000900"') -and $f.Contains('<ParameterRefRef RefId="%AID%_P-400091%C%_R-400091%C%01" />')) (T "moduleType 40: flags, calculation and template ref with 40 expected")
+  Assert-True (-not ($f.Contains('P-%TT%009') -or $f.Contains('PC-%TT%'))) (T "moduleType 40: no flag or calculation id with %TT% left (the use refs keep theirs)")
+  $d = Copy-BaseWithLedBoards "conflicts-mt2"
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) 'number="900" reserved="true">' 'number="900" reserved="true" moduleType="5">'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 0
+  $f = Read-Text ([System.IO.Path]::Combine($d, "src", "T.conflicts.gen.xml"))
+  Assert-True ($f.Contains('<ParameterCalculation Id="%AID%_PC-5000900"')) (T "moduleType 5: digits 50 as the producer writes %TT% expected")
+  $d = Copy-BaseWithLedBoards "conflicts-mt3"
+  Edit-File ([System.IO.Path]::Combine($d, "HardwareManifest.xml")) 'number="900" reserved="true">' 'number="900" reserved="true" moduleType="100">'
+  $r = Invoke-Generator $d @(); Assert-Exit $r 1; Assert-Out $r 'moduleType must be a number 1..99' (T "stop message")
+}
+
 Add-Test "init-second" (T "-Init: a second hardware module is refused") {
   $d = [System.IO.Path]::Combine($Work, "init-second")
   [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($d, "src"))

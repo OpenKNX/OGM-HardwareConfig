@@ -944,7 +944,7 @@ function ConvertFrom-ConflictCondition([string]$Text, [hashtable]$Params, [strin
 #        wiredRelay error><Manual ref when/></Use></Conflicts>; board-dependent checks follow in Resolve-Conflicts
 function Read-ConflictsNode($M, $Node, [string]$BaseDir) {
   $w = "<Conflicts>"
-  $allowed = @("output", "number", "value", "error", "reserved", "reservedError", "tpError", "channelToken")
+  $allowed = @("output", "number", "value", "error", "reserved", "reservedError", "tpError", "channelToken", "moduleType")
   foreach ($at in $Node.Attributes) { if ($allowed -cnotcontains $at.Name) { Stop-WithError (T "{0}: attribute {1} is not supported (allowed: {2})" $w $at.Name ($allowed -join ", ")) } }
   if (-not $M.Outputs.ContainsKey("share") -or -not $M.Outputs.ContainsKey("script")) { Stop-WithError (T "<Conflicts> needs <Output share=... script=...> (the check function is part of the generated script)") }
   $out = "$($Node.GetAttribute('output'))"
@@ -952,6 +952,12 @@ function Read-ConflictsNode($M, $Node, [string]$BaseDir) {
   $num = Get-ConflictInt $Node "number" 1 99999 $w
   if ($null -eq $num) { Stop-WithError (T "<Conflicts> needs number=... (first parameter number of the conflict flags in the including module, also the calculation number)") }
   $cf = @{ Output = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($BaseDir, $out)); Number = $num; Params = New-Object System.Collections.Generic.List[object]; Uses = New-Object System.Collections.Generic.List[object] }
+  # moduleType: ModuleType of the module that includes the flags; its digits replace %TT% in the flag and calculation IDs, so
+  # the UI blocks also work in a template of another module (measured: an include with prefix= of the flag module in the channel
+  # template of another module gets %TT% = the ModuleType of the template). Digits as the producer writes %TT%: two digits, a
+  # one-digit type gets a trailing 0
+  $mt = Get-ConflictInt $Node "moduleType" 1 99 $w
+  $cf.Tt = $(if ($null -eq $mt) { "%TT%" } elseif ($mt -lt 10) { "${mt}0" } else { "$mt" })
   $cf.Value = "$($Node.GetAttribute('value'))"; if (-not $cf.Value) { $cf.Value = "port" }
   if ($cf.Value -ne "port" -and $cf.Value -ne "gpio") { Stop-WithError (T "<Conflicts>: value must be port or gpio") }
   $cf.Error = "$($Node.GetAttribute('error'))"
