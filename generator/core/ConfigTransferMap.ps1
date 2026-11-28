@@ -16,7 +16,7 @@ FILEPATH: OGM-HardwareConfig/generator/core/ConfigTransferMap.ps1
     board (<Filters>), a fixed setting (<Fixes>) to the value of the selected board.
     Port families come from templates: @hw/BoardParameter.xml with Part = 'Parameter' and Transfer = 'ports' registers
     the parameter name of every board (Register-TransferFamily, Add-TransferMember).
-    Functions: Reset-TransferFamilies, Register-TransferFamily, Add-TransferMember, ConvertTo-TransferName,
+    Functions: Reset-TransferFamilies, Register-TransferFamily, Add-TransferMember, Add-TransferFiller, ConvertTo-TransferName,
     ConvertTo-TransferPattern, New-ConfigTransferMapJs.
 
 .NOTES
@@ -25,7 +25,10 @@ FILEPATH: OGM-HardwareConfig/generator/core/ConfigTransferMap.ps1
 #>
 
 # @brief Forget the port families of an earlier product (one run renders the templates of one product)
-function Reset-TransferFamilies { $script:TransferFamilies = New-Object System.Collections.Generic.List[object] }
+function Reset-TransferFamilies {
+  $script:TransferFamilies = New-Object System.Collections.Generic.List[object]
+  $script:TransferFillers = New-Object System.Collections.Generic.List[string]
+}
 Reset-TransferFamilies
 
 # @brief New port family of one template call; returns it for Add-TransferMember. Kind: ports (value = port number - 1)
@@ -40,6 +43,13 @@ function Register-TransferFamily([string]$Kind) {
 function Add-TransferMember($Family, [string]$Name, [int]$Slot) {
   if ($null -eq $Family) { return "" }
   $Family.Names["$Slot"] = ConvertTo-TransferName $Name
+  return ""
+}
+
+# @brief Filler value of a port type of a board without ports (@hw/PortListTypes.xml EmptyFillerValue): no port on any
+#        board; returns "" (used inside {{ }} of a template)
+function Add-TransferFiller([string]$Value) {
+  if ($Value -ne "" -and -not $script:TransferFillers.Contains($Value)) { $script:TransferFillers.Add($Value) }
   return ""
 }
 
@@ -103,6 +113,8 @@ function New-ConfigTransferMapJs($M, $Boards) {
   [void]$sb.AppendLine("    families: [")
   if ($rows.Count -gt 0) { [void]$sb.AppendLine(($rows -join ",`n")) }
   [void]$sb.AppendLine("    ],")
+  # filler values of port types of boards without ports: no port, valid only on such a board
+  [void]$sb.AppendLine("    fillers: [" + (@($script:TransferFillers | ForEach-Object { ConvertTo-TransferValue $_ }) -join ", ") + "],")
   # filtered lists: the short list (slot) of every board that has one, and the values of each short list
   $rows = @()
   if ($M.Filters) {

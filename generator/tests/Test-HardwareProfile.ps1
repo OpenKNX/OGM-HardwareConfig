@@ -1085,6 +1085,7 @@ Add-Test "transfer-map" (T "ConfigTransfer: uctHardware in the script with board
   foreach ($id in @(4129, 4130, 4611)) { Assert-True ($m -match ("`n\s+{0}: \{{ slot: \d+, name: `"[^`"]+`", ports: \[[^\]]*\] \}}" -f $id)) (T "board {0} missing" $id) }
   Assert-True ($m -match 'names: \{ \d+: "Ch~PortHW\d+", \d+: "Ch~PortHW\d+", \d+: "Ch~PortHW\d+" \}') (T "port family with the channel token as ~ missing")
   Assert-True (-not $m.Contains("Other")) (T "a parameter family without Transfer must not be listed")
+  Assert-True ($m.Contains("    fillers: [],")) (T "fillers missing (empty without @hw/PortListTypes.xml)")
   Assert-True ($m.Contains('{ carrier: "^Mode$", slots: { 4129: 0 }, values: { 0: [2, 4] } }')) (T "filter: carrier, slot of board 4129, values 2 4 missing")
   Assert-True ($m.Contains('{ ref: "_P-1401001_R-140100100$", values: { 4129: 1, 4130: 1 } }')) (T "fix with module digits missing")
   Assert-True (-not $m.Contains("05701")) (T "a fix with tokens must not be listed (its module is unknown, the pattern would match other modules)")

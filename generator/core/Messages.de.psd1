@@ -981,4 +981,5 @@
   'mapping.json {0}: no blank before ( in {1}' = 'mapping.json {0}: kein Leerzeichen vor ( in {1}'
   'mapping.json {0}: blank at the start or end of {1}' = 'mapping.json {0}: Leerzeichen am Anfang oder Ende von {1}'
   'mapping.json {0}: keys() needs two arguments: {1}' = 'mapping.json {0}: keys() braucht zwei Argumente: {1}'
+  'fillers missing (empty without @hw/PortListTypes.xml)' = 'fillers fehlt (leer ohne @hw/PortListTypes.xml)'
 }

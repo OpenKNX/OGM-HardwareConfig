@@ -8,7 +8,7 @@
 @@default SizeInBit = 8
 @@for $b in $Boards
 @@set $pt = $P.Name + $b.Slot
-<ParameterType Id="%AID%_PT-{{$pt}}" Name="{{$pt}}">
+<ParameterType Id="%AID%_PT-{{$pt}}" Name="{{$pt}}">{{ Add-TransferFiller $P.EmptyFillerValue }}
   <TypeRestriction Base="Value" SizeInBit="{{$P.SizeInBit}}">
 @@if $b.Ports.Count -eq 0
     <Enumeration Text="{{Xml $P.EmptyText}}" Value="{{$P.PlaceholderValue}}" Id="%AID%_PT-{{$pt}}_EN-{{$P.PlaceholderValue}}" />
