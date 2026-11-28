@@ -205,7 +205,8 @@ function HWP_conflictGpio(input, u, i, board) {
     }
     if (u.x >= 0 && v == u.x) return -1;
     if (u.g) return (v >= 0 && v < 255) ? v : -1;
-    if (v >= 0 && v < board.ports.length && board.ports[v] !== null) return board.ports[v];
+    var ports = u.l ? board.lists[u.l] : board.ports;
+    if (v >= 0 && v < ports.length && ports[v] !== null) return ports[v];
     return -1;
 }
 
