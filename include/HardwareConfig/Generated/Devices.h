@@ -7,6 +7,7 @@
 #define HW_LEVELSHIFTER_SN74LV8T245 4
 
 #include "HardwareConfig/Generated/AB-BUT-GIR.h"
+#include "HardwareConfig/Generated/AB-IP-1TP-V14.h"
 #include "HardwareConfig/Generated/AB-IP-1TP.h"
 #include "HardwareConfig/Generated/AB-PRE-MR16.h"
 #include "HardwareConfig/Generated/AB-PRE-WALL-OUT.h"
