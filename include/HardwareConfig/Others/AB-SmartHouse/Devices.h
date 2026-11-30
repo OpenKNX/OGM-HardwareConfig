@@ -214,7 +214,7 @@
     #define HW_INFO_LOGO "HardwareConfig/Others/AB-SmartHouse/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_ID "AB-IP-1TP"
     #define HARDWARE_NAME "AB-IP-1TP"
-    #define DEVICE_NAME "AB-SmartHouse IP with 1x TP"
+    #define DEVICE_NAME "AB-SmartHouse IP with 1x TP V1.3"
 
     #define PROG_LED_PIN 19
     #define PROG_LED_PIN_ACTIVE_ON HIGH

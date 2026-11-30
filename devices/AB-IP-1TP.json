@@ -4,7 +4,7 @@
   "id": "AB-IP-1TP",
   "deviceMacro": "DEVICE_AB_SMARTHOUSE_ESP32_P4_1TP",
   "hwId": "0x2406",
-  "name": "AB-SmartHouse IP with 1x TP",
+  "name": "AB-SmartHouse IP with 1x TP V1.3",
   "hardwareName": "AB-IP-1TP",
   "thirdParty": true,
   "info": {

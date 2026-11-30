@@ -4,7 +4,7 @@
 #ifdef DEVICE_AB_SMARTHOUSE_ESP32_P4_1TP
     #define DEVICE_HW_ID 0x2406
     #define DEVICE_ID "AB-IP-1TP"
-    #define DEVICE_NAME "AB-SmartHouse IP with 1x TP"
+    #define DEVICE_NAME "AB-SmartHouse IP with 1x TP V1.3"
     #define HARDWARE_NAME "AB-IP-1TP"
     #define DEVICE_THIRD_PARTY
     #define HW_INFO_LOGO "HardwareConfig/Others/AB-SmartHouse/logo.png"
