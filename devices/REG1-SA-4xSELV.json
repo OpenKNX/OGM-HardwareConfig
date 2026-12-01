@@ -3,6 +3,7 @@
   "name": "OpenKNX REG1 Schaltaktor 4xSELV",
   "nr": "0x0460",
   "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
   "category": "actuator",
   "platform": "REG1",
   "formFactor": { "type": "reg", "units": 1 },

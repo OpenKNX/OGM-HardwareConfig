@@ -3,6 +3,7 @@
   "name": "OpenKNX REG1 Basismodul IP",
   "nr": "0x0420",
   "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
   "category": "universal",
   "platform": "REG1",
   "formFactor": { "type": "reg", "units": 1 },

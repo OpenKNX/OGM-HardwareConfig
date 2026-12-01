@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/devices/schema.json",
   "title": "OpenKNX Device-Registry: Gerätedatei devices/<DEVICE_ID>.json",
-  "description": "Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_devices.py: Dateiname = id, ein Makro in den Headern ergibt diese DEVICE_ID, name = DEVICE_NAME, nr = DEVICE_NR und eindeutig.Bilder liegen im Repo OpenKNX/OpenKNX.github.io unter data/devices/img/<DEVICE_ID>.jpg und stehen nicht in der Datei. Neue Werte für vendor oder platform kommen per PR in dieses Schema.",
+  "description": "Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_devices.py: Dateiname = id, ein Makro in den Headern ergibt diese DEVICE_ID, name = DEVICE_NAME, nr = DEVICE_NR und eindeutig, maintainer ist ein vorhandenes GitHub-Konto. Bilder liegen im Repo OpenKNX/OpenKNX.github.io unter data/devices/img/<DEVICE_ID>.jpg und stehen nicht in der Datei. Neue Werte für vendor oder platform kommen per PR in dieses Schema.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "nr", "vendor", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
+  "required": ["id", "name", "nr", "vendor", "maintainer", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
   "properties": {
     "id": {
       "description": "DEVICE_ID aus dem Header, zugleich Dateiname ohne .json.",
@@ -26,6 +26,11 @@
     "vendor": {
       "description": "Hersteller, zugleich Anzeigename. kind (openknx/third-party) leitet der Aggregator daraus ab.",
       "enum": ["OpenKNX"]
+    },
+    "maintainer": {
+      "description": "GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos (CI prüft, dass es das Konto gibt).",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
     },
     "category": {
       "description": "Gruppen der Wiki-Geräteübersicht: universal = Universal-/Logikmodule, gateway = Gateways und Koppler, sensor = Sensormodule, actuator = Aktormodule, binary-input = Binäreingänge, control = Taster und Bediengeräte, other = Sonstige. „Alte Geräte“ ist keine Kategorie, sondern status deprecated.",

@@ -25,6 +25,7 @@ danach das Bild dort per PR einreichen.
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
 | `nr` | ja | Gerätenummer, genau die `DEVICE_NR` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
 | `vendor` | ja | `OpenKNX` |
+| `maintainer` | ja | GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos, z. B. `"Ing-Dom"` |
 | `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other` (Gruppen der Wiki-Geräteübersicht) |
 | `platform` | nein | `REG1`, `REG2`, `UP1` |
 | `formFactor` | ja | `type`: `reg`, `up`, `ap`, `other`; `units` (Teilungseinheiten) Pflicht bei `reg`, sonst nicht erlaubt; `frame` Pflicht bei `up` (`true` = mit Tragring auf der Dose, im Schalterprogramm; `false` = in der Dose), sonst nicht erlaubt |
@@ -64,6 +65,7 @@ Bei jedem Pull Request prüft `.github/workflows/device-registry.yml` mit `scrip
 3. `name` ist gleich dem `DEVICE_NAME` dieses Makros.
 4. `nr` ist gleich der `DEVICE_NR` dieses Makros.
 5. Jede `DEVICE_NR` gehört zu genau einer `DEVICE_ID` und kommt auch als `DEVICE_HW_ID` keines anderen Geräts vor.
+6. Das GitHub-Konto `maintainer` existiert und schreibt sich genau so (Abfrage über die GitHub-API).
 
 Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korrigiert im selben PR.
 
@@ -77,3 +79,5 @@ dem Paket `jsonschema` und der C-Präprozessor `cpp` (Teil von gcc, unter Window
 pip install jsonschema
 python scripts/registry/check_devices.py
 ```
+
+Prüfung 6 braucht Internet. Ohne Verbindung meldet das Skript lokal nur einen Hinweis; `--offline` lässt sie aus.

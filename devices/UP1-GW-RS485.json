@@ -3,6 +3,7 @@
   "name": "OpenKNX UP1 RS485 Gateway",
   "nr": "0x0340",
   "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
   "category": "gateway",
   "platform": "UP1",
   "formFactor": { "type": "up", "frame": false },
