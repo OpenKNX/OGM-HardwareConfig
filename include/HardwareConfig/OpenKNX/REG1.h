@@ -32,6 +32,7 @@
     #ifdef DEVICE_REG1_ETH
         #define DEVICE_ID "REG1-Eth"
         #define DEVICE_NAME "OpenKNX REG1 LAN Gateway" 
+        #define DEVICE_NR 0x0430
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -52,6 +53,7 @@
     #ifdef DEVICE_REG1_BASE_V0
         #define DEVICE_ID "REG1-Base-V0"
         #define DEVICE_NAME "OpenKNX REG1 Basismodul V0"
+        #define DEVICE_NR 0x0408
         #define OKNXHW_REG1_CONTROLLER2040
 
         #define OKNXHW_REG1_SENSOR_SDA_TX_PIN (8) // RP2040 GPIO 8 / SPI1 RX / UART1 TX / I2C0 SDA / PWM4 A
@@ -61,6 +63,7 @@
     #ifdef DEVICE_REG1_BASE
         #define DEVICE_ID "REG1-Base"
         #define DEVICE_NAME "OpenKNX REG1 Basismodul"
+        #define DEVICE_NR 0x0400
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -78,6 +81,7 @@
     #ifdef DEVICE_REG1_BASE_IP
         #define DEVICE_ID "REG1-Base-IP"
         #define DEVICE_NAME "OpenKNX REG1 Basismodul IP"
+        #define DEVICE_NR 0x0420
 
         #define OKNXHW_REG1_IPCONTROLLER2040
 
@@ -90,6 +94,7 @@
     #ifdef DEVICE_REG1_SEN_MULTI
         #define DEVICE_ID "REG1-SEN-Multi"
         #define DEVICE_NAME "OpenKNX REG1 Multisensor"
+        #define DEVICE_NR 0x0450
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -107,6 +112,7 @@
     #ifdef DEVICE_REG1_SA_4XSELV
         #define DEVICE_ID "REG1-SA-4xSELV"
         #define DEVICE_NAME "OpenKNX REG1 Schaltaktor 4xSELV"
+        #define DEVICE_NR 0x0460
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -124,6 +130,7 @@
     #ifdef DEVICE_REG1_DALI
         #define DEVICE_ID "REG1-Dali"
         #define DEVICE_NAME "OpenKNX REG1 Dali Gateway"
+        #define DEVICE_NR 0x0440
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -136,6 +143,7 @@
     #ifdef DEVICE_REG1_GW_RS485
         #define DEVICE_ID "REG1-GW-RS485"
         #define DEVICE_NAME "OpenKNX REG1 RS485 Gateway"
+        #define DEVICE_NR 0x0480
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 
@@ -149,6 +157,7 @@
     #ifdef DEVICE_REG1_LAN_TP_DALI
         #define DEVICE_ID "REG1-LAN-TP-Dali"
         #define DEVICE_NAME "OpenKNX REG1 Dali Gateway LAN+TP"
+        #define DEVICE_NR 0x0470
 
         #define OKNXHW_REG1_CONTROLLERESP_V00_11
 
@@ -163,6 +172,7 @@
     #ifdef DEVICE_REG1_LAN_TP_BASE
         #define DEVICE_ID "REG1-LAN-TP-Base"
         #define DEVICE_NAME "OpenKNX REG1 Basismodul LAN+TP"
+        #define DEVICE_NR 0x0431
 
         #define OKNXHW_REG1_CONTROLLERESP_V00_11
 
@@ -179,6 +189,7 @@
     #ifdef DEVICE_REG1_LAN_BASE
         #define DEVICE_ID "REG1-LAN-Base"
         #define DEVICE_NAME "OpenKNX REG1 Basismodul LAN"
+        #define DEVICE_NR 0x0421
 
         #define OKNXHW_REG1_CONTROLLERESP_DCU
         #define OKNXHW_REG1_CONTROLLERESP_V00_11
@@ -196,6 +207,7 @@
     #ifdef DEVICE_REG1_LAN_SEN_MULTI
         #define DEVICE_ID "REG1-LAN-SEN-Multi"
         #define DEVICE_NAME "OpenKNX REG1 Multisensor LAN"
+        #define DEVICE_NR 0x0455
 
         #define OKNXHW_REG1_CONTROLLERESP_DCU
         #define OKNXHW_REG1_CONTROLLERESP_V00_11
@@ -214,6 +226,7 @@
     #ifdef DEVICE_REG1_GW_RF868M
         #define DEVICE_ID "REG1-GW-RF868M"
         #define DEVICE_NAME "OpenKNX REG1 868MHz-Gateway"
+        #define DEVICE_NR 0x0409
 
         #define OKNXHW_REG1_CONTROLLER2040_V1
 

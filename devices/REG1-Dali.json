@@ -1,6 +1,7 @@
 {
   "id": "REG1-Dali",
   "name": "OpenKNX REG1 Dali Gateway",
+  "nr": "0x0440",
   "vendor": "OpenKNX",
   "category": "gateway",
   "platform": "REG1",

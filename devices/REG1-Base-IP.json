@@ -1,6 +1,7 @@
 {
   "id": "REG1-Base-IP",
   "name": "OpenKNX REG1 Basismodul IP",
+  "nr": "0x0420",
   "vendor": "OpenKNX",
   "category": "universal",
   "platform": "REG1",

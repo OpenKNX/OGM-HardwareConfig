@@ -1,6 +1,7 @@
 {
   "id": "REG1-Base",
   "name": "OpenKNX REG1 Basismodul",
+  "nr": "0x0400",
   "vendor": "OpenKNX",
   "category": "universal",
   "platform": "REG1",

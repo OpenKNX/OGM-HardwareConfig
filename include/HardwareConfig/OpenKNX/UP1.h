@@ -46,6 +46,7 @@
 #ifdef DEVICE_UP1_SEN_8X
     #define DEVICE_ID "UP1-SEN-8x"
     #define DEVICE_NAME "OpenKNX UP1 8xSensor"
+    #define DEVICE_NR 0x0320
 
     #define OKNXHW_UP1_CONTROLLER2040
 
@@ -73,6 +74,7 @@
 #ifdef DEVICE_UP1_PM_HF
     #define DEVICE_ID "UP1-PM-HF"
     #define DEVICE_NAME "OpenKNX UP1 Präsenzmelder+"
+    #define DEVICE_NR 0x0330
 
     #define OKNXHW_UP1_CONTROLLER2040
 
@@ -122,6 +124,7 @@
 #ifdef DEVICE_UP1_TAS_4X
     #define DEVICE_ID "UP1-TAS-4x"
     #define DEVICE_NAME "OpenKNX UP1 Taster"
+    #define DEVICE_NR 0x0350
 
     #define PROG_LED_PIN (5)
     #define PROG_LED_PIN_ACTIVE_ON HIGH
@@ -200,6 +203,7 @@
 #ifdef DEVICE_UP1_GW_RS485
     #define DEVICE_ID "UP1-GW-RS485"
     #define DEVICE_NAME "OpenKNX UP1 RS485 Gateway"
+    #define DEVICE_NR 0x0340
 
     #define OKNXHW_UP1_CONTROLLER2040
 
@@ -236,9 +240,9 @@
 
 // device.openknx.de/UP1-GW-UART
 #ifdef DEVICE_UP1_GW_UART
-    #define DEVICE_HW_ID  0x1220 // Used for demo/testing purposes only
     #define DEVICE_ID "UP1-GW-UART"
     #define DEVICE_NAME "OpenKNX UP1 UART Gateway"
+    #define DEVICE_NR 0x0360
 
     #define OKNXHW_UP1_CONTROLLER2040
 
@@ -298,6 +302,7 @@
 #ifdef DEVICE_UP1_GW_IR
     #define DEVICE_ID "UP1-GW-IR"
     #define DEVICE_NAME "OpenKNX UP1 Infrarot Gateway"
+    #define DEVICE_NR 0x0307
 
     #define OKNXHW_UP1_CONTROLLER2040
 

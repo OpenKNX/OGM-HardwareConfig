@@ -1,6 +1,7 @@
 {
   "id": "UP1-TAS-4x",
   "name": "OpenKNX UP1 Taster",
+  "nr": "0x0350",
   "vendor": "OpenKNX",
   "category": "control",
   "platform": "UP1",

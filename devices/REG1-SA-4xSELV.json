@@ -1,6 +1,7 @@
 {
   "id": "REG1-SA-4xSELV",
   "name": "OpenKNX REG1 Schaltaktor 4xSELV",
+  "nr": "0x0460",
   "vendor": "OpenKNX",
   "category": "actuator",
   "platform": "REG1",

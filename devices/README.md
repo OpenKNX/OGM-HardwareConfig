@@ -9,7 +9,7 @@ Toolbox / Gerätemanager und Wiki lesen daraus die Geräteübersicht.
 - `devices/schema.json`: JSON-Schema für die Gerätedateien. Alle Wertelisten stehen hier, auch `vendor` und
   `platform`; ein neuer Hersteller oder eine neue Plattform kommt per PR ins Schema.
 
-Der Header bleibt die Quelle für `DEVICE_ID` und `DEVICE_NAME`. Ein Gerät steht in der Registry, sobald seine
+Der Header bleibt die Quelle für `DEVICE_ID`, `DEVICE_NAME` und `DEVICE_NR`. Ein Gerät steht in der Registry, sobald seine
 Datei per PR angelegt ist; Makros ohne Datei (Hilfsmakros, Entwicklungsboards, Unveröffentlichtes) sind kein Fehler.
 
 Bilder liegen nicht hier, sondern im Repo [OpenKNX/OpenKNX.github.io](https://github.com/OpenKNX/OpenKNX.github.io)
@@ -23,6 +23,7 @@ danach das Bild dort per PR einreichen.
 | --- | --- | --- |
 | `id` | ja | `DEVICE_ID`, gleich dem Dateinamen |
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
+| `nr` | ja | Gerätenummer, genau die `DEVICE_NR` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
 | `vendor` | ja | `OpenKNX` |
 | `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other` (Gruppen der Wiki-Geräteübersicht) |
 | `platform` | nein | `REG1`, `REG2`, `UP1` |
@@ -36,6 +37,24 @@ danach das Bild dort per PR einreichen.
 | `translations` | nein | `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
 | `links` | nein | `source` (Bezugsquelle), `forum` (Thread im knx-user-forum), `hardware` (Repo, Schaltplan), `wiki` (nur wenn abweichend von `https://device.openknx.de/<id>`; fehlt dort die Weiterleitung, hat das Gerät keinen Wiki-Link) |
 
+## Gerätenummer (`DEVICE_NR`)
+
+Neben der Text-ID hat ein Gerät eine Nummer, für Stellen, die nur mit Zahlen umgehen können (z. B. ETS-Parameter).
+Sie steht im Header-Block und, wenn das Gerät in der Registry ist, als Pflichtfeld `nr` in der Gerätedatei:
+
+```
+#ifdef DEVICE_UP1_GW_RS485
+    #define DEVICE_ID "UP1-GW-RS485"
+    #define DEVICE_NAME "OpenKNX UP1 RS485 Gateway"
+    #define DEVICE_NR 0x0340
+    ...
+```
+
+- 16 Bit, geschrieben als vierstellige Hexzahl; `0x0000` und `0xFFFF` sind ungültig.
+- Eindeutig über alle Geräte, auch gegenüber den `DEVICE_HW_ID`-Werten anderer Geräte.
+- Eine Nummer wird nie geändert und nie neu vergeben, auch nicht nach dem Entfernen eines Geräts.
+- OpenKNX-Geräte mit Artikelnummer im Shop tragen diese in Hex-Schreibweise (Artikel 0340 → `0x0340`).
+
 ## Prüfung
 
 Bei jedem Pull Request prüft `.github/workflows/device-registry.yml` mit `scripts/registry/check_devices.py`:
@@ -43,6 +62,8 @@ Bei jedem Pull Request prüft `.github/workflows/device-registry.yml` mit `scrip
 1. Die Datei ist gültig nach `devices/schema.json`, und der Dateiname ist gleich `id`.
 2. Ein Makro in den Headern ergibt genau diese `DEVICE_ID` (Auflösung per C-Präprozessor wie im Firmware-Build).
 3. `name` ist gleich dem `DEVICE_NAME` dieses Makros.
+4. `nr` ist gleich der `DEVICE_NR` dieses Makros.
+5. Jede `DEVICE_NR` gehört zu genau einer `DEVICE_ID` und kommt auch als `DEVICE_HW_ID` keines anderen Geräts vor.
 
 Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korrigiert im selben PR.
 

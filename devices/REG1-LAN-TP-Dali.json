@@ -1,6 +1,7 @@
 {
   "id": "REG1-LAN-TP-Dali",
   "name": "OpenKNX REG1 Dali Gateway LAN+TP",
+  "nr": "0x0470",
   "vendor": "OpenKNX",
   "category": "gateway",
   "platform": "REG1",

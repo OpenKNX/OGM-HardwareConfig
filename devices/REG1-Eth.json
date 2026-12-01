@@ -1,6 +1,7 @@
 {
   "id": "REG1-Eth",
   "name": "OpenKNX REG1 LAN Gateway",
+  "nr": "0x0430",
   "vendor": "OpenKNX",
   "category": "gateway",
   "platform": "REG1",

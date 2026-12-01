@@ -18,9 +18,9 @@
 // PiPico-BCU-Connector
 // https://github.com/OpenKNX/OpenKNX/wiki/PiPico-BCU-Connector
     #ifdef DEVICE_PIPICO_BCU_CONNECTOR
-        #define DEVICE_HW_ID 0x1F00
         #define DEVICE_ID "PiPico-BCU-Connector"
         #define DEVICE_NAME "OpenKNX PiPico BCU Connector"
+        #define DEVICE_NR 0x0005
 
         #define PROG_LED_PIN 21
         #define PROG_LED_PIN_ACTIVE_ON HIGH
@@ -35,9 +35,9 @@
     // PiPico-BCU-Connector
 // https://github.com/OpenKNX/OpenKNX/wiki/PiPico-BCU-Connector
     #ifdef DEVICE_PIPICO2_BCU_CONNECTOR
-        #define DEVICE_HW_ID 0x1F01
         #define DEVICE_ID "PiPico2-BCU-Connector"
         #define DEVICE_NAME "OpenKNX PiPico2 BCU Connector"
+        #define DEVICE_NR 0x0006
 
         #define PROG_LED_PIN 21
         #define PROG_LED_PIN_ACTIVE_ON HIGH

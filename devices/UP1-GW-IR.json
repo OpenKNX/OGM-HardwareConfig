@@ -1,6 +1,7 @@
 {
   "id": "UP1-GW-IR",
   "name": "OpenKNX UP1 Infrarot Gateway",
+  "nr": "0x0307",
   "vendor": "OpenKNX",
   "category": "gateway",
   "platform": "UP1",

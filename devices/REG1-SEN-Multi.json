@@ -1,6 +1,7 @@
 {
   "id": "REG1-SEN-Multi",
   "name": "OpenKNX REG1 Multisensor",
+  "nr": "0x0450",
   "vendor": "OpenKNX",
   "category": "sensor",
   "platform": "REG1",

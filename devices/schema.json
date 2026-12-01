@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/devices/schema.json",
   "title": "OpenKNX Device-Registry: Gerätedatei devices/<DEVICE_ID>.json",
-  "description": "Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_devices.py: Dateiname = id, ein Makro in den Headern ergibt diese DEVICE_ID, name = DEVICE_NAME. Bilder liegen im Repo OpenKNX/OpenKNX.github.io unter data/devices/img/<DEVICE_ID>.jpg und stehen nicht in der Datei. Neue Werte für vendor oder platform kommen per PR in dieses Schema.",
+  "description": "Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_devices.py: Dateiname = id, ein Makro in den Headern ergibt diese DEVICE_ID, name = DEVICE_NAME, nr = DEVICE_NR und eindeutig.Bilder liegen im Repo OpenKNX/OpenKNX.github.io unter data/devices/img/<DEVICE_ID>.jpg und stehen nicht in der Datei. Neue Werte für vendor oder platform kommen per PR in dieses Schema.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "vendor", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
+  "required": ["id", "name", "nr", "vendor", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
   "properties": {
     "id": {
       "description": "DEVICE_ID aus dem Header, zugleich Dateiname ohne .json.",
@@ -16,6 +16,12 @@
       "description": "Gleich DEVICE_NAME im Header (CI prüft).",
       "type": "string",
       "minLength": 1
+    },
+    "nr": {
+      "description": "Gerätenummer, gleich DEVICE_NR im Header (CI prüft). 16 Bit, vierstellig hexadezimal mit Großbuchstaben, eindeutig, wird nie neu vergeben. 0x0000 und 0xFFFF sind ungültig.",
+      "type": "string",
+      "pattern": "^0x[0-9A-F]{4}$",
+      "not": { "enum": ["0x0000", "0xFFFF"] }
     },
     "vendor": {
       "description": "Hersteller, zugleich Anzeigename. kind (openknx/third-party) leitet der Aggregator daraus ab.",

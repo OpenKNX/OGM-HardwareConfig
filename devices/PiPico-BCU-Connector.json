@@ -1,6 +1,7 @@
 {
   "id": "PiPico-BCU-Connector",
   "name": "OpenKNX PiPico BCU Connector",
+  "nr": "0x0005",
   "vendor": "OpenKNX",
   "category": "other",
   "formFactor": { "type": "other" },

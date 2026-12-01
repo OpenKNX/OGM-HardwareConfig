@@ -1,6 +1,7 @@
 {
   "id": "UP1-SEN-8x",
   "name": "OpenKNX UP1 8xSensor",
+  "nr": "0x0320",
   "vendor": "OpenKNX",
   "category": "sensor",
   "platform": "UP1",

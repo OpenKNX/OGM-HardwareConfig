@@ -1,6 +1,7 @@
 {
   "id": "REG1-LAN-TP-Base",
   "name": "OpenKNX REG1 Basismodul LAN+TP",
+  "nr": "0x0431",
   "vendor": "OpenKNX",
   "category": "gateway",
   "platform": "REG1",

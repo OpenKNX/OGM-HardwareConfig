@@ -1,6 +1,7 @@
 {
   "id": "UP1-PM-HF",
   "name": "OpenKNX UP1 Präsenzmelder+",
+  "nr": "0x0330",
   "vendor": "OpenKNX",
   "category": "sensor",
   "platform": "UP1",
