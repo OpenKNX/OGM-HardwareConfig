@@ -17,12 +17,26 @@
  *
  * Generic defines read by the hardware profile generator (OGM-HardwareConfig/generator):
  *    HW_RELAY_COUNT          number of relays            -> Value "Relays"       (%HWP_VAL_Relays_GE_n%)
- *    OPENKNX_BI_GPIO_COUNT   number of switch inputs     -> Value "BinaryInputs" (Common.caps.xml)
  *    HW_POWER_METER          power metering chip present -> Capability "PowerMeter"  (%HWP_CAP_PowerMeter%)
+ *    HW_POWER_FREQUENCY      power meter measures the line frequency -> Capability "PowerFrequency"
+ *    HW_POWER_FACTOR         power meter measures the power factor   -> Capability "PowerFactor"
  *    HW_TEMP_SENSOR          device temperature (NTC)    -> Capability "Temperature" (%HWP_CAP_Temperature%)
  *    DEVICE_THIRD_PARTY      third-party hardware        -> Capability "ThirdParty" (bit 0 of the device query)
+ *    HW_BLE                  Bluetooth LE radio          -> e.g. Capability "Ble" (all Shellys: ESP32 / ESP32-C3)
  *    HW_RELAY_<n>_GPIO / _LABEL  hard-wired relays (README "Ports"), read by hwRelayGpio() and the conflict check
- * Other vendor pins carry the prefix SHELLY_.
+ *    OPENKNX_BI_GPIO_COUNT   number of switch inputs     -> Value "BinaryInputs" (Common.caps.xml)
+ *    OPENKNX_SLED_COUNT      number of status LEDs       -> Value "StatusLeds"   (Common.caps.xml)
+ *
+ * Module defines, set directly like the other board headers (REG1, UP1):
+ *    OPENKNX_SWA_*           switch actuator (OFM-SwitchActuator): relays and NTC (OPENKNX_SWA_NTC_*, series resistor to
+ *                            VCC, NTC to GND; values from ESPHome/Tasmota, not calibrated)
+ *    OPENKNX_PWR_*           power measurement (OFM-PowerSensor): channel count (independent of the relays, measuring
+ *                            channel n belongs to relay n if there is one) and the power metering chip
+ *                            (OPENKNX_PWR_ADE7953_* / _BL0937_* / _BL0942_UART*; the module selects the driver by them)
+ *    OPENKNX_BI_*            binary inputs (OFM-BinaryInput), the switch inputs
+ *    OPENKNX_SLED_*          status LEDs (OFM-StatusLED), the LED ring of the Plug S Gen3
+ *    LEDMODULE_*             LED dimmer (OFM-LedModule): driver, outputs, colour temperature table (Multicolor Bulb Gen3)
+ * Other vendor pins without a module carry the prefix SHELLY_.
  */
 
 #pragma region "Shelly Plus (ESP32-U4WDH, 4 MB embedded flash)"
@@ -40,7 +54,7 @@
     #define DEVICE_HW_ID 0x2500
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plus-1"
+    #define DEVICE_ID "SHELLY-PLUS-1"
     #define DEVICE_NAME "Shelly Plus 1"
     #define DEVICE_FLASH_SIZE_MB 4
     #define HW_INFO_TEXT "Shelly Plus 1: 1 Relais (potentialfrei), 1 Schalteingang, Gerätetemperatur. KNX über WLAN."
@@ -49,13 +63,22 @@
     #define HW_RELAY_COUNT 1
     #define HW_RELAY_1_GPIO 26
     #define HW_RELAY_1_LABEL "O1"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 1
-    #define OPENKNX_BI_GPIO_PINS 4
+    #define OPENKNX_BI_GPIO_PINS 4 // SW
+    #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 32
+    #define OPENKNX_SWA_NTC_PIN 32
+    // 10k series resistor, NTC 10k at 25 °C, B 3350 (ESPHome and Tasmota)
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
     #define SHELLY_SUPPLY_SENSE_GPIO 33
 
     #define SHELLY_ADDON_DATA_OUT_GPIO 0 // shared with the LED
@@ -79,7 +102,7 @@
     #define DEVICE_HW_ID 0x2501
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plus-1PM"
+    #define DEVICE_ID "SHELLY-PLUS-1PM"
     #define DEVICE_NAME "Shelly Plus 1PM"
     #define DEVICE_FLASH_SIZE_MB 4
     #define HW_INFO_TEXT "Shelly Plus 1PM: 1 Relais, 1 Schalteingang, Leistungsmessung, Gerätetemperatur. KNX über WLAN."
@@ -88,19 +111,32 @@
     #define HW_RELAY_COUNT 1
     #define HW_RELAY_1_GPIO 26
     #define HW_RELAY_1_LABEL "O1"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 1
-    #define OPENKNX_BI_GPIO_PINS 4
+    #define OPENKNX_BI_GPIO_PINS 4 // SW
+    #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_POWER_METER
-    #define SHELLY_PM_BL0937
-    #define SHELLY_BL0937_CF_GPIO 5
-    #define SHELLY_BL0937_CF1_GPIO 18
-    #define SHELLY_BL0937_SEL_GPIO 23 // inverted
+    #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_PWR_BL0937_CF_PINS 5   // active power, pulse output
+    #define OPENKNX_PWR_BL0937_CF1_PINS 18 // current/voltage, pulse output
+    #define OPENKNX_PWR_BL0937_SEL_PINS 23 // low = current, high = voltage
+    #define OPENKNX_PWR_BL0937_SEL_CURRENT LOW
+    // start values from the community (ESPHome), calibrate if necessary
+    #define OPENKNX_PWR_BL0937_SHUNT 0.001f
+    #define OPENKNX_PWR_BL0937_VOLTAGE_DIVIDER 1925.0f
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 32
+    #define OPENKNX_SWA_NTC_PIN 32
+    // 10k series resistor, NTC 10k at 25 °C, B 3350 (ESPHome and Tasmota)
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
     #define SHELLY_SUPPLY_SENSE_GPIO 33
 #endif
 
@@ -118,7 +154,7 @@
     #define DEVICE_HW_ID 0x2502
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plus-2PM-v015"
+    #define DEVICE_ID "SHELLY-PLUS-2PM-V015"
     #define DEVICE_NAME "Shelly Plus 2PM (PCB v0.1.5)"
     #define DEVICE_FLASH_SIZE_MB 4
     #define HW_INFO_TEXT "Shelly Plus 2PM (PCB v0.1.5): 2 Relais oder 1 Jalousie, 2 Schalteingänge, Leistungsmessung, Gerätetemperatur. KNX über WLAN."
@@ -129,19 +165,32 @@
     #define HW_RELAY_1_LABEL "O1"
     #define HW_RELAY_2_GPIO 12
     #define HW_RELAY_2_LABEL "O2"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO, HW_RELAY_2_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 2
-    #define OPENKNX_BI_GPIO_PINS 2, 18
+    #define OPENKNX_BI_GPIO_PINS 2, 18 // SW1, SW2
+    #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_POWER_METER
-    #define SHELLY_PM_ADE7953
-    #define SHELLY_I2C_SDA_GPIO 33
-    #define SHELLY_I2C_SCL_GPIO 25
-    #define SHELLY_ADE7953_IRQ_GPIO 36
+    #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define HW_POWER_FREQUENCY // ADE7953: line frequency
+    #define HW_POWER_FACTOR    // ADE7953: power factor
+    #define OPENKNX_PWR_ADE7953_SDA_PIN 33
+    #define OPENKNX_PWR_ADE7953_SCL_PIN 25
+    #define OPENKNX_PWR_ADE7953_IRQ_PIN 36
+    // channel assignment assumed like PCB v0.1.9 (not confirmed)
+    #define OPENKNX_PWR_ADE7953_CHANNELS 1, 0
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 37
+    #define OPENKNX_SWA_NTC_PIN 37
+    // Tasmota template "AdcParam1 2,32000,40000,3350": 32k series resistor, NTC 40k at 25 °C, B 3350 (not confirmed)
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 32000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 40000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
 
     #define SHELLY_BUTTON_GPIO 27
 #endif
@@ -158,7 +207,7 @@
     #define DEVICE_HW_ID 0x2503
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plus-2PM"
+    #define DEVICE_ID "SHELLY-PLUS-2PM"
     #define DEVICE_NAME "Shelly Plus 2PM (PCB v0.1.9)"
     #define DEVICE_FLASH_SIZE_MB 4
     #define HW_INFO_TEXT "Shelly Plus 2PM (PCB v0.1.9): 2 Relais oder 1 Jalousie, 2 Schalteingänge, Leistungsmessung, Gerätetemperatur. KNX über WLAN."
@@ -169,19 +218,32 @@
     #define HW_RELAY_1_LABEL "O1"
     #define HW_RELAY_2_GPIO 12
     #define HW_RELAY_2_LABEL "O2"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO, HW_RELAY_2_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 2
-    #define OPENKNX_BI_GPIO_PINS 5, 18
+    #define OPENKNX_BI_GPIO_PINS 5, 18 // SW1, SW2
+    #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_POWER_METER
-    #define SHELLY_PM_ADE7953
-    #define SHELLY_I2C_SDA_GPIO 26
-    #define SHELLY_I2C_SCL_GPIO 25
-    #define SHELLY_ADE7953_IRQ_GPIO 27
+    #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define HW_POWER_FREQUENCY // ADE7953: line frequency
+    #define HW_POWER_FACTOR    // ADE7953: power factor
+    #define OPENKNX_PWR_ADE7953_SDA_PIN 26
+    #define OPENKNX_PWR_ADE7953_SCL_PIN 25
+    #define OPENKNX_PWR_ADE7953_IRQ_PIN 27
+    // according to ESPHome channel B measures O1 and channel A O2 (reversed on devices from Austria 2024)
+    #define OPENKNX_PWR_ADE7953_CHANNELS 1, 0
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 35
+    #define OPENKNX_SWA_NTC_PIN 35
+    // 10k series resistor, NTC 10k at 25 °C (desoldered and measured according to ESPHome/blakadder), B 3350 estimated
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
 
     #define SHELLY_BUTTON_GPIO 4
 #endif
@@ -197,16 +259,21 @@
     #define DEVICE_HW_ID 0x2504
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plus-i4"
+    #define DEVICE_ID "SHELLY-PLUS-I4"
     #define DEVICE_NAME "Shelly Plus i4"
     #define DEVICE_FLASH_SIZE_MB 4
     #define HW_INFO_TEXT "Shelly Plus i4: 4 Schalteingänge, kein Relais. KNX über WLAN."
     #define HW_INFO_URL "https://www.shelly.com"
 
     #define HW_RELAY_COUNT 0
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
 
     #define OPENKNX_BI_GPIO_COUNT 4
-    #define OPENKNX_BI_GPIO_PINS 12, 14, 27, 26 // switch order 1..4 (3 = GPIO27, 4 = GPIO26)
+    #define OPENKNX_BI_GPIO_PINS 12, 14, 27, 26 // SW1, SW2, SW3, SW4
+    #define OPENKNX_BI_ONLEVEL HIGH
+
+    // no LED documented: no automatic LED configuration (programming mode via web interface or console)
+    #define OPENKNX_LED_NO_AUTOCONF
 #endif
 
 #pragma endregion
@@ -217,41 +284,56 @@
     // ============================================================================
     // Shelly 2PM Gen3 - 2 relays or 1 cover, 2 inputs, ADE7953
     // ============================================================================
-    //   GPIO0  - ADE7953 RST           GPIO5  - Relay 2          GPIO10 - Switch input (see note)
-    //   GPIO1  - ADE7953 IRQ           GPIO6  - I2C SDA          GPIO18 - Switch input (see note)
-    //   GPIO2  - LED (inverted)        GPIO7  - I2C SCL          GPIO19 - Button
-    //   GPIO3  - Relay 1               GPIO4  - NTC (ADC)
-    // Note: the source table says GPIO10 = switch 1, GPIO18 = switch 2, its example YAML uses GPIO10
-    //       for channel 2. Order of OPENKNX_BI_GPIO_PINS to be measured.
+    //   GPIO0  - ADE7953 RST           GPIO5  - Relay O1         GPIO10 - Switch input SW2
+    //   GPIO1  - ADE7953 IRQ           GPIO6  - I2C SDA          GPIO18 - Switch input SW1 (USB D- on the C3)
+    //   GPIO2  - LED (inverted)        GPIO7  - I2C SCL          GPIO19 - Button (USB D+ on the C3)
+    //   GPIO3  - Relay O2              GPIO4  - NTC (ADC)
+    // Note: the table on the ESPHome page swaps relays and inputs (relay 1 = GPIO3, SW1 = GPIO10). The ESPHome
+    //       configurations and the Home Assistant forum use the assignment above (confirmed there: output/input 1 =
+    //       ADE7953 channel A), like OAM-Shelly. Not measured on a device.
     // ============================================================================
     #define DEVICE_HW_ID 0x2510
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-2PM-Gen3"
+    #define DEVICE_ID "SHELLY-2PM-GEN3"
     #define DEVICE_NAME "Shelly 2PM Gen3"
     #define DEVICE_FLASH_SIZE_MB 8
     #define HW_INFO_TEXT "Shelly 2PM Gen3: 2 Relais oder 1 Jalousie, 2 Schalteingänge, Leistungsmessung, Gerätetemperatur. KNX über WLAN."
     #define HW_INFO_URL "https://www.shelly.com"
 
     #define HW_RELAY_COUNT 2
-    #define HW_RELAY_1_GPIO 3
+    #define HW_RELAY_1_GPIO 5
     #define HW_RELAY_1_LABEL "O1"
-    #define HW_RELAY_2_GPIO 5
+    #define HW_RELAY_2_GPIO 3
     #define HW_RELAY_2_LABEL "O2"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO, HW_RELAY_2_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 2
-    #define OPENKNX_BI_GPIO_PINS 10, 18
+    #define OPENKNX_BI_GPIO_PINS 18, 10 // SW1, SW2
+    #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_POWER_METER
-    #define SHELLY_PM_ADE7953
-    #define SHELLY_I2C_SDA_GPIO 6
-    #define SHELLY_I2C_SCL_GPIO 7
-    #define SHELLY_ADE7953_IRQ_GPIO 1
-    #define SHELLY_ADE7953_RST_GPIO 0
+    #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define HW_POWER_FREQUENCY // ADE7953: line frequency
+    #define HW_POWER_FACTOR    // ADE7953: power factor
+    #define OPENKNX_PWR_ADE7953_SDA_PIN 6
+    #define OPENKNX_PWR_ADE7953_SCL_PIN 7
+    #define OPENKNX_PWR_ADE7953_IRQ_PIN 1
+    #define SHELLY_ADE7953_RST_GPIO 0 // not used (like ESPHome)
+    // unlike the Plus 2PM channel A measures O1 and channel B O2
+    #define OPENKNX_PWR_ADE7953_CHANNELS 0, 1
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 4
+    #define OPENKNX_SWA_NTC_PIN 4
+    // values from the Tasmota discussion (10k series resistor, NTC 10k at 25 °C, B 4000), according to the Home Assistant
+    // forum more realistic than the ESPHome values (32k, NTC 10k, B 3350). Not confirmed.
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 4000.0f
 
     #define SHELLY_BUTTON_GPIO 19
 #endif
@@ -262,36 +344,193 @@
     // ============================================================================
     //   GPIO3  - NTC (ADC)             GPIO6  - BL0942 TX (to ESP RX)
     //   GPIO4  - Relay                 GPIO7  - BL0942 RX (from ESP TX)
-    //   GPIO5  - LED ring WS2812       GPIO18 - Button (inverted)
+    //   GPIO5  - LED ring WS2812       GPIO18 - Button (inverted, used as switch input)
     // First flash only over UART (plug has to be opened), no OTA from the stock firmware.
     // ============================================================================
     #define DEVICE_HW_ID 0x2511
     #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
     #define DEVICE_THIRD_PARTY
-    #define DEVICE_ID "Shelly-Plug-S-Gen3"
+    #define DEVICE_ID "SHELLY-PLUG-S-GEN3"
     #define DEVICE_NAME "Shelly Plug S MTR Gen3"
     #define DEVICE_FLASH_SIZE_MB 8
-    #define HW_INFO_TEXT "Shelly Plug S MTR Gen3: Zwischenstecker, 1 Relais, Leistungsmessung, Gerätetemperatur, LED-Ring. KNX über WLAN."
+    #define HW_INFO_TEXT "Shelly Plug S MTR Gen3: Zwischenstecker, 1 Relais, Taste als Eingang, Leistungsmessung, Gerätetemperatur, LED-Ring. KNX über WLAN."
     #define HW_INFO_URL "https://www.shelly.com"
 
     #define HW_RELAY_COUNT 1
     #define HW_RELAY_1_GPIO 4
     #define HW_RELAY_1_LABEL "O1"
-    #define SHELLY_RELAY_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
-    // no OPENKNX_BI_GPIO_COUNT: no wired input (the button is the prog button), generator default 0
+    // the button on the front is the switch input (reachable from outside), not the prog button: no prog button,
+    // prog mode via the web interface or the console
+    #define OPENKNX_BI_GPIO_COUNT 1
+    #define OPENKNX_BI_GPIO_PINS 18 // Taste (inverted, pull-up; USB D- on the C3)
+    #define OPENKNX_BI_ONLEVEL LOW
 
     #define HW_POWER_METER
-    #define SHELLY_PM_BL0942
-    #define SHELLY_BL0942_RX_GPIO 6 // ESP RX
-    #define SHELLY_BL0942_TX_GPIO 7 // ESP TX
+    #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define HW_POWER_FREQUENCY // BL0942: line frequency
+    #define OPENKNX_PWR_BL0942_UART_RX_PIN 6 // ESP RX
+    #define OPENKNX_PWR_BL0942_UART_TX_PIN 7 // ESP TX
+    #define OPENKNX_PWR_BL0942_UART Serial1 // 9600 baud, address 0, calibration with the ESPHome defaults
 
     #define HW_TEMP_SENSOR
-    #define SHELLY_NTC_GPIO 3
+    #define OPENKNX_SWA_NTC_PIN 3
+    // 10k series resistor, NTC 10k at 25 °C, B 3350 (ESPHome)
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
 
-    #define SHELLY_LED_RING_GPIO 5 // WS2812, not a plain prog LED
+    #define SHELLY_LED_RING_GPIO 5 // WS2812
+    #define SHELLY_LED_RING_COUNT 4
+    // status LEDs (OFM-StatusLED): the ring LEDs, each one on its own (WS2812 chain on OPENKNX_SERIALLED_PIN), with the
+    // LED ids LED_TYPE_USER (10) + n; the application adds them to the serial LEDs of OGM-Common (LED_INIT())
+    #define OPENKNX_SLED_COUNT SHELLY_LED_RING_COUNT
+    #define OPENKNX_SLED_IDs 10, 11, 12, 13
+    // prog LED = first LED of the ring (OGM-Common serial LED). The colour has to be set, OGM-Common has no default
+    // for it (like OGM-HardwareConfig REG1).
+    #define OPENKNX_SERIALLED_ENABLE
+    #define OPENKNX_SERIALLED_PIN SHELLY_LED_RING_GPIO
+    #define OPENKNX_SERIALLED_NUM SHELLY_LED_RING_COUNT
+    #define PROG_LED_PIN 0
+    #define PROG_LED_COLOR OpenKNX::Led::Color::Red
+#endif
 
-    #define SHELLY_BUTTON_GPIO 18
+#ifdef DEVICE_SHELLY_1PM_MINI_GEN3
+    // ============================================================================
+    // Shelly 1PM Mini Gen3 - 1 relay, 1 switch input, power metering (BL0942 UART)
+    // ============================================================================
+    //   GPIO0  - LED (inverted)        GPIO5  - Relay            GPIO10 - Switch input
+    //   GPIO1  - Button (inverted, pull-up)                      GPIO6  - BL0942 RX (from ESP TX)
+    //   GPIO3  - NTC (ADC)             GPIO7  - BL0942 TX (to ESP RX, pull-up)
+    // Note: the BL0942 UART pins are the other way round than on the Plug S Gen3 (ESPHome: tx_pin GPIO6, rx_pin GPIO7).
+    // Shelly keeps the partition table of this device at 0xf000 (OpenKNX-Firmware-Loader group gen3b).
+    // ============================================================================
+    #define DEVICE_HW_ID 0x2512
+    #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
+    #define DEVICE_THIRD_PARTY
+    #define DEVICE_ID "SHELLY-1PM-MINI-GEN3"
+    #define DEVICE_NAME "Shelly 1PM Mini Gen3"
+    #define DEVICE_FLASH_SIZE_MB 8
+    #define HW_INFO_TEXT "Shelly 1PM Mini Gen3: 1 Relais, 1 Schalteingang, Leistungsmessung, Gerätetemperatur. KNX über WLAN."
+    #define HW_INFO_URL "https://www.shelly.com"
+
+    #define HW_RELAY_COUNT 1
+    #define HW_RELAY_1_GPIO 5
+    #define HW_RELAY_1_LABEL "O1"
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+    #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO
+    #define OPENKNX_SWA_SET_ACTIVE_ON HIGH
+    #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
+
+    #define OPENKNX_BI_GPIO_COUNT 1
+    #define OPENKNX_BI_GPIO_PINS 10 // SW
+    #define OPENKNX_BI_ONLEVEL HIGH
+
+    #define HW_POWER_METER
+    #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define HW_POWER_FREQUENCY // BL0942: line frequency
+    #define OPENKNX_PWR_BL0942_UART_RX_PIN 7 // ESP RX (pull-up)
+    #define OPENKNX_PWR_BL0942_UART_TX_PIN 6 // ESP TX
+    #define OPENKNX_PWR_BL0942_UART Serial1 // 9600 baud, address 0, calibration with the ESPHome defaults
+
+    #define HW_TEMP_SENSOR
+    #define OPENKNX_SWA_NTC_PIN 3
+    // 10k series resistor, NTC 10k at 25 °C, B 3350 (ESPHome device page; the free-shelly-ota notes name B 3950)
+    #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
+    #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
+    #define OPENKNX_SWA_NTC_BETA 3350.0f
+
+    #define SHELLY_BUTTON_GPIO 1
+#endif
+
+#ifdef DEVICE_SHELLY_PM_MINI_GEN3
+    // ============================================================================
+    // Shelly PM Mini Gen3 - power meter without relay (BL0942 UART), 1 button
+    // ============================================================================
+    //   GPIO0  - LED (inverted)        GPIO6  - BL0942 RX (from ESP TX)
+    //   GPIO1  - Button (inverted, pull-up)
+    //   GPIO3  - NTC (ADC)             GPIO7  - BL0942 TX (to ESP RX, pull-up)
+    // Source: ESPHome device page shelly-pm-mini-gen3 (UART 9600 baud, tx_pin GPIO6, rx_pin GPIO7, like the 1PM Mini Gen3).
+    // The NTC (GPIO3, 10k/10k/B 3350 on the ESPHome page) is not used: the device temperature belongs to the switch actuator,
+    // which this device does not have.
+    // Shelly keeps the partition table of this device at 0xf000 like the 1PM Mini Gen3 (to be checked, OpenKNX-Firmware-Loader).
+    // ============================================================================
+    #define DEVICE_HW_ID 0x2514
+    #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
+    #define DEVICE_THIRD_PARTY
+    #define DEVICE_ID "SHELLY-PM-MINI-GEN3"
+    #define DEVICE_NAME "Shelly PM Mini Gen3"
+    #define DEVICE_FLASH_SIZE_MB 8
+    #define HW_INFO_TEXT "Shelly PM Mini Gen3: Leistungsmessung ohne Relais, Taste. KNX über WLAN."
+    #define HW_INFO_URL "https://www.shelly.com"
+
+    #define HW_RELAY_COUNT 0
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+
+    #define HW_POWER_METER
+    #define OPENKNX_PWR_CHANNEL_COUNT 1 // one measuring channel without relay
+    #define HW_POWER_FREQUENCY // BL0942: line frequency
+    #define OPENKNX_PWR_BL0942_UART_RX_PIN 7 // ESP RX (pull-up)
+    #define OPENKNX_PWR_BL0942_UART_TX_PIN 6 // ESP TX
+    #define OPENKNX_PWR_BL0942_UART Serial1 // 9600 baud, address 0, calibration with the ESPHome defaults
+
+    #define SHELLY_BUTTON_GPIO 1
+#endif
+
+#ifdef DEVICE_SHELLY_MULTICOLOR_BULB_GEN3
+    // ============================================================================
+    // Shelly Multicolor Bulb E27 Gen3 (S3BL-C010007AEU) - LED lamp RGB + warm white, KP18068 LED driver
+    // ============================================================================
+    //   GPIO4  - KP18068 SDA           GPIO5  - KP18068 SCL      (Shelly: I2C at 100 kHz, address byte 0xE0)
+    //   KP18068 outputs: OUT1 blue, OUT2 red, OUT3 green, OUT4 warm white, OUT5 always the same value as OUT4
+    //   Current codes of the stock firmware: RGB 5 (9 mA), white 11 (27.5 mA), analog dimming, chopping 4 kHz.
+    //   Colour temperatures 2700-6500 K: the stock firmware mixes red, green and blue into the one warm white LED (table in
+    //   free-shelly-ota docs / oxynatOr esphome-configs, multicolor-bulb-v3.md). No button, no LED, no NTC (the stock
+    //   firmware protects against over-temperature with the chip sensor), no power metering chip (Shelly estimates the power).
+    // Source: free-shelly-ota device page RGBCCTBulbG3 and oxynatOr/esphome-configs (tested on a bulb with ESPHome).
+    // Shelly keeps the partition table of this device at 0x10000 (OpenKNX-Firmware-Loader group gen3a).
+    // ============================================================================
+    #define DEVICE_HW_ID 0x2513
+    #define HW_INFO_LOGO "HardwareConfig/Others/Shelly/logo.png" // device card picture (<InfoImage>), found like an #include
+    #define DEVICE_THIRD_PARTY
+    #define DEVICE_ID "SHELLY-MULTICOLOR-BULB-GEN3"
+    #define DEVICE_NAME "Shelly Multicolor Bulb E27 Gen3"
+    #define DEVICE_FLASH_SIZE_MB 8
+    #define HW_INFO_TEXT "Shelly Multicolor Bulb E27 Gen3: LED-Leuchtmittel RGB und Warmweiß, keine Taste. KNX über WLAN."
+    #define HW_INFO_URL "https://www.shelly.com"
+
+    #define HW_RELAY_COUNT 0
+    #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
+
+    // LED dimmer (OFM-LedModule) with the KP18068 driver: 4 hardware channels R, G, B, W (the application assigns them to
+    // one RGBW light). Outputs per hardware channel as bit mask (bit 0 = OUT1): R = OUT2, G = OUT3, B = OUT1,
+    // W = OUT4 + OUT5 (both always the same value, one warm white LED).
+    #define LEDMODULE_DIMMER_KP18068
+    #define LEDMODULE_MAX_LIGHT_CHANNELS 4
+    #define LEDMODULE_KP18068_SDA_PIN 4
+    #define LEDMODULE_KP18068_SCL_PIN 5
+    #define LEDMODULE_KP18068_OUTPUTS 0x02, 0x04, 0x01, 0x18
+    // currents and dimming like the stock firmware: RGB code 5 (9 mA), white code 11 (27.5 mA), analog dimming, 4 kHz
+    #define LEDMODULE_KP18068_RGB_CURRENT 5
+    #define LEDMODULE_KP18068_CW_CURRENT 11
+    #define LEDMODULE_KP18068_RGB_CHOP 0
+    #define LEDMODULE_KP18068_CHOP_FREQUENCY 0
+    // colour temperatures 2700-6500 K like the stock firmware: its table {kelvin, R, G, B, W} (10 bit), linear between the
+    // points; RGB colours with its white balance (R 0.856, G 0.701, B 0.749)
+    #define LEDMODULE_RGBW_CT_TABLE {2700, {0, 0, 0, 1023}}, {3000, {325, 314, 86, 635}}, {3500, {314, 373, 112, 483}}, \
+                                    {4000, {361, 511, 182, 451}}, {4500, {100, 600, 220, 494}}, {5000, {17, 650, 240, 490}}, \
+                                    {5700, {0, 662, 267, 441}}, {6000, {0, 659, 325, 426}}, {6500, {0, 659, 366, 425}}
+    #define LEDMODULE_RGBW_CT_TABLE_MAX 1023
+    #define LEDMODULE_RGBW_RGB_GAINS 0.856f, 0.701f, 0.749f
+
+    // no button and no LED: no automatic LED configuration (programming mode via web interface or console)
+    #define OPENKNX_LED_NO_AUTOCONF
 #endif
 
 #pragma endregion
@@ -299,12 +538,16 @@
 #pragma region "Shelly common (all devices above)"
 
 #if defined(DEVICE_HW_ID) && (DEVICE_HW_ID >= 0x2500) && (DEVICE_HW_ID <= 0x25FF)
+    // every Shelly here has a Bluetooth LE radio (ESP32 / ESP32-C3); whether a firmware uses it is a build decision
+    #define HW_BLE
+
     // no KNX TP transceiver on a Shelly: KNX over IP, WiFi unless the env chooses otherwise
     #if !defined(KNX_IP_LAN) && !defined(KNX_IP_WIFI)
         #define KNX_IP_WIFI
     #endif
 
-    // prog button = the device button (Plus 1/1PM: GPIO25, the other devices set SHELLY_BUTTON_GPIO)
+    // prog button = the device button (Plus 1/1PM: GPIO25, the other devices set SHELLY_BUTTON_GPIO; Plug S Gen3: none, its
+    // button is the switch input)
     #ifndef SHELLY_BUTTON_GPIO
         #if defined(DEVICE_SHELLY_PLUS_1) || defined(DEVICE_SHELLY_PLUS_1PM)
             #define SHELLY_BUTTON_GPIO 25
@@ -315,16 +558,20 @@
         #define PROG_BUTTON_PIN_INTERRUPT_ON FALLING // inverted, pull-up
     #endif
 
-    // prog LED = the status LED (Plus: GPIO0, 2PM Gen3: GPIO2, both inverted); Plug S Gen3 has only the WS2812 ring
+    // prog LED = the status LED (Plus: GPIO0, 2PM Gen3: GPIO2, 1PM Mini Gen3 and PM Mini Gen3: GPIO0, all inverted); Plug S Gen3: first
+    // LED of the WS2812 ring (set above), i4 and Multicolor Bulb Gen3: no LED
     #ifndef PROG_LED_PIN
         #if defined(DEVICE_SHELLY_PLUS_1) || defined(DEVICE_SHELLY_PLUS_1PM) || defined(DEVICE_SHELLY_PLUS_2PM_V015) || defined(DEVICE_SHELLY_PLUS_2PM_V019)
             #define PROG_LED_PIN 0 // strapping pin, output only after boot
+            #define PROG_LED_PIN_ACTIVE_ON LOW
+        #elif defined(DEVICE_SHELLY_1PM_MINI_GEN3) || defined(DEVICE_SHELLY_PM_MINI_GEN3)
+            #define PROG_LED_PIN 0 // no strapping pin on the C3
             #define PROG_LED_PIN_ACTIVE_ON LOW
         #elif defined(DEVICE_SHELLY_2PM_GEN3)
             #define PROG_LED_PIN 2 // strapping pin
             #define PROG_LED_PIN_ACTIVE_ON LOW
         #else
-            #define PROG_LED_PIN (-1) // no plain LED (i4: not documented, Plug S Gen3: WS2812 ring)
+            #define PROG_LED_PIN (-1) // no LED (i4: not documented)
             #define PROG_LED_PIN_ACTIVE_ON HIGH
         #endif
     #endif
@@ -349,26 +596,11 @@
  *        extends = <ESP32 release base env of the OAM>   ; Gen3 = ESP32-C3, 8 MB
  *        build_flags = ${RELEASE.build_flags} -D DEVICE_SHELLY_PLUS_2PM_V019
  *
- * 3) Firmware: map the generic defines to the modules of the OAM (include/hardware.h):
- *        #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
- *        #if HW_RELAY_COUNT == 1
- *            #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO
- *        #elif HW_RELAY_COUNT == 2
- *            #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO, HW_RELAY_2_GPIO
- *        #endif
- *        #define OPENKNX_SWA_SET_ACTIVE_ON SHELLY_RELAY_ACTIVE_ON
- *        // OFM-SwitchActuator (OpenKNX main) drives SET + RESET pins (bistable relays); the Shelly relays
- *        // are monostable (one pin), so the OFM needs a one-pin mode or the OAM keeps its own relay driver
- *        // OPENKNX_BI_GPIO_PINS / _COUNT come from this header unchanged
+ * 3) Firmware: the module defines (OPENKNX_SWA_*, OPENKNX_BI_*, OPENKNX_SLED_*) come from this header, the OAM only
+ *    includes HardwareConfig.h (include/hardware.h) and adds what is application code, e.g. LED_INIT().
  *
- *        #ifdef HW_POWER_METER          // one #if per chip, not per device
- *          #if defined(SHELLY_PM_ADE7953)  ... I2C SHELLY_I2C_SDA_GPIO / SHELLY_I2C_SCL_GPIO
- *          #elif defined(SHELLY_PM_BL0937) ... CF / CF1 / SEL
- *          #elif defined(SHELLY_PM_BL0942) ... UART SHELLY_BL0942_RX_GPIO / _TX_GPIO
- *          #endif
- *        #endif
- *
- * 4) ETS: the manifest (HardwareManifest.xml) turns the same defines into feature flags:
+ * 4) ETS: the manifest (HardwareManifest.xml) turns the same defines into feature flags (BinaryInputs and StatusLeds
+ *    come from Common.caps.xml):
  *        <Value name="Relays" text="Schaltkanäle" expr="HW_RELAY_COUNT" default="0" max="16" />
  *        <Capability name="PowerMeter"  text="Leistungsmessung" expr="defined(HW_POWER_METER)" />
  *        <Capability name="Temperature" text="Gerätetemperatur" expr="defined(HW_TEMP_SENSOR)" />

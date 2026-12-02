@@ -340,7 +340,7 @@ if (HardwareProfile::isReservedGpio(data)) { /* Kanal nicht starten, Fehler logg
 
 ---
 
-## Durchgehendes Beispiel: Shelly-Aktor (SmartDeviceActuator)
+## Durchgehendes Beispiel: Shelly-Aktor (OAM-Shelly)
 
 Heute (eigene Auswahl `SDA_HardwareVariant`, Werte von Hand per `<Assign>`):
 
