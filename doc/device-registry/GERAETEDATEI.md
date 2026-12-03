@@ -2,6 +2,11 @@
 
 **Konzept und Autor:** Erkan Çolak · Entwurf vom 2026-11-25
 
+> **Konzept, nicht aktiv.** Die Device-Registry ist ein Vorschlag und wird weder gebaut noch ausgeführt. Ihre Dateien liegen
+> als Prototyp unter [`prototype/`](prototype/): `devices/`, `families/`, `editor/`, `generator/`, `include/Generated/`,
+> `include/Code/`, `tests/`. Die Pfade in diesem Text beschreiben das Ziel-Layout im Repo (z. B. `devices/` statt
+> `doc/device-registry/prototype/devices/`). Quelle der Board-Header sind weiter die Handheader unter `include/HardwareConfig/`.
+
 Für alle, die eine neue Hardware zu OpenKNX bringen und sich nicht mit Headern, Makros oder JSON Schema beschäftigen wollen.
 
 ## Vereinfacht erklärt

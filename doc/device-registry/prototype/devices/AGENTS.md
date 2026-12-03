@@ -1,5 +1,8 @@
 # AGENTS.md – device files of the OpenKNX device registry
 
+> **Concept, not active:** these files are a prototype in `doc/device-registry/prototype/`. Do not add or change device files
+> here for a real board; the board headers in `include/HardwareConfig/` are the source.
+
 Concept and author: Erkan Çolak
 
 > **Für alle, die hier einen KI-Agenten arbeiten lassen wollen:** Diese Datei ist die Anweisung für den Agenten, der Skill

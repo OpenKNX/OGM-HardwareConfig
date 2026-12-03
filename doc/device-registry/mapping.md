@@ -2,6 +2,10 @@
 
 Concept and author: Erkan Çolak
 
+> **Concept, not active.** The device registry is a proposal; nothing of it is built or run. Its files lie as a prototype
+> in [`prototype/`](prototype/). Paths in this text describe the target layout in the repo (e.g. `devices/` instead of
+> `doc/device-registry/prototype/devices/`). The board headers keep coming from the hand-written headers in `include/HardwareConfig/`.
+
 The generator writes one block per device, guarded by `#ifdef <deviceMacro>`, plus a prelude with the constants
 `HW_LEVELSHIFTER_NONE 0`, `_TXS0108E 1`, `_SN74HCT125 2`, `_SN74AHCT125 3`, `_SN74LV8T245 4` (today Xiao.h:33-37).
 The binding table is `devices/mapping.json`; the generator reads it and writes its tables into the section "Table" at

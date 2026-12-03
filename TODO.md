@@ -45,10 +45,10 @@ PNG, `HardwarePorts.h` mit `-Wextra -Werror`, Demo `-Check`). Danach noch: XSD-P
 
 ### 3 — Geräte-Editor ohne Ordnerdialog
 
-`editor/device-editor.html` liest die Gerätedateien über den Ordnerdialog des Browsers (`showDirectoryPicker`, nur Chrome und
+`doc/device-registry/prototype/editor/device-editor.html` (Konzept, nicht aktiv) liest die Gerätedateien über den Ordnerdialog des Browsers (`showDirectoryPicker`, nur Chrome und
 Edge). Wählt man den Repo-Ordner über einen symbolischen Link (z. B. `OpenKNX_Clean/OGM-HardwareConfig` oder
 `lib/OGM-HardwareConfig` eines OAM), findet der Editor keine Dateien (gemessen 2026-12-03); erst der echte Ordner geht. Heute
-weist der Editor darauf hin. Vorschlag: `editor/Start-DeviceEditor.ps1` (PowerShell 5.1) startet einen lokalen HTTP-Server auf
+weist der Editor darauf hin. Vorschlag, wenn die Registry kommt: `editor/Start-DeviceEditor.ps1` (PowerShell 5.1) startet einen lokalen HTTP-Server auf
 den Ordner, in dem das Skript liegt, und öffnet den Editor; der lädt die Geräteliste über `http://localhost` (Ansatz
 `?schema=&file=` gibt es schon) und speichert über den Server in die Datei. Links sind dann egal, und der Ordnerdialog
 entfällt.

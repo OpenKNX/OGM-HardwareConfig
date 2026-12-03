@@ -5,6 +5,10 @@ description: Add or change an OpenKNX device file (devices/<id>.json, families/<
 
 # OpenKNX device registry: device files
 
+> **Concept, not active:** these files are a prototype in `doc/device-registry/prototype/`. Do not add or change device files
+> here for a real board; the board headers in `include/HardwareConfig/` are the source.
+
+
 Concept and author: Erkan Çolak. Rules for the agent: `AGENTS.md` next to the schema. Simply explained: `GERAETEDATEI.md`.
 
 ## The model in one paragraph

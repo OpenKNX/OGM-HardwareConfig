@@ -1,4 +1,5 @@
 # Example (concept, not active): checks the device files and the board headers generated from them.
+# The registry files lie as a prototype in doc/device-registry/prototype/; the paths below are the target layout.
 # Concept and author: Erkan Çolak
 # Target place in the repo: .github/workflows/device-registry.yml (replaces the check-only workflow of v1-registry).
 #

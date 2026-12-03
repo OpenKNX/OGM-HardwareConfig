@@ -2,6 +2,10 @@
 
 Concept and author: Erkan Çolak
 
+> **Concept, not active.** The device registry is a proposal; nothing of it is built or run. Its files lie as a prototype
+> in [`prototype/`](prototype/). Paths in this text describe the target layout in the repo (e.g. `devices/` instead of
+> `doc/device-registry/prototype/devices/`). The board headers keep coming from the hand-written headers in `include/HardwareConfig/`.
+
 ## 1. Additivity (what a change to schema.json may do)
 
 1. **schemaVersion** `"<major>.<minor>"` in every file. Minor = something was added; major = something was removed or
