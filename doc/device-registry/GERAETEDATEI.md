@@ -36,7 +36,7 @@ LEDs, die beim Start je nach Frontplatine gewählt werden), kommt eine kleine C-
 | # | Schritt | Womit |
 |---|---|---|
 | 1 | Editor öffnen: `editor/device-editor.html` in Chrome oder Edge (Doppelklick) | Browser |
-| 2 | „Ordner öffnen“ → den Repo-Ordner wählen (beim nächsten Mal: „Letzten Ordner öffnen“) | Editor |
+| 2 | „Ordner öffnen“ → den Repo-Ordner wählen, den echten Ordner und keinen symbolischen Link darauf (über einen symbolischen Link fand der Editor in Chrome unter macOS keine Dateien); beim nächsten Mal: „Letzten Ordner öffnen“ | Editor |
 | 3 | Ein ähnliches Gerät wählen → „Neu als Kopie“, oder ein bestehendes Gerät direkt bearbeiten | Editor |
 | 4 | Felder anpassen, bis rechts „✓ Alles gültig“ steht → „Speichern“ | Editor |
 | 5 | Header erzeugen: `powershell -File generator/Build-DeviceHeaders.ps1` (ohne PowerShell: die CI bietet die erzeugten Header als Download „generated-headers“ an) | PowerShell |

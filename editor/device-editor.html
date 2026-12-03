@@ -111,7 +111,7 @@ code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; }
   <div class="cols">
     <section>
       <div class="tabs"><button id="tabForm" class="on">Formular</button><button id="tabJson">JSON</button></div>
-      <div id="form"><p class="muted">Zuerst „Ordner öffnen“: den Repo-Ordner (mit <code>devices/</code>) wählen.</p></div>
+      <div id="form"><p class="muted" id="openHint">Zuerst „Ordner öffnen“: den Repo-Ordner (mit <code>devices/</code>) wählen, den echten Ordner, keinen symbolischen Link darauf.</p></div>
       <div id="jsonView" hidden>
         <textarea id="json" spellcheck="false"></textarea>
         <p style="margin-top:8px"><button id="btnApply">JSON übernehmen</button></p>
@@ -124,7 +124,7 @@ code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.92em; }
       <div id="errors" class="muted">Noch keine Datei geladen.</div>
       <h2>So geht's</h2>
       <ol class="steps">
-        <li>„Ordner öffnen“: Repo-Ordner wählen.</li>
+        <li>„Ordner öffnen“: Repo-Ordner wählen (den echten Ordner, keinen symbolischen Link darauf).</li>
         <li>Gerät oben wählen und bearbeiten, oder ein ähnliches wählen und „Neu als Kopie“.</li>
         <li>Feld anklicken: rechts stehen Erklärung und Beispiele, „übernehmen“ setzt ein Beispiel ein.</li>
         <li>Prüfung grün? Dann „Speichern“.</li>
@@ -628,6 +628,14 @@ function openFile(f) {
   render(); check(); listFiles();
 }
 
+// Folder this editor was opened from (file://<repo>/editor/device-editor.html); the browser does not resolve a symlink in it; empty over http
+const repoPath = (() => {
+  if (location.protocol !== "file:") return "";
+  const p = decodeURIComponent(location.pathname).replace(/\/editor\/[^/]*$/, "");
+  return /^\/[A-Za-z]:\//.test(p) ? p.slice(1).replace(/\//g, "\\") : p;
+})();
+if (repoPath && $("openHint")) $("openHint").append(" Dieser Editor wurde geöffnet aus: ", el("code", { textContent: repoPath }), " (ist das ein symbolischer Link, den Ordner wählen, auf den er zeigt).");
+
 async function readDir(handle) {
   const out = [];
   const sub = async (name) => { try { return await handle.getDirectoryHandle(name); } catch (e) { return null; } };
@@ -636,7 +644,7 @@ async function readDir(handle) {
   let sh = null; const dev = await sub("devices");
   if (dev) { try { sh = await dev.getFileHandle("schema.json"); } catch (e) {} }
   if (!sh) { try { sh = await handle.getFileHandle("schema.json"); } catch (e) {} }
-  if (!sh) { alert("Keine schema.json gefunden (devices/schema.json oder schema.json). Bitte den Repo-Ordner wählen."); return null; }
+  if (!sh) { alert("Keine schema.json gefunden (devices/schema.json oder schema.json). Bitte den Repo-Ordner wählen, den echten Ordner: über einen symbolischen Link findet der Editor die Dateien womöglich nicht." + (repoPath ? "\nDieser Editor wurde geöffnet aus: " + repoPath : "")); return null; }
   schema = JSON.parse(await (await sh.getFile()).text());
   mcuPins = null; if (dev) { try { mcuPins = JSON.parse(await (await (await dev.getFileHandle("mcu-pins.json")).getFile()).text()); } catch (e) {} }
   if (dev) await readJson(dev, "devices");
@@ -651,7 +659,8 @@ async function openDir(handle) {
   dirHandle = handle;
   try { await idb("readwrite", st => st.put(handle, "dir")); } catch (e) {}
   const r = await readDir(dirHandle); if (!r) return;
-  files = r; current = null; doc = null; render(); listFiles(); $("errors").textContent = files.length + " Dateien geladen. Oben ein Gerät wählen.";
+  files = r; current = null; doc = null; render(); listFiles();
+  $("errors").textContent = files.length ? files.length + " Dateien geladen. Oben ein Gerät wählen." : "0 Dateien geladen. War das ein symbolischer Link? Dann den echten Ordner wählen." + (repoPath ? " Dieser Editor wurde geöffnet aus: " + repoPath : "");
   $("btnLast").hidden = true;
 }
 $("btnOpen").onclick = async () => {

@@ -3,7 +3,7 @@
 **Die eine Liste.** Alles Offene zum Hardware-Generator und den Board-Headern steht hier. Erledigtes wird gelöscht,
 nicht abgehakt — was hier steht, steht noch aus.
 
-Stand: **2026-11-16** (Branch `ec/feat-hw-profiler`) · **2 offene Punkte**. Nummeriert nach Priorität; kommt ein
+Stand: **2026-12-03** (Branch `ec/feat-hw-profiler`) · **3 offene Punkte**. Nummeriert nach Priorität; kommt ein
 Punkt dazu oder fällt einer weg, wird neu nummeriert.
 
 Regeln: Der Generator gilt für alle OAMs (keine produktspezifischen Sonderwege). Eine Änderung darf bestehende OAMs nicht
@@ -18,6 +18,7 @@ Prio 1 = vor dem Push/Merge des Branches, 2 = bald. Aufwand: S = Stunden, M = 1-
 |---|---|---|---|---|---|
 | 1 | PSRAM ESP32: ETS und Firmware-Header reservieren verschieden; PSRAM-Suche an GPIO 16/17 | 1 | hoch | S-M | am Board messen |
 | 2 | Windows PowerShell 5.1: CI-Lauf nach dem Push prüfen, dann CI ausbauen | 2 | mittel | S / M | wartet auf Push |
+| 3 | Geräte-Editor ohne Ordnerdialog: Startskript mit lokalem Server auf den eigenen Repo-Ordner | 2 | niedrig | M | wenn die Registry beschlossen ist |
 
 ### 1 — PSRAM ESP32: ETS und Firmware-Header reservieren verschieden
 
@@ -41,3 +42,13 @@ Der Stand lief nur unter PowerShell 7.6 (macOS). Unter 5.1 nicht belegt sind unt
 Die CI ruft dafür den Selbsttest auf (`-SelfTest`: Bit-Reihenfolge, Versionswache, Manifest, `<Fixes>`, `-Init`, Sortierung,
 PNG, `HardwarePorts.h` mit `-Wextra -Werror`, Demo `-Check`). Danach noch: XSD-Prüfung und Producer-Lauf, Kompilieren von
 `HardwareProfileData.h`, ES3-Prüfung der Scripts.
+
+### 3 — Geräte-Editor ohne Ordnerdialog
+
+`editor/device-editor.html` liest die Gerätedateien über den Ordnerdialog des Browsers (`showDirectoryPicker`, nur Chrome und
+Edge). Wählt man den Repo-Ordner über einen symbolischen Link (z. B. `OpenKNX_Clean/OGM-HardwareConfig` oder
+`lib/OGM-HardwareConfig` eines OAM), findet der Editor keine Dateien (gemessen 2026-12-03); erst der echte Ordner geht. Heute
+weist der Editor darauf hin. Vorschlag: `editor/Start-DeviceEditor.ps1` (PowerShell 5.1) startet einen lokalen HTTP-Server auf
+den Ordner, in dem das Skript liegt, und öffnet den Editor; der lädt die Geräteliste über `http://localhost` (Ansatz
+`?schema=&file=` gibt es schon) und speichert über den Server in die Datei. Links sind dann egal, und der Ordnerdialog
+entfällt.
