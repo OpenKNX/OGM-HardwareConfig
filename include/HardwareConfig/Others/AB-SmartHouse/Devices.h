@@ -268,13 +268,8 @@
     //     pinMode(KNX_SCK_UC2_PIN, INPUT_PULLDOWN); \
     //     pinMode(KNX_CSB_UC1_PIN, INPUT_PULLDOWN)
 
-    // 9-bit UART-Mode, 38400 bps
-    #define DEVICE_INIT() \
-        pinMode(KNX_TREQ_PIN, INPUT_PULLDOWN); \
-        pinMode(KNX_MODE2_PIN, INPUT_PULLDOWN); \
-        pinMode(KNX_MODE1_PIN, INPUT_PULLDOWN); \
-        pinMode(KNX_SCK_UC2_PIN, INPUT_PULLDOWN); \
-        pinMode(KNX_CSB_UC1_PIN, INPUT_PULLUP)
+    // NCN5130 interface straps (DEVICE_INIT): SPI with TPUART_SPI, otherwise 9-bit UART 38400 bps
+    #include "HardwareConfig/Code/AB-IP-1TP.h"
 
     // 8-bit UART-Mode, 19200 bps
     // #define DEVICE_INIT() \
