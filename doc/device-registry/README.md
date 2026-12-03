@@ -20,7 +20,7 @@ Dateien im Repo:
 | `doc/device-registry/mapping.md` | JSON-Feld bzw. Bauteiltyp → Makro mit Quellen; die Tabellen am Ende schreibt der Generator aus `devices/mapping.json` |
 | `doc/device-registry/rules.md` | Regeln für additive Erweiterungen und die 30 Prüfungen mit Ort (Schema, Editor, Generator, CI) |
 | `doc/device-registry/device-registry.yml.pending` | Beispiel-CI (noch nicht aktiv, Ziel `.github/workflows/`): Schema, Gleichlauf Editor/ajv, Regeln, Referenzen (`-Test`), Header aktuell (`-Check`), HW-Profiler; schreibt nie, bietet veraltete Header als Download an |
-| `devices/<id>.json` | 126 Gerätedateien, aus allen Board-Headern migriert; die 24 REG2-PiPico-Geräte setzen sich über `extends` aus Modul und Bausteinen zusammen |
+| `devices/<id>.json` | 127 Gerätedateien (126 aus den Board-Headern migriert, dazu AB-IP-1TP-V14); die 24 REG2-PiPico-Geräte setzen sich über `extends` aus Modul und Bausteinen zusammen |
 | `devices/schema.json` | JSON Schema 2020-12 mit deutschen Titeln, Beschreibungen und Beispielen |
 | `devices/mapping.json` | die Tabelle Feld → Makro, Werttyp, Bedingung; der Generator liest sie (Vorbild QMK `info_config.hjson`) |
 | `devices/mcu-pins.json` | Pins je Prozessor (Anzahl, ungültig, Flash, nur Eingang) mit Quelle in den SDK-Headern |
@@ -28,10 +28,17 @@ Dateien im Repo:
 | `families/*.json` | `REFERENCE-Family.json` und 12 REG2-Bausteine: Grundplatine, Save-Interrupt, Module PP/PPW/PP2/PP2W, Gerätedisplay (mit Pico-LED, mit Applikationsboard), Ethernet, RTC, Meter |
 | `editor/device-editor.html` | Editor (eine HTML-Datei, offline): bestehende Geräte bearbeiten oder als Kopie neu anlegen; Feldhilfe mit Beispielen; Prüfung beim Tippen |
 | `generator/Build-DeviceHeaders.ps1` | Generator (PowerShell 5.1): schreibt die Header, `-Check`, `-Test`, `-Compare` (Nachweis gegen die Handheader), `-Rules [-Base]` |
-| `include/HardwareConfig/Generated/` | 126 erzeugte Board-Header und `Devices.h` |
+| `include/HardwareConfig/Generated/` | 127 erzeugte Board-Header und `Devices.h` |
 | `include/HardwareConfig/Code/` | C-Dateien: `REFERENCE-All.h` und 22 aus den Handheadern übernommene |
 | `tests/device-registry/valid/` | `reference-all.json`, `reference-leds.json` (jedes Feld, jeder Bauteiltyp, jede LED-Art) und die Header, die der Generator daraus schreibt |
 | `tests/device-registry/invalid/` | 39 Dateien mit je genau einem Fehler |
+
+**Stand 2026-12-03:** Die Handheader sind nach der Migration weitergelaufen, die Gerätedateien noch nicht. `-Compare`: 81 von
+127 Geräten gleich. Abweichend: 18 OpenKNXiao, 18 QuinLED, 2 Gledopto und UP1-GW-UART (Eingangslisten und Modul-Pads aus
+a5a2b35 in den Handheadern),
+7 Shelly (Modul-Defines, `DEVICE_ID` in Großbuchstaben, Pins des 2PM Gen3 aus 3c957a4). Die Shelly 1PM Mini Gen3, PM Mini Gen3
+und Multicolor Bulb Gen3 (0x2512–0x2514) haben noch keine Gerätedatei. `-Check`, `-Test` und `-Rules` (0 Fehler) sind grün.
+Bis zum Abgleich gelten die Handheader; die Builds binden nur sie ein.
 
 **Geprüft am 2026-11-25** (Arbeitsstand, nichts committet):
 - ajv 8 (2020-12): alle 141 Dateien gültig (126 Geräte, 13 Familien, 2 Referenzen), alle 39 Fehlerdateien abgelehnt.

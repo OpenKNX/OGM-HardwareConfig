@@ -350,8 +350,13 @@ Heute (eigene Auswahl `SDA_HardwareVariant`, Werte von Hand per `<Assign>`):
 | Shelly Plus 1PM | 1 | 1 | – | ja | ja |
 | Shelly Plus 2PM / 2PM Gen3 | 2 | 2 | 1 | ja | ja |
 | Shelly Plus i4 | – | 4 | – | nein | nein |
-| Shelly Plug S MTR Gen3 | 1 | – | – | ja | ja |
+| Shelly Plug S MTR Gen3 | 1 | 1 ¹ | – | ja | ja |
+| Shelly 1PM Mini Gen3 ¹ | 1 | 1 | – | ja | ja |
+| Shelly PM Mini Gen3 ¹ | – | – | – | ja | nein |
+| Shelly Multicolor Bulb E27 Gen3 ¹ (Farblicht über LED-Modul) | – | – | – | nein | nein |
 | Testgerät (nur ETS) | 16 | 16 | 8 | ja | ja |
+
+¹ Laut Board-Header (`Others/Shelly/Devices.h`, 2026-12-02); ob `SDA_HardwareVariant` das schon anbietet, steht im OAM.
 
 Mit OGM-HardwareConfig:
 
