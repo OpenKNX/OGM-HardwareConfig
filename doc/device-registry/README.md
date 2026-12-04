@@ -23,6 +23,7 @@ Dateien im Repo:
 | `doc/device-registry/GERAETEDATEI.md` | einfach erklärt: was in einer Gerätedatei steht, neue Hardware in 6 Schritten, alle Fälle abgedeckt, Versionen, Agenten |
 | `doc/device-registry/ARCHITEKTUR.md` | Vorbild QMK, Datenfluss, Schichten, Grundsätze, Fakt oder Code, Ablauf einer Änderung, Migration, Phase 2, Abgrenzung zu `v1-registry` |
 | `doc/device-registry/mapping.md` | JSON-Feld bzw. Bauteiltyp → Makro mit Quellen; die Tabellen am Ende schreibt der Generator aus `devices/mapping.json` |
+| `doc/device-registry/trace.md` | Belegliste der ersten Fassung: jeder Wert der damaligen Beispieldateien → Header-Datei:Zeile (Stand 2026-11-17) |
 | `doc/device-registry/rules.md` | Regeln für additive Erweiterungen und die 30 Prüfungen mit Ort (Schema, Editor, Generator, CI) |
 | `doc/device-registry/device-registry.yml.pending` | Beispiel-CI (noch nicht aktiv, Ziel `.github/workflows/`): Schema, Gleichlauf Editor/ajv, Regeln, Referenzen (`-Test`), Header aktuell (`-Check`), HW-Profiler; schreibt nie, bietet veraltete Header als Download an |
 | `devices/<id>.json` | 127 Gerätedateien (126 aus den Board-Headern migriert, dazu AB-IP-1TP-V14); die 24 REG2-PiPico-Geräte setzen sich über `extends` aus Modul und Bausteinen zusammen |
