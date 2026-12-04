@@ -9,7 +9,7 @@
   "formFactor": { "type": "up", "frame": false },
   "mcu": "RP2040",
   "network": ["knx-tp"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "beta",
   "availability": ["opensource", "kit", "pcb"],
   "description": "KNX-TP1 Unterputz-Gerät mit RS485 Schnittstelle.\nRS485 / Modbus RTU Gateway - RS485 galvanisch von KNX getrennt und komplett busversorgt.\nEin isolierter Binäreingang für potentialfreie Kontakte.\nI2C Sensoranschluss für separaten Temp/Feuchtesensor.",

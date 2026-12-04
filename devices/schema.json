@@ -83,9 +83,9 @@
       "uniqueItems": true
     },
     "power": {
-      "description": "Mögliche Versorgungen; jede einzelne reicht für den Betrieb. bus = KNX-Bus (TP), dc = externe Gleichspannung (z. B. 24 V), ac = Netzspannung 230 V, poe = Power over Ethernet, usb = USB.",
+      "description": "Mögliche Versorgungen; jede einzelne reicht für den Betrieb. knx-tp = KNX-Bus (TP), dc = externe Gleichspannung (z. B. 24 V), ac = Netzspannung 230 V, poe = Power over Ethernet, usb = USB.",
       "type": "array",
-      "items": { "enum": ["bus", "dc", "ac", "poe", "usb"] },
+      "items": { "enum": ["knx-tp", "dc", "ac", "poe", "usb"] },
       "minItems": 1,
       "uniqueItems": true
     },

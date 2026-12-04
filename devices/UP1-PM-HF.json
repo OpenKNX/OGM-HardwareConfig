@@ -9,7 +9,7 @@
   "formFactor": { "type": "up", "frame": true },
   "mcu": "RP2040",
   "network": ["knx-tp"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "stable",
   "availability": ["opensource", "kit", "pcb"],
   "description": "KNX-TP1 Unterputz-Präsenzmelder für die Montage auf 60mm UP-Dosen und Integration in 55mm Programme.\nFront: HLK-LD2420 HF/Radarsensor, VEML7700 Lichtsensor, TOF400 Entfernungsmesser für Lichtschrankenfunktion, Touch-Taste und Status-LED (RGB)\nRückseite: 4 Binäreingänge, Anschlussmöglichkeit für abgesetzten Temp/Feuchte-Sensor (z.B. SHT31)",

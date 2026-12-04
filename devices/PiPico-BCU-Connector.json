@@ -8,7 +8,7 @@
   "formFactor": { "type": "other" },
   "mcu": "RP2040",
   "network": ["knx-tp"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "stable",
   "availability": ["opensource", "pcb"],
   "description": "Der PiPico BCU Connector ist eine Adapter-Platine, die ein Raspberry Pi Pico Mikrocontroller-Board mit einer NanoBCU (oder MicroBCU) verbindet. Sie verfügt über einen KNX-Anschluss, einen Reset- und Prog-Taster sowie eine Prog-LED.",

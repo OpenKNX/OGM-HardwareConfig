@@ -9,7 +9,7 @@
   "formFactor": { "type": "reg", "units": 1 },
   "mcu": "ESP32",
   "network": ["knx-tp", "lan"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "beta",
   "availability": ["opensource", "kit", "pcb"],
   "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",

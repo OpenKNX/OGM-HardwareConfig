@@ -9,7 +9,7 @@
   "formFactor": { "type": "reg", "units": 1 },
   "mcu": "RP2040",
   "network": ["knx-tp", "lan"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "stable",
   "availability": ["opensource", "pcb"],
   "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene und REG1-App-Eth Erweiterung mit 10/100Base-T Ethernet. Komplett busversorgt. Ideale Basis für Interoperabilität zwischen KNX und IP-Welt.",

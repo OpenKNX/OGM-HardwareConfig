@@ -31,7 +31,7 @@ danach das Bild dort per PR einreichen.
 | `formFactor` | ja | `type`: `reg`, `up`, `ap`, `other`; `units` (Teilungseinheiten) Pflicht bei `reg`, sonst nicht erlaubt; `frame` Pflicht bei `up` (`true` = mit Tragring auf der Dose, im Schalterprogramm; `false` = in der Dose), sonst nicht erlaubt |
 | `mcu` | ja | `RP2040`, `RP2350`, `ESP32`, `ESP32-S3` |
 | `network` | ja | Anschlüsse zur Steuerungsebene, mindestens einer: `knx-tp`, `knx-rf`, `lan`, `wlan`, `spe`. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss |
-| `power` | ja | mögliche Versorgungen, jede reicht allein: `bus`, `dc`, `ac`, `poe`, `usb` |
+| `power` | ja | mögliche Versorgungen, jede reicht allein: `knx-tp` (KNX-Bus TP), `dc`, `ac`, `poe`, `usb` |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen |
 | `availability` | ja | mindestens einer von `opensource`, `kit`, `pcb` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |

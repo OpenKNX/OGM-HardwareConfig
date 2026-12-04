@@ -9,7 +9,7 @@
   "formFactor": { "type": "up", "frame": false },
   "mcu": "RP2040",
   "network": ["knx-tp"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "stable",
   "availability": ["opensource", "kit", "pcb"],
   "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",

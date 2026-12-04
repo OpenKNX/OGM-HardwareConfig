@@ -9,7 +9,7 @@
   "formFactor": { "type": "reg", "units": 1 },
   "mcu": "RP2040",
   "network": ["knx-tp"],
-  "power": ["bus"],
+  "power": ["knx-tp"],
   "status": "alpha",
   "availability": ["opensource"],
   "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene mit 868MHz-Funkschnittstelle.\nWireless-M-Bus-Gateway zur Anbindung von Wasser- und Wärmemengenzählern, zusätzlich zwei SML-Schnittstellen für Stromzähler des Netzbetreibers.",
