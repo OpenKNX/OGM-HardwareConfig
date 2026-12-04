@@ -2,7 +2,7 @@
 
 **Eine knxprod, viele Hardware-Varianten – und die ETS zeigt nur, was das Gerät kann.**
 
-Präsentation zum HW-Profiler: [HW-Profiler.pptx](HW-Profiler.pptx) (Erkan Çolak, 2026-11-26).
+Präsentation zum HW-Profiler: [HW-Profiler.pptx](HW-Profiler.pptx) (Erkan Çolak, 2026-11-26). Änderungen: [CHANGELOG.md](CHANGELOG.md).
 
 Der Generator liest die Board-Header dieses Repos und erzeugt daraus für eine Applikation:
 

@@ -126,7 +126,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$SCRIPT_VERSION = "0.1"
+$SCRIPT_VERSION = "1.0"
 
 # ------------------------------------------------------------------------------------------------
 # Constants
