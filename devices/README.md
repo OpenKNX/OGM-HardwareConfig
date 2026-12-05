@@ -69,6 +69,12 @@ Bei jedem Pull Request prüft `.github/workflows/device-registry.yml` mit `scrip
 
 Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korrigiert im selben PR.
 
+Nur als Warnung, die Prüfung bleibt grün:
+
+7. Ein Makro ergibt denselben `DEVICE_NAME` wie ein Gerät der Registry, aber eine andere `DEVICE_ID`. Das deutet
+   auf einen zweiten Header-Block für dieselbe Hardware; Firmware mit diesem Makro meldet eine ID, die die Registry
+   nicht kennt.
+
 ### Optional: vor dem Pull Request selbst prüfen
 
 Wer eine Gerätedatei anlegt oder ändert, kann dieselbe Prüfung vorab auf dem eigenen Rechner laufen lassen und

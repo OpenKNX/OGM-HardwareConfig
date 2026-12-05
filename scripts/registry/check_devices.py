@@ -11,6 +11,11 @@ Fehler (Exit-Code 1):
      GitHub-API (mit GITHUB_TOKEN, falls gesetzt); ist sie nicht erreichbar, ist das in der CI ein Fehler, lokal nur
      ein Hinweis. --offline überspringt die Prüfung.
 
+Warnung (kein Fehler):
+  7. Ein Makro ergibt denselben DEVICE_NAME wie ein Gerät der Registry, aber eine andere DEVICE_ID. Das deutet auf
+     einen zweiten Header-Block für dieselbe Hardware; Firmware mit diesem Makro meldet eine ID, die die Registry
+     nicht kennt.
+
 Makros ohne Gerätedatei sind kein Fehler. Die README-Regeln der Header (Makro aus ID abgeleitet, Längen)
 prüft dieses Skript nicht. Bilder und devices.json liegen im Repo OpenKNX/OpenKNX.github.io und werden dort geprüft.
 
@@ -40,6 +45,7 @@ LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 NUMBER = re.compile(r"^\(*\s*(0[xX][0-9A-Fa-f]+|[1-9][0-9]*|0)[uUlL]*\s*\)*$")
 
 errors = []
+warnings = []
 
 
 def error(path, msg):
@@ -48,6 +54,14 @@ def error(path, msg):
         print(f"::error file={path}::{msg}")
     else:
         print(f"FEHLER {path}: {msg}")
+
+
+def warning(path, msg):
+    warnings.append((path, msg))
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::warning file={path}::{msg}")
+    else:
+        print(f"WARNUNG {path}: {msg}")
 
 
 def literal(text):
@@ -228,7 +242,15 @@ def main():
             elif login != name:
                 error(path, f"maintainer \"{name}\": das GitHub-Konto schreibt sich \"{login}\"")
 
-    print(f"{len(files)} Gerätedateien geprüft, {len(errors)} Fehler")
+    # 7. Warnung: gleicher DEVICE_NAME wie ein Gerät der Registry, aber andere DEVICE_ID
+    by_name = {data["name"]: (dev_id, path) for dev_id, (path, data) in devices.items()}
+    for dev_id, entries in sorted(by_id.items()):
+        for name, macros in group(entries, 1):
+            if name in by_name and by_name[name][0] != dev_id:
+                warning(by_name[name][1], f"{', '.join(macros)} ergibt DEVICE_NAME \"{name}\" wie dieses Gerät, "
+                        f"aber DEVICE_ID \"{dev_id}\"")
+
+    print(f"{len(files)} Gerätedateien geprüft, {len(errors)} Fehler, {len(warnings)} Warnung{'' if len(warnings) == 1 else 'en'}")
     return 1 if errors else 0
 
 
