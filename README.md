@@ -169,7 +169,7 @@ Regeln:
   `#define DEVICE_THIRD_PARTY`. Das ist eine Angabe des Headers, keine Folge der ID. Der Generator kennt sie fest als
   Fähigkeit `ThirdParty` (Bit 0 der Geräteabfrage; Gerätekarte: Stempel „Drittanbieter“ und Hinweis). Gesetzt bei allen
   Boards unter `Others/`: Gledopto (0x2000–0x2002), QuinLED (0x2100–0x2140), Adafruit (0x2200), Smart-MF (0x23xx),
-  AB-SmartHouse (0x2400–0x2407) und Shelly (0x2500–0x2514).
+  AB-SmartHouse (0x2400–0x2407) und Shelly (0x2500–0x2523).
 
 Alle IDs auflisten und auf Doppelte prüfen:
 
