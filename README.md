@@ -17,7 +17,7 @@ Jede Geräte-Definition erfolgt als ein Block, abhängig von `DEVICE_<DeviceID-M
 ```
 
 
-`<DeviceID>` darf aus a-z, A-Z, 0-9, _ und - bestehen. Hardware von Drittanbietern muss ein jeweilig einheitliches Präfix vorangestellt werden.  
+`<DeviceID>` darf aus a-z, A-Z, 0-9 und - bestehen, ohne `_` (Trenner im Binary-Namen `<name>_<deviceId>[_<info>]`, siehe `applications/README.md`). Hardware von Drittanbietern muss ein jeweilig einheitliches Präfix vorangestellt werden.  
 Maximallänge: am besten nicht länger als 16 Zeichen
 Beispiel: `PiPico-BCU-Connector` (OpenKNX) oder `SMARTMF-Modbus-RTU-3BE` (OpenKNX-Ready, Präfix SMARTMF)
 
