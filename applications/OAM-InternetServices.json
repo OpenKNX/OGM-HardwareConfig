@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-InternetServices",
+  "name": "InternetServices",
+  "productName": "Internet Dienste",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "stable",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE2D": { "type": "dev" },
+    "0xAE2E": { "type": "release" }
+  }
+}

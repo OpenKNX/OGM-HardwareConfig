@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
+  "name": "LeakageSensor",
+  "productName": "Leckage-Sensor",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA60A": { "type": "release" }
+  }
+}

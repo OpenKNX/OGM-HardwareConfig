@@ -1,0 +1,16 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-Dummy",
+  "name": "Dummy",
+  "productName": "Dummy",
+  "vendor": "OpenKNX",
+  "category": "other",
+  "status": "stable",
+  "maintainer": "mumpf",
+  "variants": {
+    "0xA004": { "type": "release" },
+    "0xA005": { "type": "release" },
+    "0xA006": { "type": "release" }
+  }
+}

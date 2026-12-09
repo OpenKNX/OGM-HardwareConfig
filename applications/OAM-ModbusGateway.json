@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-ModbusGateway",
+  "name": "ModbusGateway",
+  "productName": "Modbus-RTU-Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "stable",
+  "maintainer": "Smart-MF",
+  "variants": {
+    "0xA230": { "type": "release" }
+  }
+}

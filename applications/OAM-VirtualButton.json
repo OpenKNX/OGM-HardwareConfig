@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-VirtualButton",
+  "name": "VirtualButton",
+  "productName": "VirtualButtonModul",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "status": "deprecated",
+  "maintainer": "traxanos",
+  "supersededBy": "RaumController",
+  "variants": {
+    "0xA302": { "type": "release" }
+  }
+}

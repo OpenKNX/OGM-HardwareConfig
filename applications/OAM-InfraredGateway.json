@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-InfraredGateway",
+  "name": "InfraredGateway",
+  "productName": "Infrarot-Gateway",
+  "vendor": "OpenKNX",
+  "description": "Infrarot-Gateway zur Realisierung von Infrarot-Kommunikation auf KNX Basis.",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "traxanos",
+  "variants": {
+    "0xA400": { "type": "release" }
+  }
+}

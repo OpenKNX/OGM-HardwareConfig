@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-GuideLight",
+  "name": "GuideLight",
+  "productName": "Orientierungslicht",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA609": { "type": "release" }
+  }
+}

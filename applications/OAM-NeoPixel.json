@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-NeoPixel",
+  "name": "NeoPixel",
+  "productName": "OpenKNX NeoPixel",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "GeminiServer",
+  "variants": {
+    "0xAD00": { "type": "release" },
+    "0xAD01": { "type": "dev" }
+  }
+}

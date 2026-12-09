@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/BEM-GardenControl",
+  "name": "BEM-GardenControl",
+  "productName": "GardenControl",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "stable",
+  "maintainer": "Smart-MF",
+  "variants": {
+    "0xA210": { "type": "release" }
+  }
+}

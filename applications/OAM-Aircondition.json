@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-Aircondition",
+  "name": "Aircondition",
+  "productName": "Klimaanlagen KNX Adapter",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE35": { "type": "dev" },
+    "0xAE36": { "type": "release" }
+  }
+}

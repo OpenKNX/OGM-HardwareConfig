@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-HueGateway",
+  "name": "HueGateway",
+  "productName": "Hue Gateway",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "estebanri87",
+  "variants": {
+    "0xAD02": { "type": "release" }
+  }
+}

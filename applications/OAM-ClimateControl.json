@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-ClimateControl",
+  "name": "ClimateControl",
+  "productName": "Klimasteuerung (HVAC)",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE39": { "type": "dev" },
+    "0xAE3A": { "type": "release" }
+  }
+}

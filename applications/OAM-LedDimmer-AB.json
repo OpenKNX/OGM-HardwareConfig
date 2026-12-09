@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-LedDimmer-AB",
+  "name": "LedDimmer-AB",
+  "productName": "LED-Dimmer (AB-SmartHouse)",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA607": { "type": "release" }
+  }
+}

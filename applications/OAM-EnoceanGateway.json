@@ -1,0 +1,16 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
+  "name": "EnoceanGateway",
+  "productName": "KNX-Enocean-Gateway CH30",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "deprecated",
+  "maintainer": "Smart-MF",
+  "supersededBy": "EnoceanGateway_V2",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113" },
+  "variants": {
+    "0xA200": { "type": "release" }
+  }
+}

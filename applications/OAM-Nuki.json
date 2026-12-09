@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-Nuki",
+  "name": "Nuki",
+  "productName": "Nuki",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE37": { "type": "dev" },
+    "0xAE38": { "type": "release" }
+  }
+}

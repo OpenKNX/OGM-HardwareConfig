@@ -1,0 +1,16 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-ShutterController",
+  "name": "ShutterController",
+  "productName": "Jalousiensteuerung",
+  "vendor": "OpenKNX",
+  "category": "universal",
+  "status": "stable",
+  "maintainer": "mgeramb",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088" },
+  "variants": {
+    "0xAE31": { "type": "dev" },
+    "0xAE32": { "type": "release" }
+  }
+}

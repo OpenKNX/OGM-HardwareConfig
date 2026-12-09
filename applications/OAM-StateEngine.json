@@ -1,0 +1,26 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-StateEngine",
+  "name": "StateEngine",
+  "productName": "StateEngineDFA16",
+  "vendor": "OpenKNX",
+  "description": "Abbildung von zustandsabhängigem Verhalten in KNX, konfigurierbar über die ETS.",
+  "category": "universal",
+  "status": "beta",
+  "maintainer": "cornelius-koepp",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/86474753/Zustandsautomaten+StateEngine",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2024474-openknx-stateengine-universelle-zustandsautomaten-in-knx"
+  },
+  "translations": {
+    "en": {
+      "productName": "State engine",
+      "description": "State-dependent behaviour in KNX, configurable via ETS."
+    }
+  },
+  "variants": {
+    "0xAC0D": { "type": "release" },
+    "0xAC0E": { "type": "dev" }
+  }
+}

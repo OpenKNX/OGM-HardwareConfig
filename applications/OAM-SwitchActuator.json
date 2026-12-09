@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-SwitchActuator",
+  "name": "SwitchActuator",
+  "productName": "Schaltaktor",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458766" },
+  "variants": {
+    "0xA602": { "type": "release" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-Homematic",
+  "name": "Homematic",
+  "productName": "Homematic GW",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "cornelius-koepp",
+  "variants": {
+    "0xAC50": { "type": "release" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-Sonos",
+  "name": "Sonos",
+  "productName": "Sonos Steuerung",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE2B": { "type": "dev" },
+    "0xAE2C": { "type": "release" }
+  }
+}

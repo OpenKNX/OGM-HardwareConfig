@@ -1,0 +1,17 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/SOM-UP",
+  "name": "SOM-UP",
+  "productName": "Soundmodul",
+  "vendor": "OpenKNX",
+  "description": "SoundModule zur Realisierung von Audiofunktionen auf KNX Basis.",
+  "category": "actuator",
+  "status": "stable",
+  "maintainer": "traxanos",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131103" },
+  "variants": {
+    "0xA228": { "type": "release" },
+    "0xA229": { "type": "dev" }
+  }
+}

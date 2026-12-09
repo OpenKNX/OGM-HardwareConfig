@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
+  "name": "UP1-Taster",
+  "productName": "UP1 Taster",
+  "vendor": "OpenKNX",
+  "category": "control",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA132": { "type": "release" },
+    "0xA133": { "type": "dev" }
+  }
+}

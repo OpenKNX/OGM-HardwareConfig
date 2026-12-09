@@ -1,0 +1,16 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/GW-REG1-Dali",
+  "name": "GW-REG1-Dali",
+  "productName": "Dali-Gateway",
+  "vendor": "OpenKNX",
+  "description": "Gateway zur Realisierung von DALI-Kommunikation auf KNX Basis.",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "thewhobox",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/66229" },
+  "variants": {
+    "0xA401": { "type": "release" }
+  }
+}

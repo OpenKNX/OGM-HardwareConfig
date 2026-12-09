@@ -1,0 +1,27 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-RaumController",
+  "name": "RaumController",
+  "productName": "RaumController",
+  "vendor": "OpenKNX",
+  "description": "Alle Module, um einen Raum zu automatisieren: Sensorik, Präsenz, Logik, virtuelle Taster, Heizungsregelung.",
+  "category": "universal",
+  "status": "stable",
+  "maintainer": "mumpf",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8192819/RaumController",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2060692-openknx-raumcontroller-release-oder-aus-dem-sensormodul-wird-ein-raumcontroller",
+    "docs": "doc/Applikationsbeschreibung-RaumController.md"
+  },
+  "translations": {
+    "en": {
+      "productName": "Room controller",
+      "description": "All modules to automate a room: sensors, presence, logic, virtual buttons, heating control."
+    }
+  },
+  "variants": {
+    "0xA011": { "type": "dev" },
+    "0xA012": { "type": "release" }
+  }
+}

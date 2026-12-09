@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
+  "name": "REG1-Schaltaktor-4x",
+  "productName": "REG1 Schaltaktor 4x",
+  "vendor": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA13C": { "type": "release" },
+    "0xA13D": { "type": "dev" }
+  }
+}

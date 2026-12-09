@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-SonosNFCPlayer",
+  "name": "SonosNFCPlayer",
+  "productName": "Sonos NFC Player",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE2F": { "type": "dev" },
+    "0xAE30": { "type": "release" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-TouchRound",
+  "name": "TouchRound",
+  "productName": "Rundes Touch-Display",
+  "vendor": "OpenKNX",
+  "category": "control",
+  "status": "stable",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xA604": { "type": "release" }
+  }
+}

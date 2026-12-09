@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-BinaryInput",
+  "name": "BinaryInput",
+  "productName": "Binäreingänge",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA605": { "type": "release" }
+  }
+}

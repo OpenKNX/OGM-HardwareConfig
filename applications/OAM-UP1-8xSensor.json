@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-UP1-8xSensor",
+  "name": "UP1-8xSensor",
+  "productName": "UP1 8xSensor",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "status": "stable",
+  "maintainer": "Ing-Dom",
+  "variants": {
+    "0xA102": { "type": "release" },
+    "0xA103": { "type": "dev" }
+  }
+}

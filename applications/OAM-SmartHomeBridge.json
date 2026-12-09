@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-SmartHomeBridge",
+  "name": "SmartHomeBridge",
+  "productName": "Smart Home Bridge",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "stable",
+  "maintainer": "mgeramb",
+  "variants": {
+    "0xAE29": { "type": "dev" },
+    "0xAE2A": { "type": "release" }
+  }
+}

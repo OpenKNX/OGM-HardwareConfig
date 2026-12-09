@@ -1,0 +1,38 @@
+name: Application-Registry
+
+on:
+  pull_request:
+    paths:
+      - "applications/**"
+      - "devices/schema.json"
+      - "scripts/registry/**"
+      - ".github/workflows/application-registry.yml"
+  push:
+    paths:
+      - "applications/**"
+      - "devices/schema.json"
+      - "scripts/registry/**"
+      - ".github/workflows/application-registry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Applikationsdateien prüfen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten
+        run: pip install jsonschema
+
+      - name: Prüfen (Schema, Eindeutigkeit, Repos und GitHub-Konten)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/registry/check_applications.py

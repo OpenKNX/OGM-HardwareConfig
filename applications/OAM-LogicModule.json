@@ -1,0 +1,23 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-LogicModule",
+  "name": "LogicModule",
+  "productName": "Logikmodul",
+  "vendor": "OpenKNX",
+  "description": "LogicModule zur Realisierung von Logikfunktionen auf KNX Basis.",
+  "category": "universal",
+  "status": "deprecated",
+  "maintainer": "mumpf",
+  "supersededBy": "RaumController",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458756",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1765082-openknx-logikmodul-release"
+  },
+  "variants": {
+    "0xA030": { "type": "release" },
+    "0xA031": { "type": "dev" },
+    "0xA032": { "type": "release" },
+    "0xA033": { "type": "dev" }
+  }
+}

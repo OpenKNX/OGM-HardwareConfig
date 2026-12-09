@@ -1,0 +1,17 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-IP-Router",
+  "name": "IP-Router",
+  "productName": "IP-Router",
+  "vendor": "OpenKNX",
+  "description": "IP-Router zur Realisierung von KNXnet/IP Kommunikation auf KNX Basis.",
+  "category": "network",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357" },
+  "variants": {
+    "0xA11E": { "type": "dev" },
+    "0xA11F": { "type": "release" }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-AccessControl",
+  "name": "AccessControl",
+  "productName": "Zutrittskontrolle",
+  "vendor": "OpenKNX",
+  "category": "control",
+  "status": "beta",
+  "maintainer": "mumpf",
+  "variants": {
+    "0xA600": { "type": "release" },
+    "0xA601": { "type": "dev" }
+  }
+}

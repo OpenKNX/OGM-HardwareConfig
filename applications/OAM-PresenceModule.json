@@ -1,0 +1,19 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-PresenceModule",
+  "name": "PresenceModule",
+  "productName": "Präsenzmelder",
+  "vendor": "OpenKNX",
+  "category": "sensor",
+  "status": "deprecated",
+  "maintainer": "mumpf",
+  "supersededBy": "RaumController",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
+  "variants": {
+    "0xA000": { "type": "release" },
+    "0xA001": { "type": "dev" },
+    "0xA002": { "type": "release" },
+    "0xA003": { "type": "release" }
+  }
+}

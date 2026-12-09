@@ -1,0 +1,14 @@
+{
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v0.1.0",
+  "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway_V2",
+  "name": "EnoceanGateway_V2",
+  "productName": "Enocean-Gateway 2.0",
+  "vendor": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "Smart-MF",
+  "variants": {
+    "0xA201": { "type": "dev" }
+  }
+}
