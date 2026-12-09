@@ -21,7 +21,7 @@ danach das Bild dort per PR einreichen.
 
 | Feld | Pflicht | Werte |
 | --- | --- | --- |
-| `id` | ja | `DEVICE_ID`, gleich dem Dateinamen |
+| `id` | ja | `DEVICE_ID`, gleich dem Dateinamen; `A-Z a-z 0-9 -`, ohne `_` (Trenner im Binary-Namen, siehe `applications/README.md`) |
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
 | `nr` | ja | Gerätenummer, genau die `DEVICE_NR` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
 | `vendor` | ja | `OpenKNX` |

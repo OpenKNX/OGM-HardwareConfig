@@ -61,9 +61,12 @@
       ],
       "properties": {
         "name": {
-          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation; das GitHub-Repo heißt im Regelfall OAM-<name>.",
+          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation; das GitHub-Repo heißt im Regelfall OAM-<name>. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]); einziger Altfall EnoceanGateway_V2.",
           "type": "string",
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$",
+          "anyOf": [
+            { "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*$" },
+            { "const": "EnoceanGateway_V2" }
+          ],
           "not": {
             "pattern": "^OAM-"
           }

@@ -39,7 +39,7 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 | --- | --- | --- |
 | `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v0.x.y` |
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>`; letzter Teil = Dateiname |
-| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation; das Repo heißt im Regelfall `OAM-<name>` |
+| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
 | `vendor` | ja | Anbieter, Werteliste in `devices/schema.json` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
@@ -61,6 +61,11 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 - **Varianten:** eine AppId mit eigener Haupt-XML, unterschieden über `BuildSuffix` in `op:ETS` bei gleichem
   `ProductName`. `type` ist `dev` genau dann, wenn `BuildSuffix` auf `-Dev` endet. Beta ist keine Variante, sondern
   eine Version, deren `ApplicationName` in `op:ETS` auf `-Beta` endet.
+- **Binary-Namen:** Firmware-Builds im Release heißen `<name>_<deviceId>[_<info>]` (Argument `firmwareName` von
+  `Build-Step.ps1`, ohne `firmware-` und ohne eigenes `productName`), z. B. `Meter_REG1-Base`. `<info>` nur aus
+  `A-Z a-z 0-9 -`: bei der Variante Release ein optionaler Zusatz für mehrere Builds für dasselbe Gerät
+  (`Meter_REG1-LAN-SEN-Multi_WIFI`), bei jeder anderen Variante Pflicht und mit deren Namen am Ende
+  (`Meter_REG1-Base_Dev`, `Meter_REG1-Base_BlueLEDS-Dev`). Der Release-Build meldet andere Namen als Hinweis.
 - **Nachfolger:** Übernimmt eine Applikation die AppIds einer anderen (damit die ETS ein Update anbietet), trägt die
   alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen.
 - **Mehrere Applikationen in einem Repo:** statt der Applikationsfelder auf oberster Ebene eine Liste `applications`

@@ -8,9 +8,9 @@
   "required": ["id", "name", "nr", "vendor", "maintainer", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
   "properties": {
     "id": {
-      "description": "DEVICE_ID aus dem Header, zugleich Dateiname ohne .json.",
+      "description": "DEVICE_ID aus dem Header, zugleich Dateiname ohne .json. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]).",
       "type": "string",
-      "pattern": "^[A-Za-z0-9_-]+$"
+      "pattern": "^[A-Za-z0-9-]+$"
     },
     "name": {
       "description": "Gleich DEVICE_NAME im Header (CI prüft).",
