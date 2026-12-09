@@ -7,7 +7,7 @@
   "vendor": "OpenKNX",
   "category": "actuator",
   "status": "beta",
-  "maintainer": "Ing-Dom",
+  "maintainer": "OpenKNXTestuser",
   "variants": {
     "0xA609": { "type": "release" }
   }

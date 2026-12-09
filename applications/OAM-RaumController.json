@@ -14,12 +14,6 @@
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2060692-openknx-raumcontroller-release-oder-aus-dem-sensormodul-wird-ein-raumcontroller",
     "docs": "doc/Applikationsbeschreibung-RaumController.md"
   },
-  "translations": {
-    "en": {
-      "productName": "Room controller",
-      "description": "All modules to automate a room: sensors, presence, logic, virtual buttons, heating control."
-    }
-  },
   "variants": {
     "0xA011": { "type": "dev" },
     "0xA012": { "type": "release" }

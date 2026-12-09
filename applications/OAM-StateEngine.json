@@ -13,12 +13,6 @@
     "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/86474753/Zustandsautomaten+StateEngine",
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2024474-openknx-stateengine-universelle-zustandsautomaten-in-knx"
   },
-  "translations": {
-    "en": {
-      "productName": "State engine",
-      "description": "State-dependent behaviour in KNX, configurable via ETS."
-    }
-  },
   "variants": {
     "0xAC0D": { "type": "release" },
     "0xAC0E": { "type": "dev" }

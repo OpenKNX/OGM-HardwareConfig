@@ -7,7 +7,7 @@
   "vendor": "OpenKNX",
   "category": "actuator",
   "status": "beta",
-  "maintainer": "Ing-Dom",
+  "maintainer": "OpenKNXTestuser",
   "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458766" },
   "variants": {
     "0xA602": { "type": "release" }
