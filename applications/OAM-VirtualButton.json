@@ -8,7 +8,6 @@
   "category": "universal",
   "status": "deprecated",
   "maintainer": "traxanos",
-  "supersededBy": "RaumController",
   "variants": {
     "0xA302": { "type": "release" }
   }

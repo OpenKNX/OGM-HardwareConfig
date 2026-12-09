@@ -67,7 +67,8 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
   (`Meter_REG1-LAN-SEN-Multi_WIFI`), bei jeder anderen Variante Pflicht und mit deren Namen am Ende
   (`Meter_REG1-Base_Dev`, `Meter_REG1-Base_BlueLEDS-Dev`). Der Release-Build meldet andere Namen als Hinweis.
 - **Nachfolger:** Übernimmt eine Applikation die AppIds einer anderen (damit die ETS ein Update anbietet), trägt die
-  alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen.
+  alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen. Ohne übernommene AppId
+  gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
 - **Mehrere Applikationen in einem Repo:** statt der Applikationsfelder auf oberster Ebene eine Liste `applications`
   unter Kopf und `repo`; jeder Eintrag hat dieselben Felder außer `repo`.
 - **Basismodus** (`"catalog": "basic"`): für Applikationen, die sich nicht an diese Regeln halten. Erlaubt sind nur
@@ -86,7 +87,7 @@ Bei jedem Pull Request prüft `.github/workflows/application-registry.yml` mit
 5. Jeder `name` kommt nur einmal vor, über alle Dateien.
 6. Jede AppId steht nur in einer Applikation, außer zwischen einer Applikation und der in ihrem `supersededBy`
    genannten. Einträge im Basismodus zählen nicht mit.
-7. `supersededBy` nennt eine Applikation, die hier steht und nicht im Basismodus ist.
+7. `supersededBy` nennt eine Applikation, die hier steht, nicht im Basismodus ist und eine AppId der Applikation übernimmt.
 
 Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korrigiert im selben PR.
 

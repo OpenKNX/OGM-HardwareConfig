@@ -8,7 +8,6 @@
   "category": "gateway",
   "status": "deprecated",
   "maintainer": "Smart-MF",
-  "supersededBy": "EnoceanGateway_V2",
   "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/131113" },
   "variants": {
     "0xA200": { "type": "release" }

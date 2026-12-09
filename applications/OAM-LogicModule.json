@@ -9,7 +9,6 @@
   "category": "universal",
   "status": "deprecated",
   "maintainer": "mumpf",
-  "supersededBy": "RaumController",
   "links": {
     "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/458756",
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1765082-openknx-logikmodul-release"

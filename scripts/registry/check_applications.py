@@ -8,7 +8,7 @@ Fehler (Exit-Code 1):
   5. Ein name kommt in mehr als einer Applikation vor.
   6. Eine AppId steht in mehr als einer Applikation, außer zwischen einer Applikation und der in ihrem supersededBy
      genannten. Einträge im Basismodus (catalog: basic) zählen nicht mit.
-  7. supersededBy nennt keine Applikation mit vollem Eintrag.
+  7. supersededBy nennt keine Applikation mit vollem Eintrag, oder diese hat keine AppId der Applikation.
   3 und 4 fragen die GitHub-API ab (mit GITHUB_TOKEN, falls gesetzt); ist sie nicht erreichbar, ist das in der CI ein
   Fehler, lokal nur ein Hinweis. --offline überspringt beide.
 
@@ -157,13 +157,17 @@ def main():
             by_name[app["name"]] = (path, app)
 
     full = [(path, app) for path, app, _ in apps if app.get("catalog") != "basic"]
-    full_names = {app["name"] for _, app in full}
+    full_by_name = {app["name"]: app for _, app in full}
 
-    # 7. supersededBy
+    # 7. supersededBy: Nachfolger mit vollem Eintrag, der eine AppId übernimmt
     for path, app in full:
         target = app.get("supersededBy")
-        if target is not None and target not in full_names and target not in invalid:
+        if target is None or target in invalid:
+            continue
+        if target not in full_by_name:
             error(path, f"supersededBy \"{target}\": keine Applikation mit vollem Eintrag")
+        elif not set(app["variants"]) & set(full_by_name[target]["variants"]):
+            error(path, f"supersededBy \"{target}\": {target} übernimmt keine AppId von {app['name']}")
 
     # 6. AppId eindeutig, 8. interne IDs
     owners = {}

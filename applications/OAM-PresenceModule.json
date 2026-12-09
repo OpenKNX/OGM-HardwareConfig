@@ -8,7 +8,6 @@
   "category": "sensor",
   "status": "deprecated",
   "maintainer": "mumpf",
-  "supersededBy": "RaumController",
   "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
   "variants": {
     "0xA000": { "type": "release" },
