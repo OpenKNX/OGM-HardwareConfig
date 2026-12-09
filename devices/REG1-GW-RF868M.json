@@ -1,4 +1,7 @@
 {
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v0.1.0",
   "id": "REG1-GW-RF868M",
   "name": "OpenKNX REG1 868MHz-Gateway",
   "nr": "0x0409",

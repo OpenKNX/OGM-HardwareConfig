@@ -1,4 +1,7 @@
 {
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v0.1.0",
   "id": "UP1-GW-UART",
   "name": "OpenKNX UP1 UART Gateway",
   "nr": "0x0360",

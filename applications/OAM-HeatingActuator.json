@@ -1,4 +1,5 @@
 {
+  "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
   "OpenKnxFormatVersion": "v0.1.0",
   "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",

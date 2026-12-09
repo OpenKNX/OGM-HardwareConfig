@@ -1,4 +1,7 @@
 {
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v0.1.0",
   "id": "REG1-Base",
   "name": "OpenKNX REG1 Basismodul",
   "nr": "0x0400",

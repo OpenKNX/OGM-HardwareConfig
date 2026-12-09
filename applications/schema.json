@@ -5,11 +5,16 @@
   "description": "Eine Datei je Applikations-Repo. Einfache Form: eine Applikation, ihre Felder auf oberster Ebene. Mehrere Applikationen in einem Repo: stattdessen Liste applications. Basismodus (catalog: basic): nur Grunddaten, keine Varianten. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = letzter Teil von repo, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, name eindeutig über alle Dateien, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common. Neue Werte für vendor kommen per PR in devices/schema.json.",
   "type": "object",
   "required": [
+    "$schema",
     "OpenKnxContentType",
     "OpenKnxFormatVersion",
     "repo"
   ],
   "properties": {
+    "$schema": {
+      "description": "Verweis auf das Schema neben der Datei, für die Prüfung im Editor.",
+      "const": "./schema.json"
+    },
     "OpenKnxContentType": {
       "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
       "const": "OpenKNX/Application"

@@ -5,8 +5,21 @@
   "description": "Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_devices.py: Dateiname = id, ein Makro in den Headern ergibt diese DEVICE_ID, name = DEVICE_NAME, nr = DEVICE_NR und eindeutig, maintainer ist ein vorhandenes GitHub-Konto. Bilder liegen im Repo OpenKNX/OpenKNX.github.io unter data/devices/img/<DEVICE_ID>.jpg und stehen nicht in der Datei. Neue Werte für vendor oder platform kommen per PR in dieses Schema.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "nr", "vendor", "maintainer", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
+  "required": ["$schema", "OpenKnxContentType", "OpenKnxFormatVersion", "id", "name", "nr", "vendor", "maintainer", "category", "formFactor", "mcu", "network", "power", "status", "availability"],
   "properties": {
+    "$schema": {
+      "description": "Verweis auf das Schema neben der Datei, für die Prüfung im Editor.",
+      "const": "./schema.json"
+    },
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Device"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
     "id": {
       "description": "DEVICE_ID aus dem Header, zugleich Dateiname ohne .json. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]).",
       "type": "string",

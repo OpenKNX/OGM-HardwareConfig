@@ -1,4 +1,7 @@
 {
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v0.1.0",
   "id": "UP1-TAS-4x",
   "name": "OpenKNX UP1 Taster",
   "nr": "0x0350",

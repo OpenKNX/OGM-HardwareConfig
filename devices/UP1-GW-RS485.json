@@ -1,4 +1,7 @@
 {
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v0.1.0",
   "id": "UP1-GW-RS485",
   "name": "OpenKNX UP1 RS485 Gateway",
   "nr": "0x0340",

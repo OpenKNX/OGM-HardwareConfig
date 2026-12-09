@@ -17,6 +17,7 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 
 ```json
 {
+  "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
   "OpenKnxFormatVersion": "v0.1.0",
   "repo": "https://github.com/OpenKNX/OAM-Meter",
@@ -37,6 +38,7 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 
 | Feld | Pflicht | Werte |
 | --- | --- | --- |
+| `$schema` | ja | `./schema.json` (Prüfung im Editor) |
 | `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v0.x.y` |
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>`; letzter Teil = Dateiname |
 | `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
