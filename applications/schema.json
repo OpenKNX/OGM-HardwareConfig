@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/applications/schema.json",
-  "title": "OpenKNX Applikationsliste: applications/<repo>.json",
-  "description": "Eine Datei je Applikations-Repo. Einfache Form: eine Applikation, ihre Felder auf oberster Ebene. Mehrere Applikationen in einem Repo: stattdessen Liste applications. Basismodus (catalog: basic): nur Grunddaten, keine Varianten. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = letzter Teil von repo, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, name eindeutig über alle Dateien, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common. Neue Werte für vendor kommen per PR in devices/schema.json.",
+  "title": "OpenKNX Applikationsliste: applications/<name>.json",
+  "description": "Eine Datei je Applikation; mehrere Applikationen eines Repos haben je eine Datei mit demselben repo. Basismodus (catalog: basic): nur Grunddaten, keine Varianten. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = name + .json, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, kein name nur in Groß-/Kleinschreibung verschieden, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common. Neue Werte für vendor kommen per PR in devices/schema.json.",
   "type": "object",
   "required": [
     "$schema",
@@ -25,35 +25,12 @@
       "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
     },
     "repo": {
-      "description": "Volle URL des GitHub-Repos; der letzte Teil ist der Dateiname ohne .json.",
+      "description": "Volle URL des GitHub-Repos; mehrere Applikationen eines Repos haben dasselbe repo.",
       "type": "string",
       "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]+$"
-    },
-    "applications": {
-      "description": "Nur bei mehreren Applikationen in einem Repo, statt der Applikationsfelder auf oberster Ebene.",
-      "type": "array",
-      "minItems": 2,
-      "items": {
-        "$ref": "#/$defs/application",
-        "unevaluatedProperties": false
-      }
     }
   },
-  "oneOf": [
-    {
-      "$ref": "#/$defs/application",
-      "not": {
-        "required": [
-          "applications"
-        ]
-      }
-    },
-    {
-      "required": [
-        "applications"
-      ]
-    }
-  ],
+  "$ref": "#/$defs/application",
   "unevaluatedProperties": false,
   "$defs": {
     "application": {
@@ -66,7 +43,7 @@
       ],
       "properties": {
         "name": {
-          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation; das GitHub-Repo heißt im Regelfall OAM-<name>. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]); einziger Altfall EnoceanGateway_V2.",
+          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname ohne .json; das GitHub-Repo heißt im Regelfall OAM-<name>. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]); einziger Altfall EnoceanGateway_V2.",
           "type": "string",
           "anyOf": [
             { "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*$" },

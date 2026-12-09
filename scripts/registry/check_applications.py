@@ -2,10 +2,10 @@
 
 Fehler (Exit-Code 1):
   1. Datei ist kein gültiges JSON oder verletzt applications/schema.json.
-  2. Dateiname ist nicht gleich dem letzten Teil von repo.
+  2. Dateiname ist nicht gleich name + .json.
   3. Das Repo gibt es nicht, es ist nicht öffentlich oder heißt anders (umbenannt).
   4. Das GitHub-Konto maintainer gibt es nicht, oder die Schreibweise weicht vom Konto ab.
-  5. Ein name kommt in mehr als einer Applikation vor.
+  5. Zwei name unterscheiden sich nur in Groß-/Kleinschreibung (gleiche name schließt schon 2 aus).
   6. Eine AppId steht in mehr als einer Applikation, außer zwischen einer Applikation und der in ihrem supersededBy
      genannten. Einträge im Basismodus (catalog: basic) zählen nicht mit.
   7. supersededBy nennt keine Applikation mit vollem Eintrag, oder diese hat keine AppId der Applikation.
@@ -95,27 +95,17 @@ def main():
         except (OSError, ValueError) as e:
             error(path, f"kein gültiges JSON: {e}")
             continue
-        problems = list(validator.iter_errors(data))
-        messages = []
+        problems = sorted(validator.iter_errors(data), key=lambda e: [str(p) for p in e.absolute_path])
         for e in problems:
-            if e.validator == "oneOf" and isinstance(data, dict):
-                # einfache Form (Zweig 0) oder Liste applications (Zweig 1): die Fehler des passenden Zweigs nennen
-                branch = 1 if "applications" in data else 0
-                messages += [c for c in e.context if c.schema_path[0] == branch]
-            elif not (e.validator == "unevaluatedProperties" and not e.absolute_path
-                      and any(p.validator == "oneOf" for p in problems)):
-                messages.append(e)
-        for e in sorted(messages, key=lambda e: [str(p) for p in e.absolute_path]):
             where = "/".join(str(p) for p in e.absolute_path) or "(Wurzel)"
             error(path, f"Schema: {where}: {e.message}")
         if problems:
             if isinstance(data, dict):
-                invalid.update(a.get("name") for a in data.get("applications", [data]) if isinstance(a, dict))
+                invalid.add(data.get("name"))
             continue
-        if data["repo"].rsplit("/", 1)[1] != f[:-5]:
-            error(path, f"Dateiname passt nicht zu repo \"{data['repo']}\"")
-        for app in data.get("applications", [data]):
-            apps.append((path, app, data["repo"]))
+        if f != data["name"] + ".json":
+            error(path, f"Dateiname passt nicht zu name \"{data['name']}\" (erwartet {data['name']}.json)")
+        apps.append((path, data, data["repo"]))
 
     # 3. und 4. über die GitHub-API
     if not args.offline:
@@ -148,13 +138,14 @@ def main():
             elif login != name:
                 error(path, f"maintainer \"{name}\": das GitHub-Konto schreibt sich \"{login}\"")
 
-    # 5. name eindeutig
+    # 5. name eindeutig ohne Groß-/Kleinschreibung
     by_name = {}
     for path, app, _ in apps:
-        if app["name"] in by_name:
-            error(path, f"name \"{app['name']}\" steht auch in {by_name[app['name']][0]}")
+        key = app["name"].lower()
+        if key in by_name:
+            error(path, f"name \"{app['name']}\" unterscheidet sich von {by_name[key]} nur in Groß-/Kleinschreibung")
         else:
-            by_name[app["name"]] = (path, app)
+            by_name[key] = path
 
     full = [(path, app) for path, app, _ in apps if app.get("catalog") != "basic"]
     full_by_name = {app["name"]: app for _, app in full}
@@ -182,7 +173,7 @@ def main():
                 if app.get("supersededBy") != other["name"] and other.get("supersededBy") != app["name"]:
                     error(path, f"{app['name']}: AppId {appid} steht auch bei {other['name']} ({other_path})")
 
-    print(f"{len(files)} Applikationsdateien geprüft ({len(apps)} Applikationen), {len(errors)} Fehler, "
+    print(f"{len(files)} Applikationsdateien geprüft, {len(errors)} Fehler, "
           f"{len(warnings)} Warnung{'' if len(warnings) == 1 else 'en'}")
     return 1 if errors else 0
 

@@ -1,8 +1,8 @@
 # Applikationsliste
 
-Verbindliche Liste der OpenKNX-Applikationen, eine Datei je Applikations-Repo. Sie ist die Quelle für Namen,
-Stammdaten und Varianten (AppIds) und zugleich die Liste der Repos, deren Releases in den Katalog auf
-catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
+Verbindliche Liste der OpenKNX-Applikationen, eine Datei je Applikation. Sie ist die Quelle für Namen,
+Stammdaten und Varianten (AppIds); ihre Repos sind zugleich die Repos, deren Releases in den Katalog auf
+catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht.
 
 - Der Aggregator im Repo [OpenKNX/OpenKNX.github.io](https://github.com/OpenKNX/OpenKNX.github.io) nimmt die
   Stammdaten aus diesen Dateien; Änderungen wirken mit seinem nächsten Lauf, ohne neues Release.
@@ -11,7 +11,7 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 
 ## Aufbau
 
-- `applications/<repo>.json`: eine Datei je Repo, Dateiname = Name des GitHub-Repos, flach.
+- `applications/<name>.json`: eine Datei je Applikation, Dateiname = `name`, flach.
 - `applications/schema.json`: JSON-Schema; die Werte für `vendor` stehen in `devices/schema.json` und gelten für
   Geräte und Applikationen.
 
@@ -40,8 +40,8 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 | --- | --- | --- |
 | `$schema` | ja | `./schema.json` (Prüfung im Editor) |
 | `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v0.x.y` |
-| `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>`; letzter Teil = Dateiname |
-| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
+| `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
+| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
 | `vendor` | ja | Anbieter, Werteliste in `devices/schema.json` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
@@ -71,8 +71,7 @@ catalog.openknx.de kommen. Ein Repo ohne Datei hier erscheint dort nicht.
 - **Nachfolger:** Übernimmt eine Applikation die AppIds einer anderen (damit die ETS ein Update anbietet), trägt die
   alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen. Ohne übernommene AppId
   gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
-- **Mehrere Applikationen in einem Repo:** statt der Applikationsfelder auf oberster Ebene eine Liste `applications`
-  unter Kopf und `repo`; jeder Eintrag hat dieselben Felder außer `repo`.
+- **Mehrere Applikationen in einem Repo:** je Applikation eine eigene Datei mit demselben `repo`.
 - **Basismodus** (`"catalog": "basic"`): für Applikationen, die sich nicht an diese Regeln halten. Erlaubt sind nur
   `repo`, `name`, `productName`, `vendor`, `maintainer`, `catalog`, `description`, `links`, `translations`. Der Katalog
   zeigt die Applikation mit Link zum Repo, ohne Varianten und Releases.
@@ -83,10 +82,10 @@ Bei jedem Pull Request prüft `.github/workflows/application-registry.yml` mit
 `scripts/registry/check_applications.py`:
 
 1. Die Datei ist gültig nach `applications/schema.json`.
-2. Der Dateiname ist gleich dem letzten Teil von `repo`.
+2. Der Dateiname ist gleich `name` + `.json`.
 3. Das Repo existiert, ist öffentlich und heißt genau so (GitHub-API).
 4. Das GitHub-Konto `maintainer` existiert und schreibt sich genau so.
-5. Jeder `name` kommt nur einmal vor, über alle Dateien.
+5. Keine zwei `name` unterscheiden sich nur in Groß-/Kleinschreibung.
 6. Jede AppId steht nur in einer Applikation, außer zwischen einer Applikation und der in ihrem `supersededBy`
    genannten. Einträge im Basismodus zählen nicht mit.
 7. `supersededBy` nennt eine Applikation, die hier steht, nicht im Basismodus ist und eine AppId der Applikation übernimmt.
