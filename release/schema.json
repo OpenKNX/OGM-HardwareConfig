@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/release/schema.json",
+  "title": "OpenKNX Release: data/openknx-release.json im Release-Zip",
+  "description": "Erzeugt vom Release-Build in OGM-Common (Build-ReleaseJson.ps1), nicht von Hand. Der Build prüft nicht gegen dieses Schema; der Aggregator in OpenKNX.github.io prüft jede eingelesene Datei und lässt ungültige Zips mit Hinweis aus.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["OpenKnxContentType", "OpenKnxFormatVersion", "type", "version", "built", "binaries"],
+  "properties": {
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Release"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs.",
+      "type": "string",
+      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+    },
+    "appId": {
+      "description": "AppId der Variante: MAIN_OpenKnxId << 8 | MAIN_ApplicationNumber aus include/knxprod.h, vierstellig hex. Fehlt, wenn die Defines fehlen.",
+      "$ref": "#/$defs/appId"
+    },
+    "type": {
+      "description": "Typ der Variante aus der Applikationsliste, ohne Eintrag aus BuildSuffix.",
+      "enum": ["release", "dev"]
+    },
+    "buildSuffixText": {
+      "description": "BuildSuffixText aus op:ETS, angezeigt hinter productName. Fehlt ohne Zusatz.",
+      "type": "string",
+      "minLength": 1
+    },
+    "translations": {
+      "description": "Vorgesehen: Übersetzungen des BuildSuffixText je Sprache (ISO 639-1, nicht de).",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z]{2}$", "not": { "const": "de" } },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["buildSuffixText"],
+        "properties": { "buildSuffixText": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "beta": {
+      "description": "ApplicationName in op:ETS endet auf -Beta. Fehlt, wenn die ETS-XML nicht lesbar ist.",
+      "type": "boolean"
+    },
+    "version": {
+      "description": "Version des Release.",
+      "type": "string",
+      "minLength": 1
+    },
+    "built": {
+      "description": "Zeitpunkt des Build, UTC.",
+      "$ref": "#/$defs/timestamp"
+    },
+    "application": {
+      "description": "Momentaufnahme des Applikationseintrags aus applications/ beim Build, mit repo, ohne Kopf und ohne variants. Hier nur grob geprüft; maßgeblich ist applications/schema.json beim Build.",
+      "type": "object",
+      "required": ["repo", "name"],
+      "properties": {
+        "repo": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+$" },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "productName": {
+      "description": "ProductName aus op:ETS, nur ohne Eintrag in der Applikationsliste.",
+      "type": "string",
+      "minLength": 1
+    },
+    "binaries": {
+      "description": "Ein Eintrag je Firmware-Build; leer bei einem Release nur mit ETS-Applikation.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "processor", "upload", "firmware"],
+        "properties": {
+          "name": {
+            "description": "Schlüssel des Binarys über die Versionen; Konvention <name>_<deviceId>[_<info>].",
+            "type": "string",
+            "minLength": 1
+          },
+          "deviceId": { "description": "DEVICE_ID aus dem Header.", "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "deviceName": { "description": "DEVICE_NAME aus dem Header.", "type": "string", "minLength": 1 },
+          "deviceNr": { "description": "DEVICE_NR aus dem Header, vierstellig hex.", "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
+          "processor": { "description": "z. B. RP2040, ESP32.", "type": "string", "minLength": 1 },
+          "featureSet": { "description": "z. B. rp2040-tp, esp32-tpip.", "type": "string", "minLength": 1 },
+          "upload": {
+            "description": "Wege zum Flashen: usb, dazu ota bei IP, knx bei TP.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "enum": ["usb", "ota", "knx"] }
+          },
+          "firmware": { "description": "Pfad der Firmware im Zip.", "type": "string", "minLength": 1 },
+          "ota": { "description": "Pfad der OTA-Firmware im Zip, nur bei IP.", "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "appId": { "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
+    "timestamp": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+  }
+}
