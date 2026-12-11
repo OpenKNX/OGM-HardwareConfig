@@ -629,12 +629,17 @@
     // ============================================================================
     // Shelly 2PM Gen4 - 2 relays or 1 cover, 2 inputs, ADE7953
     // ============================================================================
-    //   GPIO0  - LED (inverted)        GPIO6  - I2C SDA          GPIO11 - Relay O1
-    //   GPIO3  - Switch input SW2      GPIO7  - I2C SCL          GPIO12 - Button
-    //   GPIO4  - NTC (ADC)             GPIO10 - Relay O2
-    //   GPIO5  - Switch input SW1
-    // Source: community notes (no ESPHome device page), NOT CONFIRMED: check every pin before use. The ADE7953 IRQ pin,
-    // the channel assignment (A/B to O1/O2) and the NTC values are unknown, taken like the 2PM Gen3.
+    //   GPIO0  - LED (inverted)        GPIO6  - I2C SDA          GPIO11 - Switch input SW1
+    //   GPIO3  - Relay O2              GPIO7  - I2C SCL          GPIO12 - Button
+    //   GPIO4  - NTC (ADC)             GPIO10 - Switch input SW2 GPIO19 - ADE7953 IRQ
+    //   GPIO5  - Relay O1
+    // Sources (checked 2026-12-11): ESPHome device page shelly-plus-2pm-gen-4 (YAML) and Tasmota template
+    // shelly_2PM_gen4 agree on relays GPIO5/GPIO3, inputs GPIO11/GPIO10, I2C GPIO6/GPIO7 and the NTC on GPIO4
+    // (10k/10k/B 3350). The pin table of the ESPHome page swaps relays and inputs and names GPIO33 as IRQ (the C6 has no
+    // GPIO33): its YAML is taken (IRQ GPIO19, current A = O1, current B = O2).
+    // Not resolved, the two sources disagree: ESPHome has the LED on GPIO0 and the button on GPIO12; Tasmota has the LED on
+    // GPIO2, GPIO12 unused and the ADE7953 reset on GPIO0 (and GPIO29). Taken from ESPHome, check on a device (if GPIO0 is
+    // the reset, the prog LED holds the ADE7953 in reset while it is on).
     // Shelly keeps the partition table at 0x10000 (OpenKNX-Firmware-Loader group gen4a).
     // ============================================================================
     #define DEVICE_HW_ID 0x2522
@@ -647,9 +652,9 @@
     #define HW_INFO_URL "https://www.shelly.com"
 
     #define HW_RELAY_COUNT 2
-    #define HW_RELAY_1_GPIO 11
+    #define HW_RELAY_1_GPIO 5
     #define HW_RELAY_1_LABEL "O1"
-    #define HW_RELAY_2_GPIO 10
+    #define HW_RELAY_2_GPIO 3
     #define HW_RELAY_2_LABEL "O2"
     #define OPENKNX_SWA_CHANNEL_COUNT HW_RELAY_COUNT
     #define OPENKNX_SWA_SET_PINS HW_RELAY_1_GPIO, HW_RELAY_2_GPIO
@@ -657,7 +662,7 @@
     #define OPENKNX_SWA_MONOSTABLE // one pin per relay, active while the relay is on
 
     #define OPENKNX_BI_GPIO_COUNT 2
-    #define OPENKNX_BI_GPIO_PINS 5, 3 // SW1, SW2
+    #define OPENKNX_BI_GPIO_PINS 11, 10 // SW1, SW2
     #define OPENKNX_BI_ONLEVEL HIGH
 
     #define HW_POWER_METER
@@ -666,11 +671,12 @@
     #define HW_POWER_FACTOR    // ADE7953: power factor
     #define OPENKNX_PWR_ADE7953_SDA_PIN 6
     #define OPENKNX_PWR_ADE7953_SCL_PIN 7
-    #define OPENKNX_PWR_ADE7953_CHANNELS 0, 1 // assumed like the 2PM Gen3
+    #define OPENKNX_PWR_ADE7953_IRQ_PIN 19
+    #define OPENKNX_PWR_ADE7953_CHANNELS 0, 1 // current A = O1, current B = O2 (ESPHome YAML)
 
     #define HW_TEMP_SENSOR
     #define OPENKNX_SWA_NTC_PIN 4
-    // assumed: 10k series resistor, NTC 10k at 25 °C, B 3350
+    // 10k series resistor, NTC 10k at 25 °C, B 3350 (ESPHome YAML; Tasmota AdcParam1 2,10000,10000,3350)
     #define OPENKNX_SWA_NTC_SERIES_RESISTOR 10000.0f
     #define OPENKNX_SWA_NTC_NOMINAL_RESISTANCE 10000.0f
     #define OPENKNX_SWA_NTC_NOMINAL_TEMP 25.0f
