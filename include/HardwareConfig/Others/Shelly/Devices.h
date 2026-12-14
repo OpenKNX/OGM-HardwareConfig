@@ -122,6 +122,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 16000 // mA, highest current of the relay (datasheet 16 A), overload protection of the switch actuator
     #define OPENKNX_PWR_BL0937_CF_PINS 5   // active power, pulse output
     #define OPENKNX_PWR_BL0937_CF1_PINS 18 // current/voltage, pulse output
     #define OPENKNX_PWR_BL0937_SEL_PINS 23 // low = current, high = voltage
@@ -176,6 +177,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 10000 // mA, highest current of the relay (datasheet 10 A per channel), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // ADE7953: line frequency
     #define HW_POWER_FACTOR    // ADE7953: power factor
     #define OPENKNX_PWR_ADE7953_SDA_PIN 33
@@ -229,6 +231,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 10000 // mA, highest current of the relay (datasheet 10 A per channel), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // ADE7953: line frequency
     #define HW_POWER_FACTOR    // ADE7953: power factor
     #define OPENKNX_PWR_ADE7953_SDA_PIN 26
@@ -315,6 +318,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 12000 // mA, highest current of the relay (datasheet 12 A), overload protection of the switch actuator
     #define OPENKNX_PWR_BL0937_CF_PINS 10  // active power, pulse output
     #define OPENKNX_PWR_BL0937_CF1_PINS 22 // current/voltage, pulse output
     #define OPENKNX_PWR_BL0937_SEL_PINS 19 // low = current, high = voltage
@@ -385,6 +389,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 10000 // mA, highest current of the relay (datasheet 10 A per channel), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // ADE7953: line frequency
     #define HW_POWER_FACTOR    // ADE7953: power factor
     #define OPENKNX_PWR_ADE7953_SDA_PIN 6
@@ -440,6 +445,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 12000 // mA, highest current of the relay (datasheet 12 A), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // BL0942: line frequency
     #define OPENKNX_PWR_BL0942_UART_RX_PIN 6 // ESP RX
     #define OPENKNX_PWR_BL0942_UART_TX_PIN 7 // ESP TX
@@ -501,6 +507,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 8000 // mA, highest current of the relay (datasheet 8 A), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // BL0942: line frequency
     #define OPENKNX_PWR_BL0942_UART_RX_PIN 7 // ESP RX (pull-up)
     #define OPENKNX_PWR_BL0942_UART_TX_PIN 6 // ESP TX
@@ -586,6 +593,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 16000 // mA, highest current of the relay (datasheet 16 A), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // BL0942: line frequency
     #define OPENKNX_PWR_BL0942_UART_RX_PIN 7 // ESP RX (pull-up)
     #define OPENKNX_PWR_BL0942_UART_TX_PIN 6 // ESP TX
@@ -797,6 +805,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 1 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 16000 // mA, highest current of the relay (datasheet 16 A), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // BL0942: line frequency
     #define OPENKNX_PWR_BL0942_UART_RX_PIN 7 // ESP RX (pull-up)
     #define OPENKNX_PWR_BL0942_UART_TX_PIN 6 // ESP TX
@@ -859,6 +868,7 @@
 
     #define HW_POWER_METER
     #define OPENKNX_PWR_CHANNEL_COUNT 2 // measuring channels (OFM-PowerSensor), measuring channel n belongs to relay n
+    #define OPENKNX_SWA_OVERLOAD_CURRENT 10000 // mA, highest current of the relay (datasheet 10 A per channel), overload protection of the switch actuator
     #define HW_POWER_FREQUENCY // ADE7953: line frequency
     #define HW_POWER_FACTOR    // ADE7953: power factor
     #define OPENKNX_PWR_ADE7953_SDA_PIN 6
