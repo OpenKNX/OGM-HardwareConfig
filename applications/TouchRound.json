@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v0.1.0",
+  "OpenKnxFormatVersion": "v1",
   "repo": "https://github.com/OpenKNX/OAM-TouchRound",
   "name": "TouchRound",
   "productName": "Rundes Touch-Display",

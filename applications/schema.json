@@ -20,9 +20,9 @@
       "const": "OpenKNX/Application"
     },
     "OpenKnxFormatVersion": {
-      "description": "Formatversion, Kopf aller OpenKNX-JSONs.",
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs: v und eine ganze Zahl ab 1, steigt bei jeder Formatänderung.",
       "type": "string",
-      "pattern": "^v0\\.[0-9]+\\.[0-9]+$"
+      "pattern": "^v[1-9][0-9]*$"
     },
     "repo": {
       "description": "Volle URL des GitHub-Repos; mehrere Applikationen eines Repos haben dasselbe repo.",

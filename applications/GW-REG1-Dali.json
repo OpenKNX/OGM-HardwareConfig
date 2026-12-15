@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v0.1.0",
+  "OpenKnxFormatVersion": "v1",
   "repo": "https://github.com/OpenKNX/GW-REG1-Dali",
   "name": "GW-REG1-Dali",
   "productName": "Dali-Gateway",
