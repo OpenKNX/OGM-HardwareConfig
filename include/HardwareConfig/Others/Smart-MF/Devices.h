@@ -375,6 +375,7 @@
 #ifdef DEVICE_SMARTMF_GARDENCONTROL
     #define DEVICE_ID "SMARTMF-GC"
     #define DEVICE_NAME "Smart-MF GardenControl"
+    #define DEVICE_NO 0x5001
 
     #define PROG_LED_PIN 24
     #define PROG_LED_PIN_ACTIVE_ON HIGH

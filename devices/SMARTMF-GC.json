@@ -1,0 +1,24 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1",
+  "id": "SMARTMF-GC",
+  "name": "Smart-MF GardenControl",
+  "no": "0x5001",
+  "vendor": "Smart-MF",
+  "maintainer": "Smart-MF",
+  "category": "actuator",
+  "formFactor": { "type": "reg", "units": 4 },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["kit"],
+  "description": "Zentrale Garten-Steuereinheit: 12 Schaltkanäle für 24VAC-Ventile, 2 Schaltkanäle für 24VAC/230V-Relais, 4 ADC-Eingänge 0-12V, 2 Eingänge 4-20mA (mit 24V-Versorgung der Sensoren) und 3 potentialfreie Binäreingänge.\nFür Bewässerung mehrerer Zonen, Pumpen, Zisternen-Füllstände, Bodenfeuchte und Wasserverbrauch.",
+  "links": {
+    "source": "https://www.smart-mf.de/index.php/produkt/knx-gardencontrol-bewaesserungsautomat/",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1985233-termine-hw-vorstellung-gardencontrol-gartenbew%C3%A4sserung",
+    "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX-Ready/Smart-MF/SMARTMF-GardenControl",
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8225284"
+  }
+}
