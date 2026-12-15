@@ -49,7 +49,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen in der Schreibweise des Kontos |
 | `links` | nein | `wiki`, `forum` als https-URL, `docs` als `.md`-Pfad relativ zum Repo |
-| `translations` | nein | `{ "<Sprachcode>": { "productName"?, "description"? } }`, ISO 639-1, nicht `de` |
+| `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "productName"?, "description"? } }`, ISO 639-1, nicht `de` |
 | `variants` | ja | je AppId (`0x` + vier Hexziffern in Großbuchstaben wie in `knxprod.h`) ein Objekt mit `type`: `release` oder `dev` |
 | `supersededBy` | nein | `name` der Nachfolger-Applikation |
 | `catalog` | nein | `basic` für den Basismodus |

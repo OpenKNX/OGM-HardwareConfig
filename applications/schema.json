@@ -117,7 +117,7 @@
           }
         },
         "translations": {
-          "description": "Übersetzungen von productName und description, Schlüssel = ISO 639-1 außer de.",
+          "description": "Reserve für eine spätere Übersetzung, vorerst nicht befüllt: productName und description, Schlüssel = ISO 639-1 außer de.",
           "type": "object",
           "minProperties": 1,
           "propertyNames": {

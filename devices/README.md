@@ -37,7 +37,7 @@ danach das Bild dort per PR einreichen.
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen |
 | `availability` | ja | mindestens einer von `opensource`, `kit`, `pcb` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
-| `translations` | nein | `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
+| `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
 | `links` | nein | `source` (Bezugsquelle), `forum` (Thread im knx-user-forum), `hardware` (Repo, Schaltplan), `wiki` (nur wenn abweichend von `https://device.openknx.de/<id>`; fehlt dort die Weiterleitung, hat das Gerät keinen Wiki-Link) |
 
 ## Gerätenummer (`DEVICE_NR`)

@@ -121,7 +121,7 @@
       "pattern": "^[^\\n]*(\\n[^\\n]*){0,3}$"
     },
     "translations": {
-      "description": "Übersetzungen von name und description. Schlüssel = Sprachcode nach ISO 639-1, nicht de (die Hauptfelder sind Deutsch). Fehlt ein Feld, gilt der deutsche Text.",
+      "description": "Reserve für eine spätere Übersetzung, vorerst nicht befüllt: name und description. Schlüssel = Sprachcode nach ISO 639-1, nicht de (die Hauptfelder sind Deutsch). Fehlt ein Feld, gilt der deutsche Text.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": { "pattern": "^[a-z]{2}$", "not": { "const": "de" } },
