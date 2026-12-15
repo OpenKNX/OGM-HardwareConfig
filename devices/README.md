@@ -34,8 +34,8 @@ danach das Bild dort per PR einreichen.
 | `mcu` | ja | `RP2040`, `RP2350`, `ESP32`, `ESP32-S3` |
 | `network` | ja | Anschlüsse zur Steuerungsebene, mindestens einer: `knx-tp`, `knx-rf`, `lan`, `wlan`, `spe`. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss |
 | `power` | ja | mögliche Versorgungen, jede reicht allein: `knx-tp` (KNX-Bus TP), `dc`, `ac`, `poe`, `usb` |
-| `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen |
-| `availability` | ja | mindestens einer von `opensource`, `kit`, `pcb` |
+| `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen; `deprecated` = nicht mehr erhältlich oder abgelöst |
+| `availability` | ja | Bezugsform, wie das Gerät angeboten wird oder wurde, mindestens einer von `opensource`, `kit`, `pcb`; bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt `status: deprecated` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
 | `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
 | `links` | nein | `source` (Bezugsquelle), `forum` (Thread im knx-user-forum), `hardware` (Repo, Schaltplan), `wiki` (nur wenn abweichend von `https://device.openknx.de/<id>`; fehlt dort die Weiterleitung, hat das Gerät keinen Wiki-Link) |

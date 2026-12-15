@@ -103,11 +103,11 @@
       "uniqueItems": true
     },
     "status": {
-      "description": "Reifegrad der Hardware, unabhängig vom Stand der Applikationen.",
+      "description": "Reifegrad der Hardware, unabhängig vom Stand der Applikationen. deprecated = nicht mehr erhältlich oder abgelöst.",
       "enum":["planned", "alpha", "beta", "stable", "deprecated"]
     },
     "availability": {
-      "description": "opensource = EDA/CAD-Quellen unter offener Lizenz, kit = als Bausatz erhältlich, pcb = (ggf. teilbestückte) Platinen erhältlich.",
+      "description": "Bezugsform, wie das Gerät angeboten wird oder wurde: opensource = EDA/CAD-Quellen unter offener Lizenz, kit = Bausatz, pcb = (ggf. teilbestückte) Platine. Bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt status deprecated.",
       "type": "array",
       "items": { "enum": ["opensource", "kit", "pcb"] },
       "minItems": 1,
