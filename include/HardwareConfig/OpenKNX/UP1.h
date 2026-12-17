@@ -338,7 +338,8 @@
 #endif
 
 #ifdef DEVICE_UP1_LED_4x24V
-    #define HARDWARE_NAME "UP1-LED-4x24V"
+    #define DEVICE_ID "UP1-LED-4x24V"
+    #define DEVICE_NAME "OpenKNX UP1 LED-Dimmer 4x24V"
 
     #define OKNXHW_UP1_CONTROLLER2040
 
