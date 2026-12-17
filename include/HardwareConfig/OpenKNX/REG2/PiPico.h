@@ -248,8 +248,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     //#define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
     #define OKNXHW_REG2_DEVICE_DISPLAY
     #define OKNXHW_REG2_PIPICO_V1_LED1
-    // #define OKNXHW_REG2_PIPICO_V1_LED2   // LED2 ToDo: Set Device Display Front Control LED
-    // #define OKNXHW_REG2_PIPICO_V1_LED3   // LED3 ToDo: Set Device Display Front Control LED
+    // LED2/LED3 (front-panel LEDs) are enabled centrally in the Device-Display/App-Board block below
     #define OKNXHW_REG2_USING_APP_BOARD
     #define OKNXHW_REG2_PIPICO_APP_ETH
 #endif
@@ -263,8 +262,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     //#define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
     #define OKNXHW_REG2_DEVICE_DISPLAY
     #define OKNXHW_REG2_PIPICO_V1_LED1
-    // #define OKNXHW_REG2_PIPICO_V1_LED2   // LED2 ToDo: Set Device Display Front Control LED
-    // #define OKNXHW_REG2_PIPICO_V1_LED3   // LED3 ToDo: Set Device Display Front Control LED
+    // LED2/LED3 (front-panel LEDs) are enabled centrally in the Device-Display/App-Board block below
     #define OKNXHW_REG2_USING_APP_BOARD
     #define OKNXHW_REG2_PIPICO_APP_ETH
 #endif
@@ -281,7 +279,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
 #endif
@@ -293,7 +291,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
 #endif
@@ -305,7 +303,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     // #define OKNXHW_REG2_PIPICO_V1_LED2
     // #define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -318,7 +316,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi" // 24 + 5 = 29 characters --> + 14 = 43 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     // #define OKNXHW_REG2_PIPICO_V1_LED2
     // #define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -331,7 +329,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Display RTC" // 24 + 14 = 38 characters --> + 22 = 60 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -345,7 +343,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Display RTC" // 24 + 14 = 38 characters --> + 22 = 60 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -359,7 +357,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Display Meter" // 24 + 20 = 44 characters --> + 20 = 64 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -373,7 +371,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Display Meter" // 24 + 20 = 44 characters --> + 20 = 64 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -387,7 +385,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet" // 24 + 9 = 33 characters --> + 18 = 51 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_PIPICO_APP_ETH
@@ -400,7 +398,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet" // 24 + 9 = 33 characters --> + 18 = 51 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     //#define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_PIPICO_APP_ETH
@@ -413,7 +411,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet Display" // 24 + 20 = 44 characters --> + 24 = 68 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     // #define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -427,7 +425,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_NAME PREFIX_NAME " WiFi Ethernet Display" // 24 + 20 = 44 characters --> + 24 = 68 characters
     #define OKNXHW_REG2_PIPICO_V1_COMMON
     #define OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
-    #define OKNXHW_REG2_PIPICO_W_V1_LED1
+    #define OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
     //#define OKNXHW_REG2_PIPICO_V1_LED2
     // #define OKNXHW_REG2_PIPICO_V1_LED3
     #define OKNXHW_REG2_DEVICE_DISPLAY
@@ -442,7 +440,8 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 // REG2-Pi-Pico FwF: Device Display Support
 #if defined(OKNXHW_REG2_DEVICE_DISPLAY) || defined(OKNXHW_REG2_USING_APP_BOARD)
     // Default pins for the I2C bus to connect the hardware display
-    #define OKNXHW_REG2_HWDISPLAY_I2C_INST i2c1 // i2c1 | i2c0
+    #define OPENKNX_I2C_SCHEDULER // I2C1 is owned by OGM-Common's ScheduledWire: PCA9557 LED soft-PWM edges, display and buttons share it
+    #define OKNXHW_REG2_HWDISPLAY_I2C_INST openknxScheduledWire // TwoWire object for display + PCA9557 (same bus as OPENKNX_GPIO_WIRE)
 
     #ifdef OKNXHW_REG2_USING_APP_BOARD
         #define OKNXHW_REG2_HWDISPLAY_I2C_SDA 22 // GPIO22 | SPI0 SCK | UART1 TX | I2C1 SDA | PWM3 A | ADC2
@@ -470,6 +469,14 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define FRONT_CTRL_OK     0x106   // PIN 6 (OK / SELECT)
     #define FRONT_CTRL_UP     0x107   // PIN 7 (UP)
 
+    // Front-panel status LEDs sit on this PCA9557 (identical front board on ESP32-S3 and RP2040).
+    #ifdef OKNXHW_REG2_DEVICE_DISPLAY
+        #define OKNXHW_REG2_DD_FRONT_LEDS // with display: INFO1 = red (left), INFO2 = green (right), no INFO3
+    #else
+        #define OKNXHW_REG2_PIPICO_V1_LED2
+        #define OKNXHW_REG2_PIPICO_V1_LED3
+    #endif
+
     #define OPENKNX_PCA9557_PINS_COUNT 8
     #define OPENKNX_PCA9557_PINS \
                 FRONT_CTRL_LEFT, \
@@ -485,7 +492,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define OPENKNX_GPIO_TYPES  OPENKNX_GPIO_T_PCA9557
     #define OPENKNX_GPIO_ADDRS  0x18      // PCA9557 I2C address 0x18 (A0-A2 = 0) A0-A2 are connected to GND if A1 is connected to VCC the address is 0x19
     #define OPENKNX_GPIO_INTS   0xFF
-    #define OPENKNX_GPIO_WIRE   Wire1     // OKNXHW_REG2_HWDISPLAY_I2C_INST
+    #define OPENKNX_GPIO_WIRE   OKNXHW_REG2_HWDISPLAY_I2C_INST // same bus as the display
     #define OPENKNX_GPIO_CLOCK  400000    // I2C Taktfrequenz in Hz (400kHz für schnelle I2C-Kommunikation)
 
     #define OKNXHW_DEVICE_DISPLAY_I2C_INST    OKNXHW_REG2_HWDISPLAY_I2C_INST
@@ -539,32 +546,51 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
  * OpenKNX REG2-Pi-Pico
  */
 
+// REG2-Pi-Pico V1 with display: INFO1/INFO2 = front LEDs on the PCA9557 (same as REG2-ESP-S3-Pico with display)
+#ifdef OKNXHW_REG2_DD_FRONT_LEDS
+    #define INFO1_LED_PIN FRONT_CTRL_LED1_R // PCA9557 pin 1 (red, left)
+    #define INFO1_LED_PIN_ACTIVE_ON HIGH
+    #define INFO2_LED_PIN FRONT_CTRL_LED2_G // PCA9557 pin 2 (green, right)
+    #define INFO2_LED_PIN_ACTIVE_ON HIGH
 // REG2-Pi-Pico V1: Info1 LED
-#ifdef OKNXHW_REG2_PIPICO_V1_LED1
+#elif defined(OKNXHW_REG2_PIPICO_V1_LED1)
     #define INFO1_LED_PIN 25 // PiPico Onboard LED
     #define INFO1_LED_PIN_ACTIVE_ON HIGH
 #endif
 
 // REG2-Pi-Pico Wifi V1: Info1 LED
-#ifdef OKNXHW_REG2_PIPICO_W_V1_LED1
-    #define INFO1_LED_PIN LED_BUILTIN // PiPicoW1 GPIO 32 / PiPicoW2 GPIO 64 (Onboard LED WiFi)
-    #define INFO1_LED_PIN_ACTIVE_ON HIGH
+#ifdef OKNXHW_REG2_PIPICO_W_V1_WIFI_LED
+    #define OPENKNX_WIFI_LED_PIN LED_BUILTIN // Pico W / Pico 2 W onboard LED at the WiFi chip (pin 64): fixed WiFi state, no info LED, no dimming
 #endif
 
-// REG2-Pi-Pico V1: Info2 LED
+// REG2-Pi-Pico V1: Info2 LED -> green front LED on PCA9557 (via openknx.gpio, like ESP32-S3 REG2)
 #ifdef OKNXHW_REG2_PIPICO_V1_LED2
-    //#define INFO2_LED_PIN 3 // ToDo: Option use of DD Front Control LEDs
-    //#define INFO2_LED_PIN_ACTIVE_ON HIGH
+    #define INFO2_LED_PIN FRONT_CTRL_LED2_G // PCA9557 pin 2 (green)
+    #define INFO2_LED_PIN_ACTIVE_ON HIGH
 #endif
-// REG2-Pi-Pico V1: Info3 LED
+// REG2-Pi-Pico V1: Info3 LED -> red front LED on PCA9557 (via openknx.gpio, like ESP32-S3 REG2)
 #ifdef OKNXHW_REG2_PIPICO_V1_LED3
-    //#define INFO3_LED_PIN 21 // ToDo: Optional use of DD Front Control LEDs
-    //#define INFO3_LED_PIN_ACTIVE_ON HIGH
+    #define INFO3_LED_PIN FRONT_CTRL_LED1_R // PCA9557 pin 1 (red)
+    #define INFO3_LED_PIN_ACTIVE_ON HIGH
 #endif
 
 // REG2-Pi-Pico V1: Interrupt Pin
 #ifdef OKNXHW_REG2_PIPICO_V1_SAVE_INTERRUPT
     #define SAVE_INTERRUPT_PIN 21
+#endif
+
+// REG2-Pi-Pico V1: optional on-board external flash W25Q128 (OFM-ExternalFlash) on SPI1
+#if defined(OPENKNX_EXTFLASH) || defined(EXTERNAL_FLASH_MODULE)
+    #if defined(OKNXHW_REG2_PIPICO_APP_ETH) && defined(OPENKNX_SDCARD)
+        #error "REG2-Pi-Pico: external flash and the ETH app board SD card share SPI1 GP10-GP14"
+    #endif
+    #define OKNXHW_REG2_EXTFLASH_SPI_INST SPI1
+    #define OKNXHW_REG2_EXTFLASH_SPI_SCK 10  // SPI1_SCK
+    #define OKNXHW_REG2_EXTFLASH_SPI_MOSI 11 // SPI1_TX
+    #define OKNXHW_REG2_EXTFLASH_SPI_MISO 12 // SPI1_RX
+    #define OKNXHW_REG2_EXTFLASH_SPI_CS 13   // SPI1_CSN
+    #define OKNXHW_REG2_EXTFLASH_SPI_WP 14   // GPIO_WP
+    #define OKNXHW_REG2_EXTFLASH_SPI_HOLD 15 // GPIO_HOLD
 #endif
 
 /**
@@ -576,7 +602,7 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define PROG_LED_PIN 2
     #define PROG_LED_PIN_ACTIVE_ON HIGH
     #define PROG_BUTTON_PIN 20
-    #define PROG_BUTTON_PIN_MODE INPUT_PULLUP   // Using internal pullup of the ESP32 (aprox. 45kOhm)
+    #define PROG_BUTTON_PIN_MODE INPUT_PULLUP   // internal pull-up of the RP2040/RP2350; the board has none, button and 100 nF go to GND
     #define OPENKNX_BUTTON_DEBOUNCE 0           // Software Debouncer in ms. 0 will Disables software debounce. Since we use the hardware debounce.
     #define KNX_SERIAL Serial1 // Uart0
     #define KNX_UART_NUM 0     // Uart0 

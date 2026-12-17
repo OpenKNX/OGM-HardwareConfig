@@ -2,7 +2,7 @@
 /**
  * OpenKNX Hardware Definition Header File
  *
- * File: OpenKNXiao-Hardware.h
+ * File: Xiao.h
  * Hardware: OpenKNXiao RP2040 / SAMD / ESP Based Boards
  * Responsible: OpenKNX - Erkan Çolak
  *
@@ -82,7 +82,13 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
   || defined(OKNXHW_OPENKNXIAO_ESP32C3_MINI_V1) \
   || defined(OKNXHW_OPENKNXIAO_ESP32C5_MINI_V1) \
   || defined(OKNXHW_OPENKNXIAO_ESP32C6_MINI_V1) \
-  || defined(OKNXHW_OPENKNXIAO_RP2350_MINI_V1)
+  || defined(OKNXHW_OPENKNXIAO_RP2350_MINI_V1) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_RP2040_V15) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_RP2350_V15) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V15) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C3_V15) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C5_V15) \
+  || defined(OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C6_V15)
     #define PREFIX_ID "OKNXIAO-"      // 10 characters
     #define PREFIX_NAME "OpenKNXiao " // 13 characters
 #endif
@@ -158,6 +164,89 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
     #define DEVICE_HW_ID 0x1330
     #define DEVICE_ID PREFIX_ID "V1-KNeoPix-ESP32C6"
     #define DEVICE_NAME PREFIX_NAME "V1 KNeoPix ESP32C6"
+    #define OKNXHW_OPENKNXIAO_ESP32C6
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+#endif
+
+// ----------------------------------------------------------------------------
+// KNeoPix V1.5 - same board and pinout as V1, level shifter changed from
+// TXS0108E to SN74LV8T245 and the data lines carry MCU-side pull-downs.
+// Separate DEVICE_HW_IDs so ETS and the firmware can tell the revisions apart.
+// ----------------------------------------------------------------------------
+
+// OpenKNXiao KNeoPix RP2040 V1.5
+// https://github.com/OpenKNX/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_RP2040_V15
+    #define DEVICE_HW_ID 0x1302
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-2040"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix RP2040"
+    #define OKNXHW_OPENKNXIAO_RP2040
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+    #define OKNXHW_OPENKNXIAO_RP2040_V1_LED1
+    #define OKNXHW_OPENKNXIAO_RP2040_V1_LED2
+    #define OKNXHW_OPENKNXIAO_V1_NEOPIXEL
+#endif
+
+// OpenKNXiao KNeoPix RP2350 V1.5
+// https://github.com/OpenKNX/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_RP2350_V15
+    #define DEVICE_HW_ID 0x1312
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-2350"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix RP2350"
+    #define OKNXHW_OPENKNXIAO_RP2350
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+    //#define OKNXHW_OPENKNXIAO_V1_NEOPIXEL
+#endif
+
+// OpenKNXiao KNeoPix ESP32-S3 V1.5
+// http://www.openknx.de/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_ESP32S3_V15
+    #define DEVICE_HW_ID 0x1322
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-ESP32S3"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix ESP32S3"
+    #define OKNXHW_OPENKNXIAO_ESP32S3
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+    #define OKNXHW_OPENKNXIAO_V1_NEOPIXEL
+#endif
+
+// OpenKNXiao KNeoPix ESP32-C3 V1.5
+// http://www.openknx.de/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C3_V15
+    #define DEVICE_HW_ID 0x1352
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-ESP32C3"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix ESP32C3"
+    #define OKNXHW_OPENKNXIAO_ESP32C3
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+#endif
+
+// OpenKNXiao KNeoPix ESP32-C5 V1.5
+// http://www.openknx.de/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C5_V15
+    #define DEVICE_HW_ID 0x1342
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-ESP32C5"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix ESP32C5"
+    #define OKNXHW_OPENKNXIAO_ESP32C5
+    #define OKNXHW_OPENKNXIAO_V1_COMMON
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL
+    #define OKNXHW_OPENKNXIAO_V1_TERMINAL_NEOPIX
+#endif
+
+// OpenKNXiao KNeoPix ESP32-C6 V1.5
+// http://www.openknx.de/OpenKNX-KNeoPiX
+#ifdef OKNXHW_OPENKNXIAO_KNEOPIX_ESP32C6_V15
+    #define DEVICE_HW_ID 0x1332
+    #define DEVICE_ID PREFIX_ID "V15-KNeoPix-ESP32C6"
+    #define DEVICE_NAME PREFIX_NAME "V1.5 KNeoPix ESP32C6"
     #define OKNXHW_OPENKNXIAO_ESP32C6
     #define OKNXHW_OPENKNXIAO_V1_COMMON
     #define OKNXHW_OPENKNXIAO_V1_TERMINAL
@@ -383,6 +472,28 @@ Main Group 0x3 = Community Devices (0x3000-0x3FFF)
 
     #define OKNXHW_OPENKNXIAO_NEOPIXEL_PWR -1 // N/A
     #define OKNXHW_OPENKNXIAO_NEOPIXEL -1   // N/A
+
+    // ============================================================
+    // RF Switch Configuration - XIAO ESP32-C6 (FM8625H)
+    // ============================================================
+    // Antenna Selection via RF Switch (U5 - FM8625H SP2T)
+    //   RF1 = ANT1 = KH5220-A36 -> Onboard PCB Chip Antenna
+    //   RF2 = ANT2 = U.FL-R-SMT-1 -> External U.FL Antenna Connector
+    //
+    // RF Switch Port Selection (VCTL -> GPIO14):
+    //   LOW  (0) = RF1 -> Internal PCB Antenna (default)
+    //   HIGH (1) = RF2 -> External U.FL Antenna
+    //
+    // RF Switch Power Control (Q3 LP0404N3T5G -> GPIO3/ADC1_CH3):
+    //   LOW  (0) = RF Switch ON  (VDD supplied via MOSFET)
+    //   HIGH (1) = RF Switch OFF (VDD disconnected)
+    //
+    // Note: Always enable power (GPIO3=LOW) before switching antenna!
+    // ============================================================
+
+    #define OKNXHW_OPENKNXIAO_RF_SWITCH_PIN 14 // RF Switch Port Select (LOW: RF1 internal, HIGH: RF2 external U.FL)
+    #define OKNXHW_OPENKNXIAO_RF_POWER_PIN 3   // RF Switch Power Control (LOW: ON, HIGH: OFF) – GPIO3/ADC1_CH3
+    
 #else
     //#error "No OpenKNXiao RP2040 / Rp2350 / ESP32-S3/C3/C6  hardware version defined!"
 #endif
