@@ -5,7 +5,7 @@
   "description": "Erzeugt vom Release-Build in OGM-Common (Build-ReleaseJson.ps1), nicht von Hand. Der Build prüft nicht gegen dieses Schema; der Aggregator in OpenKNX.github.io prüft jede eingelesene Datei und lässt ungültige Zips mit Hinweis aus.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["OpenKnxContentType", "OpenKnxFormatVersion", "type", "version", "built", "binaries"],
+  "required": ["OpenKnxContentType", "OpenKnxFormatVersion", "type", "version", "built", "firmwares"],
   "properties": {
     "OpenKnxContentType": {
       "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
@@ -67,7 +67,7 @@
       "type": "string",
       "minLength": 1
     },
-    "binaries": {
+    "firmwares": {
       "description": "Ein Eintrag je Firmware-Build; leer bei einem Release nur mit ETS-Applikation.",
       "type": "array",
       "items": {
@@ -82,7 +82,7 @@
           },
           "deviceId": { "description": "DEVICE_ID aus dem Header.", "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
           "deviceName": { "description": "DEVICE_NAME aus dem Header.", "type": "string", "minLength": 1 },
-          "deviceNr": { "description": "DEVICE_NR aus dem Header, vierstellig hex.", "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
+          "deviceNo": { "description": "DEVICE_NR aus dem Header, vierstellig hex.", "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
           "processor": { "description": "z. B. RP2040, ESP32.", "type": "string", "minLength": 1 },
           "featureSet": { "description": "z. B. rp2040-tp, esp32-tpip.", "type": "string", "minLength": 1 },
           "upload": {
