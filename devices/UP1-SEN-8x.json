@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "UP1-SEN-8x",
   "name": "OpenKNX UP1 8xSensor",
-  "nr": "0x0320",
+  "no": "0x0320",
   "vendor": "OpenKNX",
   "maintainer": "Ing-Dom",
   "category": "sensor",

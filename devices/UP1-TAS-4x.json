@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "UP1-TAS-4x",
   "name": "OpenKNX UP1 Taster",
-  "nr": "0x0350",
+  "no": "0x0350",
   "vendor": "OpenKNX",
   "maintainer": "Ing-Dom",
   "category": "control",

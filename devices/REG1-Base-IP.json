@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "REG1-Base-IP",
   "name": "OpenKNX REG1 Basismodul IP",
-  "nr": "0x0420",
+  "no": "0x0420",
   "vendor": "OpenKNX",
   "maintainer": "Ing-Dom",
   "category": "universal",

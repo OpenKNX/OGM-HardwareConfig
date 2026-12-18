@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "UP1-GW-RS485",
   "name": "OpenKNX UP1 RS485 Gateway",
-  "nr": "0x0340",
+  "no": "0x0340",
   "vendor": "OpenKNX",
   "maintainer": "Ing-Dom",
   "category": "gateway",

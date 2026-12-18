@@ -4,9 +4,9 @@ Fehler (Exit-Code 1):
   1. Datei ist kein gültiges JSON oder verletzt devices/schema.json; Dateiname ist nicht gleich id.
   2. Kein Makro in den Headern ergibt diese DEVICE_ID.
   3. name ist nicht gleich dem DEVICE_NAME dieser Makros (bei mehreren Makros mit derselben ID müssen alle passen).
-  4. nr ist nicht gleich dem DEVICE_NR dieser Makros (oder ein Makro setzt kein DEVICE_NR).
-  5. Eine Nummer ist nicht eindeutig: Ein DEVICE_NR-Wert gehört zu mehreren DEVICE_IDs (verglichen wird auch mit
-     den DEVICE_HW_ID-Werten anderer Geräte), oder eine DEVICE_ID hat verschiedene DEVICE_NR.
+  4. no ist nicht gleich dem DEVICE_NO dieser Makros (oder ein Makro setzt kein DEVICE_NO).
+  5. Eine Nummer ist nicht eindeutig: Ein DEVICE_NO-Wert gehört zu mehreren DEVICE_IDs (verglichen wird auch mit
+     den DEVICE_HW_ID-Werten anderer Geräte), oder eine DEVICE_ID hat verschiedene DEVICE_NO.
   6. Das GitHub-Konto maintainer gibt es nicht, oder die Schreibweise weicht vom Konto ab. Abfrage über die
      GitHub-API (mit GITHUB_TOKEN, falls gesetzt); ist sie nicht erreichbar, ist das in der CI ein Fehler, lokal nur
      ein Hinweis. --offline überspringt die Prüfung.
@@ -19,7 +19,7 @@ Warnung (kein Fehler):
 Makros ohne Gerätedatei sind kein Fehler. Die README-Regeln der Header (Makro aus ID abgeleitet, Längen)
 prüft dieses Skript nicht. Bilder und devices.json liegen im Repo OpenKNX/OpenKNX.github.io und werden dort geprüft.
 
-DEVICE_ID, DEVICE_NAME und DEVICE_NR werden wie im Firmware-Build ermittelt: Jedes Makro, das in einer #if/#ifdef/#elif-Zeile
+DEVICE_ID, DEVICE_NAME und DEVICE_NO werden wie im Firmware-Build ermittelt: Jedes Makro, das in einer #if/#ifdef/#elif-Zeile
 vorkommt, wird einzeln mit -D<Makro> durch den C-Präprozessor geschickt (HardwareConfig.h).
 
 Aufruf: python scripts/registry/check_devices.py [--repo .] [--cpp cpp] [--offline]
@@ -40,7 +40,7 @@ from jsonschema import Draft202012Validator
 
 COND = re.compile(r"^\s*#\s*(?:if|ifdef|elif|ifndef)\b(.*)$")
 MACRO = re.compile(r"\b[A-Z][A-Z0-9_]{2,}\b")
-NOT_DEVICE = {"DEVICE_ID", "DEVICE_NAME", "DEVICE_NR", "DEVICE_HW_ID", "PREFIX_ID", "PREFIX_NAME"}
+NOT_DEVICE = {"DEVICE_ID", "DEVICE_NAME", "DEVICE_NO", "DEVICE_HW_ID", "PREFIX_ID", "PREFIX_NAME"}
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 NUMBER = re.compile(r"^\(*\s*(0[xX][0-9A-Fa-f]+|[1-9][0-9]*|0)[uUlL]*\s*\)*$")
 
@@ -103,7 +103,7 @@ def is_number(value):
 
 
 def header_devices(repo, cpp):
-    """Liste (Makro, DEVICE_ID, DEVICE_NAME, DEVICE_NR, DEVICE_HW_ID) für alle Makros aus den Headern."""
+    """Liste (Makro, DEVICE_ID, DEVICE_NAME, DEVICE_NO, DEVICE_HW_ID) für alle Makros aus den Headern."""
     inc = os.path.join(repo, "include")
     candidates = set()
     for root, _, files in os.walk(inc):
@@ -121,7 +121,7 @@ def header_devices(repo, cpp):
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write('#include "HardwareConfig.h"\n@@ID@@ DEVICE_ID\n@@NAME@@ DEVICE_NAME\n'
-                     '@@NR@@ DEVICE_NR\n@@HWID@@ DEVICE_HW_ID\n')
+                     '@@NO@@ DEVICE_NO\n@@HWID@@ DEVICE_HW_ID\n')
         for macro in sorted(candidates):
             r = subprocess.run([cpp, "-P", "-I", inc, f"-D{macro}", probe],
                                capture_output=True, text=True, encoding="utf-8")
@@ -133,8 +133,8 @@ def header_devices(repo, cpp):
                     dev_id = literal(line[6:].strip())
                 elif line.startswith("@@NAME@@"):
                     name = literal(line[8:].strip())
-                elif line.startswith("@@NR@@"):
-                    nr = number(line[6:], "DEVICE_NR")
+                elif line.startswith("@@NO@@"):
+                    nr = number(line[6:], "DEVICE_NO")
                 elif line.startswith("@@HWID@@"):
                     hwid = number(line[8:], "DEVICE_HW_ID")
             if dev_id is not None:
@@ -197,13 +197,13 @@ def main():
         for name, macros in group(entries, 1):
             if name != data["name"]:
                 error(path, f"name \"{data['name']}\" passt nicht zu DEVICE_NAME \"{name}\" ({', '.join(macros)})")
-        want = int(data["nr"], 16) if "nr" in data else None
+        want = int(data["no"], 16) if "no" in data else None
         for nr, macros in group(entries, 2):
             if nr is False:
-                error(path, f"DEVICE_NR ist keine Zahl ({', '.join(macros)})")
+                error(path, f"DEVICE_NO ist keine Zahl ({', '.join(macros)})")
             elif nr != want:
                 have = "fehlt" if nr is None else f"0x{nr:04X}"
-                error(path, f"nr {data.get('nr', 'fehlt')} passt nicht zu DEVICE_NR {have} ({', '.join(macros)})")
+                error(path, f"no {data.get('no', 'fehlt')} passt nicht zu DEVICE_NO {have} ({', '.join(macros)})")
 
     # 5. Eindeutigkeit über alle Header, auch gegen die DEVICE_HW_ID anderer Geräte
     owners = {}
@@ -215,11 +215,11 @@ def main():
         path = devices[dev_id][0] if dev_id in devices else "include/HardwareConfig"
         nrs = sorted({nr for _, _, nr in entries if is_number(nr)})
         if len(nrs) > 1:
-            error(path, f"DEVICE_ID \"{dev_id}\" hat verschiedene DEVICE_NR: " + ", ".join(f"0x{n:04X}" for n in nrs))
+            error(path, f"DEVICE_ID \"{dev_id}\" hat verschiedene DEVICE_NO: " + ", ".join(f"0x{n:04X}" for n in nrs))
         for nr in nrs:
             others = sorted(owners[nr] - {dev_id})
             if others:
-                error(path, f"DEVICE_NR 0x{nr:04X} von \"{dev_id}\" ist auch vergeben an: {', '.join(others)}")
+                error(path, f"DEVICE_NO 0x{nr:04X} von \"{dev_id}\" ist auch vergeben an: {', '.join(others)}")
 
     # 6. maintainer: GitHub-Konto vorhanden, Schreibweise wie im Konto
     if not args.offline:

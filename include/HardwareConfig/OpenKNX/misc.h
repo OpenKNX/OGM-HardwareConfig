@@ -20,7 +20,7 @@
     #ifdef DEVICE_PIPICO_BCU_CONNECTOR
         #define DEVICE_ID "PiPico-BCU-Connector"
         #define DEVICE_NAME "OpenKNX PiPico BCU Connector"
-        #define DEVICE_NR 0x0005
+        #define DEVICE_NO 0x0005
 
         #define PROG_LED_PIN 21
         #define PROG_LED_PIN_ACTIVE_ON HIGH
@@ -37,7 +37,7 @@
     #ifdef DEVICE_PIPICO2_BCU_CONNECTOR
         #define DEVICE_ID "PiPico2-BCU-Connector"
         #define DEVICE_NAME "OpenKNX PiPico2 BCU Connector"
-        #define DEVICE_NR 0x0006
+        #define DEVICE_NO 0x0006
 
         #define PROG_LED_PIN 21
         #define PROG_LED_PIN_ACTIVE_ON HIGH

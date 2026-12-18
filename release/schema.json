@@ -82,7 +82,7 @@
           },
           "deviceId": { "description": "DEVICE_ID aus dem Header.", "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
           "deviceName": { "description": "DEVICE_NAME aus dem Header.", "type": "string", "minLength": 1 },
-          "deviceNo": { "description": "DEVICE_NR aus dem Header, vierstellig hex.", "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
+          "deviceNo": { "description": "DEVICE_NO aus dem Header, vierstellig hex.", "type": "string", "pattern": "^0x[0-9A-F]{4}$" },
           "processor": { "description": "z. B. RP2040, ESP32.", "type": "string", "minLength": 1 },
           "featureSet": { "description": "z. B. rp2040-tp, esp32-tpip.", "type": "string", "minLength": 1 },
           "upload": {

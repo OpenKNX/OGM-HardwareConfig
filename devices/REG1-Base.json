@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "REG1-Base",
   "name": "OpenKNX REG1 Basismodul",
-  "nr": "0x0400",
+  "no": "0x0400",
   "vendor": "OpenKNX",
   "maintainer": "Ing-Dom",
   "category": "universal",
