@@ -23,6 +23,7 @@
 
 #ifdef DEVICE_AB_BUT_GIR
     #define DEVICE_ID "AB-BUT-GIR"
+    #define DEVICE_NO 0x5104
     #define DEVICE_NAME "AB-SmartHouse Push Buttons for Gira"
     #define INFO_LED_PIN 11
     #define INFO_LED_PIN_ACTIVE_ON HIGH
@@ -80,6 +81,7 @@
 #ifdef DEVICE_AB_PRE
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE"
+    #define DEVICE_NO 0x5101
     #define HARDWARE_NAME "AB-PRE"
     #define DEVICE_NAME "AB-SmartHouse Presence MultiSensor"
 #endif
@@ -87,6 +89,7 @@
 #ifdef DEVICE_AB_PRE_MR16
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE-MR16"
+    #define DEVICE_NO 0x5102
     #define HARDWARE_NAME "AB-PRE-MR16"
     #define DEVICE_NAME "AB-SmartHouse Presence MR16"
 #endif
@@ -94,6 +97,7 @@
 #ifdef DEVICE_AB_PRE_WALL
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE-WALL"
+    #define DEVICE_NO 0x5103
     #define HARDWARE_NAME "AB-PRE-WALL"
     #define DEVICE_NAME "AB-SmartHouse Presence Wall"
 #endif
@@ -338,4 +342,68 @@
     #define OPENKNX_GPIO_SDA 20
     #define OPENKNX_GPIO_SCL 21
     #define OPENKNX_GPIO_CLOCK 400000
+#endif
+
+/************************************************** */
+//  Zutrittskontrolle
+/************************************************** */
+
+#ifdef DEVICE_AB_ACC
+    #define DEVICE_ID "AB-ACC"
+    #define DEVICE_NO 0x5105
+    #define DEVICE_NAME "AB-SmartHouse Access Control"
+    #define INFO_LED_PIN 11
+    #define INFO_LED_PIN_ACTIVE_ON HIGH
+    #define PROG_LED_PIN 10
+    #define PROG_LED_PIN_ACTIVE_ON HIGH
+    #define PROG_BUTTON_PIN 9
+    #define PROG_BUTTON_PIN_INTERRUPT_ON FALLING
+
+    #define KNX_UART_NUM 0
+    #define KNX_UART_TX_PIN 12
+    #define KNX_UART_RX_PIN 13
+    #define SAVE_INTERRUPT_PIN 0
+
+    #define SCANNER_SERIAL Serial2
+    #define SCANNER_SERIAL_RX_PIN 5
+    #define SCANNER_SERIAL_TX_PIN 4
+    #define SCANNER_PWR_PIN 1
+    #define SCANNER_PWR_PIN_ACTIVE_ON LOW
+    #define SCANNER_TOUCH_PIN 2
+
+    #define DIRECT_TOUCH_LEFT_PIN 26
+    #define DIRECT_TOUCH_RIGHT_PIN 27
+    #define DIRECT_LED_GREEN_PIN 24
+    #define DIRECT_LED_RED_PIN 25
+    #define EXTERN_TOUCH_LEFT_PIN 0x0204
+    #define EXTERN_TOUCH_RIGHT_PIN 0x0207
+    #define EXTERN_LED_GREEN_PIN 0x0205
+    #define EXTERN_LED_RED_PIN 0x0206
+
+    #define OPENKNX_SWA_CHANNEL_COUNT 1
+    #define OPENKNX_SWA_SET_PINS 14
+    #define OPENKNX_SWA_RESET_PINS 15
+    #define OPENKNX_SWA_SET_ACTIVE_ON LOW
+    #define OPENKNX_SWA_RESET_ACTIVE_ON LOW
+    #define OPENKNX_SWA_BISTABLE_IMPULSE_LENGTH 50
+
+    #define OPENKNX_GPIO_NUM 2
+    #define OPENKNX_GPIO_TYPES OPENKNX_GPIO_T_EMBEDDED, OPENKNX_GPIO_T_PCA9554
+    #define OPENKNX_GPIO_ADDRS 0xFF, 0x20
+    #define OPENKNX_GPIO_INTS 0xFF, 0xFF
+
+    #define OPENKNX_GPIO_WIRE Wire
+    #define OPENKNX_GPIO_SDA 20
+    #define OPENKNX_GPIO_SCL 21
+    #define OPENKNX_GPIO_CLOCK 400000
+
+    #define NFC_PN7160_ADDR 0x28
+    #define NFC_IRQ_PIN 16
+    #define NFC_VEN_PIN 17
+    #define NFC_DWL_REQ_PIN 23
+
+    #define KEYPAD_PCA9633_ADDR 0x62 //(0xc0 >> 1)
+
+    #define OPENKNX_BI_GPIO_PINS 28, 18, 29, 19
+    #define OPENKNX_BI_GPIO_COUNT 4
 #endif

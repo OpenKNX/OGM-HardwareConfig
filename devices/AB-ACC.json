@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1",
+  "id": "AB-ACC",
+  "name": "AB-SmartHouse Access Control",
+  "no": "0x5105",
+  "vendor": "AB-SmartHouse",
+  "maintainer": "mumpf",
+  "category": "control",
+  "formFactor": { "type": "up", "frame": true },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["kit"],
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/7208973"
+  }
+}

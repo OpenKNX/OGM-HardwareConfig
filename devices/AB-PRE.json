@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1",
+  "id": "AB-PRE",
+  "name": "AB-SmartHouse Presence MultiSensor",
+  "no": "0x5101",
+  "vendor": "AB-SmartHouse",
+  "maintainer": "mumpf",
+  "category": "sensor",
+  "formFactor": { "type": "ap" },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["kit"],
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/8159258"
+  }
+}
