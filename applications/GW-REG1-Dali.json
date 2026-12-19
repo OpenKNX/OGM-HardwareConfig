@@ -10,7 +10,10 @@
   "category": "gateway",
   "status": "beta",
   "maintainer": "thewhobox",
-  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/66229" },
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/66229",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1"
+  },
   "variants": {
     "0xA401": { "type": "release" }
   }
