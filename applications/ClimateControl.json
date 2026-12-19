@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-ClimateControl",
   "name": "ClimateControl",
   "productName": "Klimasteuerung (HVAC)",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "universal",
   "status": "beta",
   "maintainer": "mgeramb",

@@ -26,7 +26,7 @@ danach das Bild dort per PR einreichen.
 | `id` | ja | `DEVICE_ID`, gleich dem Dateinamen; `A-Z a-z 0-9 -`, ohne `_` (Trenner im Binary-Namen, siehe `applications/README.md`) |
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
 | `no` | ja | Gerätenummer, genau die `DEVICE_NO` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
-| `vendor` | ja | Hersteller, zugleich Anzeigename, in seiner Schreibweise, z. B. `"OpenKNX"`, `"Smart-MF"`, `"AB-SmartHouse"`; höchstens 40 Zeichen. Geräte und Applikationen eines Herstellers schreiben ihn gleich; ein neuer Hersteller wird im PR geprüft |
+| `vendor` | ja | Hersteller, zugleich Anzeigename, in seiner Schreibweise, z. B. `"OpenKNX"`, `"Smart-MF"`, `"AB-SmartHouse"`; höchstens 40 Zeichen. `publisher` seiner Applikationen schreibt ihn gleich; ein neuer Hersteller wird im PR geprüft |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos, z. B. `"Ing-Dom"` |
 | `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other` (Gruppen der Wiki-Geräteübersicht) |
 | `platform` | nein | `REG1`, `REG2`, `UP1` |

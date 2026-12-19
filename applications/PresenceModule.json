@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-PresenceModule",
   "name": "PresenceModule",
   "productName": "Präsenzmelder",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "deprecated",
   "maintainer": "mumpf",

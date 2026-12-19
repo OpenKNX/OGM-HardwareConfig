@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-BinaryInput",
   "name": "BinaryInput",
   "productName": "Binäreingänge",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",

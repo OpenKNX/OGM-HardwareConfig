@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/GW-REG1-Dali",
   "name": "GW-REG1-Dali",
   "productName": "Dali-Gateway",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "Gateway zur Realisierung von DALI-Kommunikation auf KNX Basis.",
   "category": "gateway",
   "status": "beta",

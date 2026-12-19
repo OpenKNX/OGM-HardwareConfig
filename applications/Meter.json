@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Meter",
   "name": "Meter",
   "productName": "Zählermodul",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "Zählerfunktionen: Impulszähler, Betriebsstunden, Zwischen- und Tarifzähler, Stromzähler per SML, Wireless M-Bus.",
   "category": "sensor",
   "status": "stable",

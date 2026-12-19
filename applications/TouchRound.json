@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-TouchRound",
   "name": "TouchRound",
   "productName": "Rundes Touch-Display",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "control",
   "status": "stable",
   "maintainer": "mgeramb",

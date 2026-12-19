@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
   "name": "EnoceanGateway",
   "productName": "KNX-Enocean-Gateway CH30",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "deprecated",
   "maintainer": "Smart-MF",

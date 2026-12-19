@@ -12,8 +12,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 ## Aufbau
 
 - `applications/<name>.json`: eine Datei je Applikation, Dateiname = `name`, flach.
-- `applications/schema.json`: JSON-Schema; `vendor` übernimmt es aus `devices/schema.json` (freier Text, gleiche Regel
-  wie bei den Geräten).
+- `applications/schema.json`: JSON-Schema; `publisher` ist freier Text wie `vendor` bei den Geräten.
 
 ```json
 {
@@ -23,7 +22,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
   "repo": "https://github.com/OpenKNX/OAM-Meter",
   "name": "Meter",
   "productName": "Zählermodul",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "Zählerfunktionen: Impulszähler, Betriebsstunden, Zwischen- und Tarifzähler, Stromzähler per SML, Wireless M-Bus.",
   "category": "sensor",
   "status": "stable",
@@ -43,7 +42,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
 | `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
-| `vendor` | ja | Anbieter, zugleich Anzeigename; freier Text wie bei den Geräten, in derselben Schreibweise; ein neuer Anbieter wird im PR geprüft |
+| `publisher` | ja | Herausgeber der Applikation, zugleich Anzeigename, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. Bei einem Hersteller von Geräten wie dessen `vendor` geschrieben; ein neuer Herausgeber wird im PR geprüft |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
 | `category` | ja | `universal` (Logik, Mehrfachfunktionen), `sensor`, `actuator`, `gateway` (fremde Busse und Systeme), `network` (KNX-IP-Router und -Schnittstellen), `control` (Taster, Bediengeräte), `other` |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |
@@ -73,7 +72,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
   gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
 - **Mehrere Applikationen in einem Repo:** je Applikation eine eigene Datei mit demselben `repo`.
 - **Basismodus** (`"catalog": "basic"`): für Applikationen, die sich nicht an diese Regeln halten. Erlaubt sind nur
-  `repo`, `name`, `productName`, `vendor`, `maintainer`, `catalog`, `description`, `links`, `translations`. Der Katalog
+  `repo`, `name`, `productName`, `publisher`, `maintainer`, `catalog`, `description`, `links`, `translations`. Der Katalog
   zeigt die Applikation mit Link zum Repo, ohne Varianten und Releases.
 
 ## Prüfung

@@ -37,7 +37,7 @@
       "not": { "enum": ["0x0000", "0xFFFF"] }
     },
     "vendor": {
-      "description": "Hersteller, zugleich Anzeigename, in seiner Schreibweise (z. B. OpenKNX, Smart-MF, AB-SmartHouse, Shelly). Freier Text; Geräte und Applikationen eines Herstellers schreiben ihn gleich, ein neuer Hersteller wird im PR geprüft. kind (openknx/third-party) leitet der Aggregator daraus ab.",
+      "description": "Hersteller, zugleich Anzeigename, in seiner Schreibweise (z. B. OpenKNX, Smart-MF, AB-SmartHouse, Shelly). Freier Text; publisher seiner Applikationen schreibt ihn gleich, ein neuer Hersteller wird im PR geprüft. kind (openknx/third-party) leitet der Aggregator daraus ab.",
       "type": "string",
       "pattern": "^\\S(?:.*\\S)?$",
       "maxLength": 40

@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-AccessControl",
   "name": "AccessControl",
   "productName": "Zutrittskontrolle",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "control",
   "status": "stable",
   "maintainer": "mumpf",

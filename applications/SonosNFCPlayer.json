@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-SonosNFCPlayer",
   "name": "SonosNFCPlayer",
   "productName": "Sonos NFC Player",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "mgeramb",

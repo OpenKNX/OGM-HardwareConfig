@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-StateEngine",
   "name": "StateEngine",
   "productName": "StateEngineDFA16",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "Abbildung von zustandsabhängigem Verhalten in KNX, konfigurierbar über die ETS.",
   "category": "universal",
   "status": "beta",

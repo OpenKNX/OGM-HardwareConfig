@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Nuki",
   "name": "Nuki",
   "productName": "Nuki",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "mgeramb",

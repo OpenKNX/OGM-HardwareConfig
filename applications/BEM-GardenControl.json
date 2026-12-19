@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/BEM-GardenControl",
   "name": "BEM-GardenControl",
   "productName": "GardenControl",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "other",
   "status": "stable",
   "maintainer": "Smart-MF",

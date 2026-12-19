@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-IP-Router",
   "name": "IP-Router",
   "productName": "IP-Router",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "IP-Router zur Realisierung von KNXnet/IP Kommunikation auf KNX Basis.",
   "category": "network",
   "status": "beta",

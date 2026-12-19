@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
   "name": "LeakageSensor",
   "productName": "Leckage-Sensor",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",

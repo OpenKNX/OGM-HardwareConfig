@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-NeoPixel",
   "name": "NeoPixel",
   "productName": "OpenKNX NeoPixel",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "actuator",
   "status": "beta",
   "maintainer": "GeminiServer",

@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Sonos",
   "name": "Sonos",
   "productName": "Sonos Steuerung",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "mgeramb",

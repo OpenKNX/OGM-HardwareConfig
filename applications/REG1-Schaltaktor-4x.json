@@ -5,12 +5,11 @@
   "repo": "https://github.com/OpenKNX/OAM-REG1-Schaltaktor-4x",
   "name": "REG1-Schaltaktor-4x",
   "productName": "REG1 Schaltaktor 4x",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "actuator",
   "status": "beta",
   "maintainer": "Ing-Dom",
   "links": {
-    "wiki": "https://device.openknx.de/REG1-SA-4xSELV",
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2007767-openknx-reg1-schaltaktor-4xselv-reg1-sa-4xselv"
   },
   "variants": {

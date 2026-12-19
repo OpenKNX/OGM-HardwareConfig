@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Dummy",
   "name": "Dummy",
   "productName": "Dummy",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "other",
   "status": "stable",
   "maintainer": "mumpf",

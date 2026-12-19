@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-HueGateway",
   "name": "HueGateway",
   "productName": "Hue Gateway",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "estebanri87",

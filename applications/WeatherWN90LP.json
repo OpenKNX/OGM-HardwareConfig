@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-WeatherWN90LP",
   "name": "WeatherWN90LP",
   "productName": "Wetterstation WN90LP",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "beta",
   "maintainer": "Ing-Dom",

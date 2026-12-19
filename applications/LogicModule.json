@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-LogicModule",
   "name": "LogicModule",
   "productName": "Logikmodul",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "LogicModule zur Realisierung von Logikfunktionen auf KNX Basis.",
   "category": "universal",
   "status": "deprecated",

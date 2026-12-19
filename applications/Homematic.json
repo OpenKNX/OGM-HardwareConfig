@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Homematic",
   "name": "Homematic",
   "productName": "Homematic GW",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "cornelius-koepp",

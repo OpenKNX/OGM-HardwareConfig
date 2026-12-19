@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-ShutterController",
   "name": "ShutterController",
   "productName": "Jalousiensteuerung",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "universal",
   "status": "stable",
   "maintainer": "mgeramb",

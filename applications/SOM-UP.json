@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/SOM-UP",
   "name": "SOM-UP",
   "productName": "Soundmodul",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "description": "SoundModule zur Realisierung von Audiofunktionen auf KNX Basis.",
   "category": "actuator",
   "status": "stable",

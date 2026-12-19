@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-InternetServices",
   "name": "InternetServices",
   "productName": "Internet Dienste",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "stable",
   "maintainer": "mgeramb",

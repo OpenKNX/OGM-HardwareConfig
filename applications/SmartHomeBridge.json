@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-SmartHomeBridge",
   "name": "SmartHomeBridge",
   "productName": "Smart Home Bridge",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "stable",
   "maintainer": "mgeramb",

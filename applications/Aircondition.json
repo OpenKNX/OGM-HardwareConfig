@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-Aircondition",
   "name": "Aircondition",
   "productName": "Klimaanlagen KNX Adapter",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "beta",
   "maintainer": "mgeramb",

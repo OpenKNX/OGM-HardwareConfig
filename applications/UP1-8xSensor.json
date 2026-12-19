@@ -5,12 +5,11 @@
   "repo": "https://github.com/OpenKNX/OAM-UP1-8xSensor",
   "name": "UP1-8xSensor",
   "productName": "UP1 8xSensor",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "stable",
   "maintainer": "Ing-Dom",
   "links": {
-    "wiki": "https://device.openknx.de/UP1-SEN-8x",
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren"
   },
   "variants": {

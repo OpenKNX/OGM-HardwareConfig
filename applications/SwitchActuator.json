@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-SwitchActuator",
   "name": "SwitchActuator",
   "productName": "Schaltaktor",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "actuator",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",

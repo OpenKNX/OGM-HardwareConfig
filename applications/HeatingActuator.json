@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
   "name": "HeatingActuator",
   "productName": "Heizungsaktor",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "actuator",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",

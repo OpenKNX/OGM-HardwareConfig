@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-SensorModule",
   "name": "SensorModule",
   "productName": "Sensormodul-Big",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "sensor",
   "status": "deprecated",
   "maintainer": "mumpf",

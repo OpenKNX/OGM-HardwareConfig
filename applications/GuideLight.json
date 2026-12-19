@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-GuideLight",
   "name": "GuideLight",
   "productName": "Orientierungslicht",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "other",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",

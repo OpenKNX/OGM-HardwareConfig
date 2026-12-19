@@ -5,7 +5,7 @@
   "repo": "https://github.com/OpenKNX/OAM-ModbusGateway",
   "name": "ModbusGateway",
   "productName": "Modbus-RTU-Gateway",
-  "vendor": "OpenKNX",
+  "publisher": "OpenKNX",
   "category": "gateway",
   "status": "stable",
   "maintainer": "Smart-MF",
