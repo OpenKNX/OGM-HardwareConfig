@@ -9,6 +9,7 @@
   "category": "actuator",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/451870721" },
   "variants": {
     "0xA607": { "type": "release" }
   }

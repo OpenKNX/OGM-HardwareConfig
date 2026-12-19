@@ -9,7 +9,10 @@
   "category": "sensor",
   "status": "deprecated",
   "maintainer": "mumpf",
-  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530" },
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/98530",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1808556-openknx-virtualpresence-release-vpm"
+  },
   "variants": {
     "0xA000": { "type": "release" },
     "0xA001": { "type": "dev" },

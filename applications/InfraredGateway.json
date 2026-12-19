@@ -10,6 +10,7 @@
   "category": "gateway",
   "status": "beta",
   "maintainer": "traxanos",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164108" },
   "variants": {
     "0xA400": { "type": "release" }
   }

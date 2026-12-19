@@ -9,6 +9,10 @@
   "category": "gateway",
   "status": "beta",
   "maintainer": "estebanri87",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/721616898",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2114649-beta-openknx-hue-gateway-powered-by-reg1-lan-tp-base"
+  },
   "variants": {
     "0xAD02": { "type": "release" }
   }

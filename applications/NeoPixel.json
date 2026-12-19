@@ -9,6 +9,11 @@
   "category": "actuator",
   "status": "beta",
   "maintainer": "GeminiServer",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/518782979",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2088552-oam-neopixel-%E2%80%93-in-farben-dein-zuhause-erstrahlen-soll",
+    "docs": "doc/Applikationsbeschreibung.md"
+  },
   "variants": {
     "0xAD00": { "type": "release" },
     "0xAD01": { "type": "dev" }

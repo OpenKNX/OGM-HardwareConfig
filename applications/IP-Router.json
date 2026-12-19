@@ -10,7 +10,10 @@
   "category": "network",
   "status": "beta",
   "maintainer": "Ing-Dom",
-  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357" },
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/524357",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1917749-openknx-ip-router"
+  },
   "variants": {
     "0xA11E": { "type": "dev" },
     "0xA11F": { "type": "release" }

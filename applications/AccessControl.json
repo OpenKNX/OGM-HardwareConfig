@@ -9,6 +9,10 @@
   "category": "control",
   "status": "stable",
   "maintainer": "mumpf",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/6553602",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1954741-openknx-fingerprint"
+  },
   "variants": {
     "0xA600": { "type": "release" },
     "0xA601": { "type": "dev" }

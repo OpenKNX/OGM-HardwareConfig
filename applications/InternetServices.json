@@ -9,6 +9,7 @@
   "category": "gateway",
   "status": "stable",
   "maintainer": "mgeramb",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/274464772" },
   "variants": {
     "0xAE2D": { "type": "dev" },
     "0xAE2E": { "type": "release" }

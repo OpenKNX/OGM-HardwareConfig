@@ -9,7 +9,10 @@
   "category": "universal",
   "status": "stable",
   "maintainer": "mgeramb",
-  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088" },
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164088",
+    "docs": "doc/Applikationsbeschreibung.md"
+  },
   "variants": {
     "0xAE31": { "type": "dev" },
     "0xAE32": { "type": "release" }

@@ -9,6 +9,10 @@
   "category": "gateway",
   "status": "stable",
   "maintainer": "Smart-MF",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/95223810",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1819995-openknx-modbus-rtu-gateway"
+  },
   "variants": {
     "0xA230": { "type": "release" }
   }

@@ -9,6 +9,10 @@
   "category": "gateway",
   "status": "stable",
   "maintainer": "mgeramb",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/188088323",
+    "docs": "doc/Applikationsbeschreibung.md"
+  },
   "variants": {
     "0xAE29": { "type": "dev" },
     "0xAE2A": { "type": "release" }

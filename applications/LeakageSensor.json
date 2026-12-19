@@ -9,6 +9,7 @@
   "category": "sensor",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/836796417" },
   "variants": {
     "0xA60A": { "type": "release" }
   }
