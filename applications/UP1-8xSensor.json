@@ -9,6 +9,10 @@
   "category": "sensor",
   "status": "stable",
   "maintainer": "Ing-Dom",
+  "links": {
+    "wiki": "https://device.openknx.de/UP1-SEN-8x",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren"
+  },
   "variants": {
     "0xA102": { "type": "release" },
     "0xA103": { "type": "dev" }
