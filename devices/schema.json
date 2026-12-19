@@ -37,8 +37,10 @@
       "not": { "enum": ["0x0000", "0xFFFF"] }
     },
     "vendor": {
-      "description": "Hersteller, zugleich Anzeigename. kind (openknx/third-party) leitet der Aggregator daraus ab.",
-      "enum": ["OpenKNX"]
+      "description": "Hersteller, zugleich Anzeigename, in seiner Schreibweise (z. B. OpenKNX, Smart-MF, AB-SmartHouse, Shelly). Freier Text; Geräte und Applikationen eines Herstellers schreiben ihn gleich, ein neuer Hersteller wird im PR geprüft. kind (openknx/third-party) leitet der Aggregator daraus ab.",
+      "type": "string",
+      "pattern": "^\\S(?:.*\\S)?$",
+      "maxLength": 40
     },
     "maintainer": {
       "description": "GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos (CI prüft, dass es das Konto gibt).",
@@ -107,9 +109,9 @@
       "enum":["planned", "alpha", "beta", "stable", "deprecated"]
     },
     "availability": {
-      "description": "Bezugsform, wie das Gerät angeboten wird oder wurde: opensource = EDA/CAD-Quellen unter offener Lizenz, kit = Bausatz, pcb = (ggf. teilbestückte) Platine. Bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt status deprecated.",
+      "description": "Bezugsform, wie das Gerät angeboten wird oder wurde: opensource = EDA/CAD-Quellen unter offener Lizenz, kit = Bausatz, pcb = (ggf. teilbestückte) Platine, device = fertig aufgebautes Gerät (z. B. handelsüblich, mit aufgespielter OpenKNX-Firmware). Bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt status deprecated.",
       "type": "array",
-      "items": { "enum": ["opensource", "kit", "pcb"] },
+      "items": { "enum": ["opensource", "kit", "pcb", "device"] },
       "minItems": 1,
       "uniqueItems": true
     },

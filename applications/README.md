@@ -12,8 +12,8 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 ## Aufbau
 
 - `applications/<name>.json`: eine Datei je Applikation, Dateiname = `name`, flach.
-- `applications/schema.json`: JSON-Schema; die Werte für `vendor` stehen in `devices/schema.json` und gelten für
-  Geräte und Applikationen.
+- `applications/schema.json`: JSON-Schema; `vendor` übernimmt es aus `devices/schema.json` (freier Text, gleiche Regel
+  wie bei den Geräten).
 
 ```json
 {
@@ -43,7 +43,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
 | `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
-| `vendor` | ja | Anbieter, Werteliste in `devices/schema.json` |
+| `vendor` | ja | Anbieter, zugleich Anzeigename; freier Text wie bei den Geräten, in derselben Schreibweise; ein neuer Anbieter wird im PR geprüft |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
 | `category` | ja | `universal` (Logik, Mehrfachfunktionen), `sensor`, `actuator`, `gateway` (fremde Busse und Systeme), `network` (KNX-IP-Router und -Schnittstellen), `control` (Taster, Bediengeräte), `other` |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |

@@ -58,7 +58,7 @@
           "$ref": "#/$defs/productName"
         },
         "vendor": {
-          "description": "Anbieter, zugleich Anzeigename; dieselbe Werteliste wie bei den Geräten. kind (openknx/third-party) leitet der Aggregator daraus ab.",
+          "description": "Anbieter, zugleich Anzeigename; freier Text wie bei den Geräten, in derselben Schreibweise. kind (openknx/third-party) leitet der Aggregator daraus ab.",
           "$ref": "../devices/schema.json#/properties/vendor"
         },
         "description": {

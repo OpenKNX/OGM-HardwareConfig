@@ -6,8 +6,8 @@ Toolbox / Gerätemanager und Wiki lesen daraus die Geräteübersicht.
 ## Aufbau
 
 - `devices/<DEVICE_ID>.json`: eine Datei je Gerät, flach, ohne Unterordner.
-- `devices/schema.json`: JSON-Schema für die Gerätedateien. Alle Wertelisten stehen hier, auch `vendor` und
-  `platform`; ein neuer Hersteller oder eine neue Plattform kommt per PR ins Schema.
+- `devices/schema.json`: JSON-Schema für die Gerätedateien. Alle Wertelisten stehen hier, auch `platform`; eine neue
+  Plattform kommt per PR ins Schema.
 
 Der Header bleibt die Quelle für `DEVICE_ID`, `DEVICE_NAME` und `DEVICE_NO`. Ein Gerät steht in der Registry, sobald seine
 Datei per PR angelegt ist; Makros ohne Datei (Hilfsmakros, Entwicklungsboards, Unveröffentlichtes) sind kein Fehler.
@@ -26,7 +26,7 @@ danach das Bild dort per PR einreichen.
 | `id` | ja | `DEVICE_ID`, gleich dem Dateinamen; `A-Z a-z 0-9 -`, ohne `_` (Trenner im Binary-Namen, siehe `applications/README.md`) |
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
 | `no` | ja | Gerätenummer, genau die `DEVICE_NO` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
-| `vendor` | ja | `OpenKNX` |
+| `vendor` | ja | Hersteller, zugleich Anzeigename, in seiner Schreibweise, z. B. `"OpenKNX"`, `"Smart-MF"`, `"AB-SmartHouse"`; höchstens 40 Zeichen. Geräte und Applikationen eines Herstellers schreiben ihn gleich; ein neuer Hersteller wird im PR geprüft |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos, z. B. `"Ing-Dom"` |
 | `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other` (Gruppen der Wiki-Geräteübersicht) |
 | `platform` | nein | `REG1`, `REG2`, `UP1` |
@@ -35,7 +35,7 @@ danach das Bild dort per PR einreichen.
 | `network` | ja | Anschlüsse zur Steuerungsebene, mindestens einer: `knx-tp`, `knx-rf`, `lan`, `wlan`, `spe`. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss |
 | `power` | ja | mögliche Versorgungen, jede reicht allein: `knx-tp` (KNX-Bus TP), `dc`, `ac`, `poe`, `usb` |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen; `deprecated` = nicht mehr erhältlich oder abgelöst |
-| `availability` | ja | Bezugsform, wie das Gerät angeboten wird oder wurde, mindestens einer von `opensource`, `kit`, `pcb`; bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt `status: deprecated` |
+| `availability` | ja | Bezugsform, wie das Gerät angeboten wird oder wurde, mindestens einer von `opensource` (EDA/CAD-Quellen unter offener Lizenz), `kit` (Bausatz), `pcb` (Platine), `device` (fertig aufgebautes Gerät); bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt `status: deprecated` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
 | `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
 | `links` | nein | `source` (Bezugsquelle), `forum` (Thread im knx-user-forum), `hardware` (Repo, Schaltplan), `wiki` (nur wenn abweichend von `https://device.openknx.de/<id>`; fehlt dort die Weiterleitung, hat das Gerät keinen Wiki-Link) |
