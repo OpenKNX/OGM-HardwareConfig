@@ -7,7 +7,7 @@
   "productName": "Zutrittskontrolle",
   "vendor": "OpenKNX",
   "category": "control",
-  "status": "beta",
+  "status": "stable",
   "maintainer": "mumpf",
   "variants": {
     "0xA600": { "type": "release" },

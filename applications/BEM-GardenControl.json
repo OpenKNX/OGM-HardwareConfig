@@ -6,7 +6,7 @@
   "name": "BEM-GardenControl",
   "productName": "GardenControl",
   "vendor": "OpenKNX",
-  "category": "actuator",
+  "category": "other",
   "status": "stable",
   "maintainer": "Smart-MF",
   "variants": {

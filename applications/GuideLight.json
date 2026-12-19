@@ -6,7 +6,7 @@
   "name": "GuideLight",
   "productName": "Orientierungslicht",
   "vendor": "OpenKNX",
-  "category": "actuator",
+  "category": "other",
   "status": "beta",
   "maintainer": "OpenKNXTestuser",
   "variants": {
