@@ -1,7 +1,7 @@
 # OGM-HardwareConfig
 
 Hardware-Definitionen für die OpenKNX-Firmware und Registry der Geräte und Applikationen. Aus `devices/` und
-`applications/` auf `v1` entsteht der Katalog auf catalog.openknx.de, den Toolbox und Wiki lesen.
+`applications/` auf `v1` entsteht der Katalog auf catalog.openknx.de, für die Verwendung in Tools (z.B. OpenKNX Toolbox) und zur automatisierten Dokumentationserstellung (z.B. OpenKNX Anwedner Wiki)
 
 | Pfad | Inhalt |
 | --- | --- |
@@ -10,13 +10,12 @@ Hardware-Definitionen für die OpenKNX-Firmware und Registry der Geräte und App
 | `applications/` | eine JSON-Datei je Applikation, siehe [applications/README.md](applications/README.md) |
 | `release/schema.json` | Schema von `data/openknx-release.json` im Release-Zip; die Datei erzeugt der Release-Build in OGM-Common |
 | `scripts/registry/` | Prüfungen der CI, auch lokal lauffähig |
-| `doc/datasheets/` | Datenblätter der Bauteile, auf die sich die Header beziehen |
 
 Firmware-Repos binden dieses Repo als `lib/OGM-HardwareConfig` ein.
 
 ## Branches
 
-- `v1`: maßgeblicher Stand. Änderungen nur per Pull Request; der Maintainer (`Ing-Dom`) merged.
+- `v1`: maßgeblicher Stand. Änderungen nur per Pull Request; der Maintainer merged.
 - `v1dev`: wird bei jedem Push auf `v1` automatisch auf `v1` vorgespult.
 
 ## Änderungen beitragen

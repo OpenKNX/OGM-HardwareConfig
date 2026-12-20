@@ -1,11 +1,11 @@
 # Änderungen an OGM-HardwareConfig
 
-Alle Änderungen kommen per Pull Request gegen `v1`. Niemand pusht direkt auf `v1`; der Maintainer (`Ing-Dom`) prüft
+Alle Änderungen kommen per Pull Request gegen `v1`. Niemand pusht direkt auf `v1`; der Maintainer prüft
 und merged.
 
 ## Ablauf
 
-1. Repo forken (Mitglieder der Organisation OpenKNX dürfen stattdessen hier einen Branch anlegen) und einen Branch
+1. Repo forken (Mitglieder der Organisation OpenKNX mit Schreibrechten dürfen stattdessen hier einen Branch anlegen) und einen Branch
    von `v1` abzweigen.
 2. Die Dateien ändern, die zum Fall gehören (Tabelle unten). Ein Pull Request behandelt ein Thema, z. B. ein Gerät.
 3. Optional lokal prüfen (unten).
@@ -18,7 +18,7 @@ und merged.
 5. Der Maintainer merged. Danach:
    - `v1dev` wird automatisch auf `v1` vorgespult.
    - Der Katalog auf catalog.openknx.de übernimmt `devices/` und `applications/` beim nächsten Lauf (alle zwei
-     Stunden). Toolbox und Wiki lesen ihn; ein neues Firmware-Release ist dafür nicht nötig.
+     Stunden).
    - Firmware nutzt geänderte Header erst, wenn ihr Repo `lib/OGM-HardwareConfig` auf den neuen Commit hebt. Dasselbe
      gilt für den Applikationseintrag, den der Release-Build als `application` ins Zip schreibt.
 
