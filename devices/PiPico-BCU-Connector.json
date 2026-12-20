@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "PiPico-BCU-Connector",
   "name": "OpenKNX PiPico BCU Connector",
   "no": "0x0005",

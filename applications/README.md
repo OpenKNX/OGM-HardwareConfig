@@ -18,7 +18,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "repo": "https://github.com/OpenKNX/OAM-Meter",
   "name": "Meter",
   "productName": "Zählermodul",
@@ -38,13 +38,13 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | Feld | Pflicht | Werte |
 | --- | --- | --- |
 | `$schema` | ja | `./schema.json` (Prüfung im Editor) |
-| `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v1` |
+| `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v1.0.0` |
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
 | `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
 | `publisher` | ja | Herausgeber der Applikation, zugleich Anzeigename, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. Bei einem Hersteller von Geräten wie dessen `vendor` geschrieben; ein neuer Herausgeber wird im PR geprüft |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
-| `category` | ja | `universal` (Logik, Mehrfachfunktionen), `sensor`, `actuator`, `gateway` (fremde Busse und Systeme), `network` (KNX-IP-Router und -Schnittstellen), `control` (Taster, Bediengeräte), `other` |
+| `category` | ja | `universal`, `sensor`, `actuator`, `gateway`, `network`, `control`, `other`, siehe [Kategorien](#kategorien) |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen in der Schreibweise des Kontos |
 | `links` | nein | `wiki`, `forum` als https-URL, `docs` als `.md`-Pfad relativ zum Repo |
@@ -52,6 +52,21 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `variants` | ja | je AppId (`0x` + vier Hexziffern in Großbuchstaben wie in `knxprod.h`) ein Objekt mit `type`: `release` oder `dev` |
 | `supersededBy` | nein | `name` der Nachfolger-Applikation |
 | `catalog` | nein | `basic` für den Basismodus |
+
+## Kategorien
+
+`category` bestimmt, unter welcher Überschrift die Applikation im Wiki und in der Toolbox gruppiert wird.
+Maßgeblich ist die Hauptfunktion.
+
+| `category` | Überschrift | Beispiele |
+| --- | --- | --- |
+| `universal` | Logik und Mehrfachfunktionen | LogicModule, RaumController, StateEngine |
+| `sensor` | Sensoren | PresenceModule, SensorModule |
+| `actuator` | Aktoren | SwitchActuator, LedDimmer-AB, HeatingActuator |
+| `gateway` | Gateways (fremde Busse und Systeme) | ModbusGateway, EnoceanGateway, GW-REG1-Dali |
+| `network` | KNX-IP-Router und -Schnittstellen | IP-Router |
+| `control` | Taster und Bediengeräte | UP1-Taster, TouchRound, AccessControl |
+| `other` | Sonstige | Dummy, GuideLight |
 
 ## Regeln
 
@@ -71,9 +86,19 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
   alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen. Ohne übernommene AppId
   gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
 - **Mehrere Applikationen in einem Repo:** je Applikation eine eigene Datei mit demselben `repo`.
-- **Basismodus** (`"catalog": "basic"`): für Applikationen, die sich nicht an diese Regeln halten. Erlaubt sind nur
-  `repo`, `name`, `productName`, `publisher`, `maintainer`, `catalog`, `description`, `links`, `translations`. Der Katalog
-  zeigt die Applikation mit Link zum Repo, ohne Varianten und Releases.
+- **Basismodus** (`"catalog": "basic"`): für externe Applikationen im OpenKNX ID-Bereich, siehe [Basismodus](#basismodus).
+
+## Basismodus
+
+Für externe Applikationen im OpenKNX ID-Bereich. Erlaubt sind nur `repo`, `name`, `productName`, `publisher`,
+`maintainer`, `catalog`, `description`, `links`, `translations`.
+
+Folgen im Katalog (catalog.openknx.de):
+
+- `applications.json` enthält die Applikation nur mit diesen Grunddaten und `"catalog": "basic"`, ohne `variants`,
+  `category` und `status`.
+- Die Releases des Repos werden nicht gelesen; `releases.json` enthält keine Releases der Applikation.
+- In `devices.json` steht die Applikation bei keinem Gerät.
 
 ## Prüfung
 

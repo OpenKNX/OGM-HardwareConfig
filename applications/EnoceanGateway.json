@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "repo": "https://github.com/OpenKNX/OAM-EnoceanGateway",
   "name": "EnoceanGateway",
   "productName": "KNX-Enocean-Gateway CH30",

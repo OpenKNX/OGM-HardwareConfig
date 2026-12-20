@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "REG1-LAN-Base",
   "name": "OpenKNX REG1 Basismodul LAN",
   "no": "0x0421",

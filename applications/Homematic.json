@@ -1,13 +1,13 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "repo": "https://github.com/OpenKNX/OAM-Homematic",
   "name": "Homematic",
   "productName": "Homematic GW",
   "publisher": "OpenKNX",
   "category": "gateway",
-  "status": "beta",
+  "status": "alpha",
   "maintainer": "cornelius-koepp",
   "variants": {
     "0xAC50": { "type": "release" }

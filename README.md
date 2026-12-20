@@ -1,39 +1,24 @@
 # OGM-HardwareConfig
 
-OpenKNX Hardware Definition Headers
+Hardware-Definitionen für die OpenKNX-Firmware und Registry der Geräte und Applikationen. Aus `devices/` und
+`applications/` auf `v1` entsteht der Katalog auf catalog.openknx.de, für die Verwendung in Tools (z.B. OpenKNX Toolbox) und zur automatisierten Dokumentationserstellung (z.B. OpenKNX Anwedner Wiki)
 
-## Regeln
+| Pfad | Inhalt |
+| --- | --- |
+| `include/HardwareConfig.h`, `include/HardwareConfig/` | Header: je Gerät ein Block mit `DEVICE_ID`, `DEVICE_NAME`, `DEVICE_NO` und den Pins, siehe [doc/header.md](doc/header.md) |
+| `devices/` | eine JSON-Datei je veröffentlichtem Gerät, siehe [devices/README.md](devices/README.md) |
+| `applications/` | eine JSON-Datei je Applikation, siehe [applications/README.md](applications/README.md) |
+| `release/schema.json` | Schema von `data/openknx-release.json` im Release-Zip; die Datei erzeugt der Release-Build in OGM-Common |
+| `scripts/registry/` | Prüfungen der CI, auch lokal lauffähig |
 
-Jede Geräte-Definition erfolgt als ein Block, abhängig von `DEVICE_<DeviceID-Macro>`:
-```
-#ifdef DEVICE_<DeviceID-Macro>
-    #define DEVICE_ID "<DeviceID>"
-    #define DEVICE_NAME "<DeviceName>"
-    
-    // Pindefinitionen
-    // #define PROG_LED_PIN 7
-    // etc. ...
-#endif
-```
+Firmware-Repos binden dieses Repo als `lib/OGM-HardwareConfig` ein.
 
+## Branches
 
-`<DeviceID>` darf aus a-z, A-Z, 0-9 und - bestehen, ohne `_` (Trenner im Binary-Namen `<name>_<deviceId>[_<info>]`, siehe `applications/README.md`). Hardware von Drittanbietern muss ein jeweilig einheitliches Präfix vorangestellt werden.  
-Maximallänge: am besten nicht länger als 16 Zeichen
-Beispiel: `PiPico-BCU-Connector` (OpenKNX) oder `SMARTMF-Modbus-RTU-3BE` (OpenKNX-Ready, Präfix SMARTMF)
+- `v1`: maßgeblicher Stand. Änderungen nur per Pull Request; der Maintainer merged.
+- `v1dev`: wird bei jedem Push auf `v1` automatisch auf `v1` vorgespult.
 
+## Änderungen beitragen
 
-`<DeviceID-Macro>` wird aus der `<DeviceID>` gebildet, wobei alle Kleinbuchstaben durch Großbuchstaben und - durch _ ersetzt werden.  
-Beispiel: `SMARTMF-Modbus-RTU-3BE` wird zu `SMARTMF_MODBUS_RTU_3BE` und somit zu `DEVICE_SMARTMF_MODBUS_RTU_3BE`
-
-
-`<DeviceName>` darf aus allen ASCII-Zeichen bestehen. Möglichst keine Klammern verwenden.
-Maximallänge: am besten nicht länger als 32 Zeichen
-
-## Wichtig:
-`<DeviceID>` und `<DeviceName>` müssen exakt so lauten, wie auch in der Geräteliste im Wiki definiert.  
-https://openknx.atlassian.net/wiki/spaces/OPENKNXDEV/database/131098?atl_f=PAGETREE
-
-
-## Work-in-progress !
-Regeln hinterfragen, ggf. abgestimmte Änderungen hier einpflegen.
-
+Anleitung mit allen Fällen (neues Gerät, Gerät ändern, neue Applikation oder AppId …):
+[doc/aenderungen.md](doc/aenderungen.md).

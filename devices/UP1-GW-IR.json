@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "UP1-GW-IR",
   "name": "OpenKNX UP1 Infrarot Gateway",
   "no": "0x0307",
