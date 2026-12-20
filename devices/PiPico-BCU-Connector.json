@@ -1,0 +1,23 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "PiPico-BCU-Connector",
+  "name": "OpenKNX PiPico BCU Connector",
+  "no": "0x0005",
+  "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
+  "category": "other",
+  "formFactor": { "type": "other" },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["opensource", "pcb"],
+  "description": "Der PiPico BCU Connector ist eine Adapter-Platine, die ein Raspberry Pi Pico Mikrocontroller-Board mit einer NanoBCU (oder MicroBCU) verbindet. Sie verfügt über einen KNX-Anschluss, einen Reset- und Prog-Taster sowie eine Prog-LED.",
+  "links": {
+    "source": "https://muster.ing-dom.de/Zubehoer/PiPico-BCU-Connector.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1805071-pipico-bcu-connector",
+    "hardware": "https://github.com/OpenKNX/OpenKNX/tree/main/Hardware/OpenKNX/PiPico_BCU_Connector"
+  }
+}

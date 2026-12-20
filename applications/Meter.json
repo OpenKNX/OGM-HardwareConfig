@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-Meter",
+  "name": "Meter",
+  "productName": "Zählermodul",
+  "publisher": "OpenKNX",
+  "description": "Zählerfunktionen: Impulszähler, Betriebsstunden, Zwischen- und Tarifzähler, Stromzähler per SML, Wireless M-Bus.",
+  "category": "sensor",
+  "status": "stable",
+  "maintainer": "traxanos",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/164120/Z+hlermodul",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1988477-openknx-z%C3%A4hlermodul-sml"
+  },
+  "variants": {
+    "0xA304": { "type": "release" }
+  }
+}

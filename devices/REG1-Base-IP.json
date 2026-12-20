@@ -1,0 +1,22 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "REG1-Base-IP",
+  "name": "OpenKNX REG1 Basismodul IP",
+  "no": "0x0420",
+  "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
+  "category": "universal",
+  "platform": "REG1",
+  "formFactor": { "type": "reg", "units": 1 },
+  "mcu": "RP2040",
+  "network": ["lan"],
+  "power": ["dc"],
+  "status": "deprecated",
+  "availability": ["opensource"],
+  "description": "KNX-IP Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit hohem Datenaufkommen und ohne IO-Bedarf. Auch für Anwendung abseits KNX anwendbar.",
+  "links": {
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-InternetServices",
+  "name": "InternetServices",
+  "productName": "Internet Dienste",
+  "publisher": "OpenKNX",
+  "category": "gateway",
+  "status": "stable",
+  "maintainer": "mgeramb",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/274464772" },
+  "variants": {
+    "0xAE2D": { "type": "dev" },
+    "0xAE2E": { "type": "release" }
+  }
+}

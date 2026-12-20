@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "AB-PRE-WALL",
+  "name": "AB-SmartHouse Presence Wall",
+  "no": "0x2403",
+  "vendor": "AB-SmartHouse",
+  "maintainer": "mumpf",
+  "category": "sensor",
+  "formFactor": { "type": "up", "frame": true },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["kit"],
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/70582273"
+  }
+}

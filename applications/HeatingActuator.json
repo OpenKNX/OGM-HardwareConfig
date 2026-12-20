@@ -1,0 +1,16 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-HeatingActuator",
+  "name": "HeatingActuator",
+  "productName": "Heizungsaktor",
+  "publisher": "OpenKNX",
+  "category": "actuator",
+  "status": "beta",
+  "maintainer": "OpenKNXTestuser",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/501055489" },
+  "variants": {
+    "0xA606": { "type": "release" }
+  }
+}

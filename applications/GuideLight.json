@@ -1,0 +1,15 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-GuideLight",
+  "name": "GuideLight",
+  "productName": "Orientierungslicht",
+  "publisher": "OpenKNX",
+  "category": "other",
+  "status": "beta",
+  "maintainer": "OpenKNXTestuser",
+  "variants": {
+    "0xA609": { "type": "release" }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/applications/schema.json",
+  "title": "OpenKNX Applikationsliste: applications/<name>.json",
+  "description": "Eine Datei je Applikation; mehrere Applikationen eines Repos haben je eine Datei mit demselben repo. Basismodus (catalog: basic): nur Grunddaten, keine Varianten. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = name + .json, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, kein name nur in Groß-/Kleinschreibung verschieden, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "OpenKnxContentType",
+    "OpenKnxFormatVersion",
+    "repo"
+  ],
+  "properties": {
+    "$schema": {
+      "description": "Verweis auf das Schema neben der Datei, für die Prüfung im Editor.",
+      "const": "./schema.json"
+    },
+    "OpenKnxContentType": {
+      "description": "Inhaltstyp, Kopf aller OpenKNX-JSONs.",
+      "const": "OpenKNX/Application"
+    },
+    "OpenKnxFormatVersion": {
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs: v und SemVer (vMAJOR.MINOR.PATCH), beginnt bei v1.0.0; MAJOR steigt bei einer inkompatiblen Änderung.",
+      "type": "string",
+      "pattern": "^v[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "repo": {
+      "description": "Volle URL des GitHub-Repos; mehrere Applikationen eines Repos haben dasselbe repo.",
+      "type": "string",
+      "pattern": "^https://github\\.com/[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]+$"
+    }
+  },
+  "$ref": "#/$defs/application",
+  "unevaluatedProperties": false,
+  "$defs": {
+    "application": {
+      "type": "object",
+      "required": [
+        "name",
+        "productName",
+        "publisher",
+        "maintainer"
+      ],
+      "properties": {
+        "name": {
+          "description": "Technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname ohne .json; das GitHub-Repo heißt im Regelfall OAM-<name>. Ohne _ (Trenner im Binary-Namen <name>_<deviceId>[_<info>]); einziger Altfall EnoceanGateway_V2.",
+          "type": "string",
+          "anyOf": [
+            { "pattern": "^[A-Za-z0-9][A-Za-z0-9.-]*$" },
+            { "const": "EnoceanGateway_V2" }
+          ],
+          "not": {
+            "pattern": "^OAM-"
+          }
+        },
+        "productName": {
+          "description": "Deutscher Anzeigename = ProductName in op:ETS (case-sensitiv), gleich für alle Varianten; ein anderer ProductName ist eine eigene Applikation.",
+          "$ref": "#/$defs/productName"
+        },
+        "publisher": {
+          "description": "Herausgeber der Applikation, zugleich Anzeigename, in seiner Schreibweise (z. B. OpenKNX, Smart-MF); freier Text, bei einem Hersteller von Geräten wie dessen vendor geschrieben. Ein neuer Herausgeber wird im PR geprüft. kind (openknx/third-party) leitet der Aggregator daraus ab.",
+          "type": "string",
+          "pattern": "^\\S(?:.*\\S)?$",
+          "maxLength": 40
+        },
+        "description": {
+          "description": "Deutsch. Höchstens 400 Zeichen und 4 Zeilen.",
+          "$ref": "#/$defs/description"
+        },
+        "category": {
+          "description": "Gruppe im Wiki und in der Toolbox: universal = Logik und Mehrfachfunktionen, sensor = Sensoren, actuator = Aktoren, gateway = Gateways (fremde Busse und Systeme), network = KNX-IP-Router und -Schnittstellen, control = Taster und Bediengeräte, other = Sonstige.",
+          "enum": [
+            "universal",
+            "sensor",
+            "actuator",
+            "gateway",
+            "network",
+            "control",
+            "other"
+          ]
+        },
+        "status": {
+          "description": "Reifegrad der Applikation, nicht einer Version. archived kommt aus GitHub.",
+          "enum": [
+            "planned",
+            "alpha",
+            "beta",
+            "stable",
+            "deprecated"
+          ]
+        },
+        "maintainer": {
+          "description": "Ein GitHub-Benutzername in der Schreibweise des Kontos.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$"
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "wiki": {
+              "description": "Wiki-Seite der Applikation.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "forum": {
+              "description": "Projekt-Thread im knx-user-forum.",
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "docs": {
+              "description": "Applikationsbeschreibung als Pfad relativ zum Repo (der Aggregator macht eine URL auf den Default-Branch daraus).",
+              "type": "string",
+              "pattern": "^(?![/\\\\])(?!.*://)(?!.*\\.\\.)[^\\s]+\\.md$"
+            }
+          }
+        },
+        "translations": {
+          "description": "Reserve für eine spätere Übersetzung, vorerst nicht befüllt: productName und description, Schlüssel = ISO 639-1 außer de.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$",
+            "not": {
+              "const": "de"
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "minProperties": 1,
+            "properties": {
+              "productName": {
+                "$ref": "#/$defs/productName"
+              },
+              "description": {
+                "$ref": "#/$defs/description"
+              }
+            }
+          }
+        },
+        "variants": {
+          "description": "Je AppId (OpenKnxId << 8 | ApplicationNumber, vierstellig hex, Großbuchstaben) eine Variante mit eigener Haupt-XML, auch ohne Release. Interne Entwickler-IDs (OpenKnxId 0xAF) gehören nicht hierher. Name und Anzeigetext der Variante stehen nicht hier, sondern als BuildSuffix und BuildSuffixText in op:ETS. Beta ist keine Variante.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^0x[0-9A-F]{4}$",
+            "not": {
+              "enum": [
+                "0x0000",
+                "0xFFFF"
+              ]
+            }
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "description": "Typ der Variante: release oder dev; dev genau dann, wenn BuildSuffix der Variante auf -Dev endet.",
+                "enum": [
+                  "release",
+                  "dev"
+                ]
+              }
+            }
+          }
+        },
+        "supersededBy": {
+          "description": "name der Nachfolger-Applikation. Erlaubt dieselbe AppId in beiden Einträgen (Übernahme für das ETS-Update); der Release-Build nimmt dann den Eintrag ohne supersededBy.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+        },
+        "catalog": {
+          "description": "basic = Basismodus: nur Grunddaten im Katalog, keine Varianten und Releases. Fehlt das Feld, gilt der volle Eintrag.",
+          "const": "basic"
+        }
+      },
+      "if": {
+        "required": [
+          "catalog"
+        ]
+      },
+      "then": {
+        "properties": {
+          "category": false,
+          "status": false,
+          "variants": false,
+          "supersededBy": false
+        }
+      },
+      "else": {
+        "required": [
+          "category",
+          "status",
+          "variants"
+        ]
+      }
+    },
+    "productName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400,
+      "pattern": "^[^\\n]*(\\n[^\\n]*){0,3}$"
+    }
+  }
+}

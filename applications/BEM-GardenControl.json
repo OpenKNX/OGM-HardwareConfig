@@ -1,0 +1,15 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/BEM-GardenControl",
+  "name": "BEM-GardenControl",
+  "productName": "GardenControl",
+  "publisher": "OpenKNX",
+  "category": "other",
+  "status": "stable",
+  "maintainer": "Smart-MF",
+  "variants": {
+    "0xA210": { "type": "release" }
+  }
+}

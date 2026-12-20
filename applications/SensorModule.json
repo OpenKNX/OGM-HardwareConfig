@@ -1,0 +1,19 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-SensorModule",
+  "name": "SensorModule",
+  "productName": "Sensormodul-Big",
+  "publisher": "OpenKNX",
+  "category": "sensor",
+  "status": "deprecated",
+  "maintainer": "mumpf",
+  "supersededBy": "RaumController",
+  "variants": {
+    "0xA010": { "type": "release" },
+    "0xA011": { "type": "dev" },
+    "0xA012": { "type": "release" },
+    "0xA040": { "type": "release" }
+  }
+}

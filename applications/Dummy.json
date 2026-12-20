@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-Dummy",
+  "name": "Dummy",
+  "productName": "Dummy",
+  "publisher": "OpenKNX",
+  "category": "other",
+  "status": "stable",
+  "maintainer": "mumpf",
+  "variants": {
+    "0xA004": { "type": "release" },
+    "0xA005": { "type": "release" },
+    "0xA006": { "type": "release" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "UP1-SEN-8x",
+  "name": "OpenKNX UP1 8xSensor",
+  "no": "0x0320",
+  "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
+  "category": "sensor",
+  "platform": "UP1",
+  "formFactor": { "type": "up", "frame": false },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["opensource", "kit", "pcb"],
+  "description": "KNX-TP1 Unterputz-Sensormodul mit 8 herausgeführten I2C-Kanälen, 3.3V und GND. Technisch sind 16 ESD-geschützte GPIOs mit optionalen PullUps auf den externen Klemmen verfügbar.",
+  "links": {
+    "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-UP1-SEN-8x.html",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1804897-sen-up1-8xth-8fach-sensormodul-f%C3%BCr-temperatur-luftfeuchte-und-luftdrucksensoren",
+    "hardware": "https://github.com/OpenKNX/OpenKNX-UP1"
+  }
+}

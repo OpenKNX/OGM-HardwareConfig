@@ -1,0 +1,16 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-LeakageSensor",
+  "name": "LeakageSensor",
+  "productName": "Leckage-Sensor",
+  "publisher": "OpenKNX",
+  "category": "sensor",
+  "status": "beta",
+  "maintainer": "OpenKNXTestuser",
+  "links": { "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/836796417" },
+  "variants": {
+    "0xA60A": { "type": "release" }
+  }
+}

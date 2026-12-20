@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-Nuki",
+  "name": "Nuki",
+  "productName": "Nuki",
+  "publisher": "OpenKNX",
+  "category": "gateway",
+  "status": "beta",
+  "maintainer": "mgeramb",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/316112917",
+    "docs": "doc/Applikationsbeschreibung.md"
+  },
+  "variants": {
+    "0xAE37": { "type": "dev" },
+    "0xAE38": { "type": "release" }
+  }
+}

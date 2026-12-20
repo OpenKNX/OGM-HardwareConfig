@@ -1,0 +1,20 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-WeatherWN90LP",
+  "name": "WeatherWN90LP",
+  "productName": "Wetterstation WN90LP",
+  "publisher": "OpenKNX",
+  "category": "sensor",
+  "status": "beta",
+  "maintainer": "Ing-Dom",
+  "links": {
+    "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/247365637",
+    "forum": "https://knx-user-forum.de/forum/projektforen/openknx/2060731-openknx-applikation-wetterstation-wn90lp"
+  },
+  "variants": {
+    "0xA128": { "type": "release" },
+    "0xA129": { "type": "dev" }
+  }
+}

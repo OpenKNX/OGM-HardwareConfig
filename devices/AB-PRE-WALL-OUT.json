@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "AB-PRE-WALL-OUT",
+  "name": "AB-SmartHouse Presence Wall Outside",
+  "no": "0x2404",
+  "vendor": "AB-SmartHouse",
+  "maintainer": "mumpf",
+  "category": "sensor",
+  "formFactor": { "type": "up", "frame": true },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "stable",
+  "availability": ["kit"]
+}

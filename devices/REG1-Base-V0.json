@@ -1,0 +1,22 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "REG1-Base-V0",
+  "name": "OpenKNX REG1 Basismodul V0",
+  "no": "0x0408",
+  "vendor": "OpenKNX",
+  "maintainer": "Ing-Dom",
+  "category": "universal",
+  "platform": "REG1",
+  "formFactor": { "type": "reg", "units": 1 },
+  "mcu": "RP2040",
+  "network": ["knx-tp"],
+  "power": ["knx-tp"],
+  "status": "deprecated",
+  "availability": ["opensource"],
+  "description": "KNX-TP1 Reiheneinbaugerät für 35mm Hutschiene. Ideale Basis für Applikationen mit keinem oder wenig IO-Bedarf.\n1x 4Pin Sensoranschluss UART/I2C incl. 3.3V Versorgung auf steckbarer 3.5mm Schraubklemme",
+  "links": {
+    "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
+  }
+}
