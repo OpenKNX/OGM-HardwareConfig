@@ -8,7 +8,7 @@
   "publisher": "OpenKNX",
   "description": "Abbildung von zustandsabhängigem Verhalten in KNX, konfigurierbar über die ETS.",
   "category": "universal",
-  "status": "beta",
+  "status": "stable",
   "maintainer": "cornelius-koepp",
   "links": {
     "wiki": "https://openknx.atlassian.net/wiki/spaces/OpenKNX/pages/86474753/Zustandsautomaten+StateEngine",
