@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "repo": "https://github.com/OpenKNX/OAM-UP1-Taster",
   "name": "UP1-Taster",
   "productName": "UP1 Taster",

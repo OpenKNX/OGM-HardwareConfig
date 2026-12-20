@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "AB-PRE-WALL",
   "name": "AB-SmartHouse Presence Wall",
   "no": "0x2403",

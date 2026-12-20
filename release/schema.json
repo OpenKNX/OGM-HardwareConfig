@@ -12,9 +12,9 @@
       "const": "OpenKNX/Release"
     },
     "OpenKnxFormatVersion": {
-      "description": "Formatversion, Kopf aller OpenKNX-JSONs: v und eine ganze Zahl ab 1, steigt bei jeder Formatänderung.",
+      "description": "Formatversion, Kopf aller OpenKNX-JSONs: v und SemVer (vMAJOR.MINOR.PATCH), beginnt bei v1.0.0; MAJOR steigt bei einer inkompatiblen Änderung.",
       "type": "string",
-      "pattern": "^v[1-9][0-9]*$"
+      "pattern": "^v[1-9][0-9]*\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
     },
     "appId": {
       "description": "AppId der Variante: MAIN_OpenKnxId << 8 | MAIN_ApplicationNumber aus include/knxprod.h, vierstellig hex. Fehlt, wenn die Defines fehlen.",

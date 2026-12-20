@@ -18,7 +18,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Application",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "repo": "https://github.com/OpenKNX/OAM-Meter",
   "name": "Meter",
   "productName": "Zählermodul",
@@ -38,7 +38,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | Feld | Pflicht | Werte |
 | --- | --- | --- |
 | `$schema` | ja | `./schema.json` (Prüfung im Editor) |
-| `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v1` |
+| `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v1.0.0` |
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
 | `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |

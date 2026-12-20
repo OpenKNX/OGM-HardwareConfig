@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "UP1-PM-HF",
   "name": "OpenKNX UP1 Präsenzmelder+",
   "no": "0x0330",
