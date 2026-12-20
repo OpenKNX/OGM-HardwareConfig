@@ -86,9 +86,19 @@ Maßgeblich ist die Hauptfunktion.
   alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen. Ohne übernommene AppId
   gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
 - **Mehrere Applikationen in einem Repo:** je Applikation eine eigene Datei mit demselben `repo`.
-- **Basismodus** (`"catalog": "basic"`): für externe Applikationen im OpenKNX ID-Bereich. Erlaubt sind nur
-  `repo`, `name`, `productName`, `publisher`, `maintainer`, `catalog`, `description`, `links`, `translations`. Der Katalog
-  zeigt die Applikation mit Link zum Repo, ohne Varianten und Releases.
+- **Basismodus** (`"catalog": "basic"`): für externe Applikationen im OpenKNX ID-Bereich, siehe [Basismodus](#basismodus).
+
+## Basismodus
+
+Für externe Applikationen im OpenKNX ID-Bereich. Erlaubt sind nur `repo`, `name`, `productName`, `publisher`,
+`maintainer`, `catalog`, `description`, `links`, `translations`.
+
+Folgen im Katalog (catalog.openknx.de):
+
+- `applications.json` enthält die Applikation nur mit diesen Grunddaten und `"catalog": "basic"`, ohne `variants`,
+  `category` und `status`.
+- Die Releases des Repos werden nicht gelesen; `releases.json` enthält keine Releases der Applikation.
+- In `devices.json` steht die Applikation bei keinem Gerät.
 
 ## Prüfung
 
