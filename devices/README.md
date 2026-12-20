@@ -74,15 +74,14 @@ Sie steht im Header-Block und, wenn das Gerät in der Registry ist, als Pflichtf
 - Eindeutig über alle Geräte, auch gegenüber den `DEVICE_HW_ID`-Werten anderer Geräte.
 - Eine Nummer wird nie geändert und nie neu vergeben, auch nicht nach dem Entfernen eines Geräts.
 - Schema `0xHUVV`: `H` Hauptgruppe, `U` Untergruppe (Plattform bzw. Hersteller), `VV` Gerät. Ein neues Gerät nimmt die
-  nächste freie Nummer seiner Untergruppe, ein neuer Hersteller die nächste freie Untergruppe.
+  nächste freie Nummer seiner Untergruppe, für neue Bereiche ist ein Issue zu erstellen.
 
 | Bereich | Inhalt |
 | --- | --- |
-| `0x0___` | Geräte von Ing-Dom; mit Artikelnummer im Shop diese in Hex-Schreibweise (Artikel 0340 → `0x0340`) |
+| `0x0___` | Geräte von Ing-Dom mit Artikelnummer |
 | `0x1___` | weitere OpenKNX-Hardware, je Plattform eine Untergruppe: `0x11` REG2-PiPico, `0x13` Xiao |
 | `0x2___` | Drittanbieter, je Hersteller eine Untergruppe: `0x20` Gledopto, `0x21` QuinLED, `0x22` Adafruit, `0x23` Smart-MF, `0x24` AB-SmartHouse, `0x25` Shelly |
-| `0x3___` | Community-Geräte |
-| `0x4___`–`0xF___` | reserviert |
+| `0x3___`–`0xF___` | reserviert |
 
 ## Prüfung
 
