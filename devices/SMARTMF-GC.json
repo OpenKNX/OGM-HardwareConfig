@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "OpenKnxContentType": "OpenKNX/Device",
-  "OpenKnxFormatVersion": "v1",
+  "OpenKnxFormatVersion": "v1.0.0",
   "id": "SMARTMF-GC",
   "name": "Smart-MF GardenControl",
   "no": "0x230D",
