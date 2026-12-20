@@ -48,7 +48,8 @@ Ein Gerät bekommt eine Datei in `devices/`, wenn alle drei gelten:
 
 Die Gerätenummer `DEVICE_NO` folgt dem Schema in
 [devices/README.md](../devices/README.md#gerätenummer-device_no): die nächste freie Nummer in der Untergruppe des
-Herstellers. Eine Nummer wird nie geändert und nie neu vergeben.
+Herstellers. Hat der Hersteller noch keine Untergruppe, vorher ein Issue erstellen. Eine Nummer wird nie geändert und nie
+neu vergeben.
 
 `links.wiki` nur eintragen, wenn `https://device.openknx.de/<DEVICE_ID>` nicht auf die Wiki-Seite weiterleitet.
 
