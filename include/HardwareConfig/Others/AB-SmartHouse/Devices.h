@@ -104,6 +104,7 @@
 
 #ifdef DEVICE_AB_PRE_WALL_OUT
     #define DEVICE_ID "AB-PRE-WALL-OUT"
+    #define DEVICE_NO 0x2404
     #define HARDWARE_NAME "AB-PRE-WALL-OUT"
     #define DEVICE_NAME "AB-SmartHouse Presence Wall Outside"
     #define PROG_LED_PIN 10
