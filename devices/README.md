@@ -47,7 +47,7 @@ danach das Bild dort per PR einreichen.
 | `category` | Überschrift im Wiki | Beispiele |
 | --- | --- | --- |
 | `universal` | Universal- / Logikmodule | REG1-Base, REG1-LAN-Base |
-| `gateway` | Gateways und Koppler (bei Drittanbietern: Gateways, Koppler und Busspannungsversorgungen) | REG1-Dali, REG1-LAN-TP-Base, UP1-GW-IR |
+| `gateway` | Gateways und Koppler | REG1-Dali, REG1-LAN-TP-Base, UP1-GW-IR |
 | `sensor` | Sensormodule | UP1-SEN-8x, REG1-SEN-Multi, AB-PRE |
 | `actuator` | Aktormodule | REG1-SA-4xSELV |
 | `binary-input` | Binäreingänge | |
