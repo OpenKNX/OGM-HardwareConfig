@@ -68,7 +68,7 @@
           "$ref": "#/$defs/description"
         },
         "category": {
-          "description": "universal = Logik und Mehrfachfunktionen, sensor, actuator, gateway = fremde Busse und Systeme, network = KNX-IP-Router und -Schnittstellen, control = Taster und Bediengeräte, other.",
+          "description": "Gruppe im Wiki und in der Toolbox: universal = Logik und Mehrfachfunktionen, sensor = Sensoren, actuator = Aktoren, gateway = Gateways (fremde Busse und Systeme), network = KNX-IP-Router und -Schnittstellen, control = Taster und Bediengeräte, other = Sonstige.",
           "enum": [
             "universal",
             "sensor",

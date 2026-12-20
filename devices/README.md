@@ -28,17 +28,34 @@ danach das Bild dort per PR einreichen.
 | `no` | ja | Gerätenummer, genau die `DEVICE_NO` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
 | `vendor` | ja | Hersteller, zugleich Anzeigename, in seiner Schreibweise, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. `publisher` seiner Applikationen schreibt ihn gleich; ein neuer Hersteller wird im PR geprüft |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen für das Gerät, in der Schreibweise des Kontos, z. B. `"Ing-Dom"` |
-| `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other` (Gruppen der Wiki-Geräteübersicht) |
+| `category` | ja | `universal`, `gateway`, `sensor`, `actuator`, `binary-input`, `control`, `other`, siehe [Kategorien](#kategorien) |
 | `platform` | nein | `REG1`, `REG2`, `UP1` |
 | `formFactor` | ja | `type`: `reg`, `up`, `ap`, `other`; `units` (Teilungseinheiten) Pflicht bei `reg`, sonst nicht erlaubt; `frame` Pflicht bei `up` (`true` = mit Tragring auf der Dose, im Schalterprogramm; `false` = in der Dose), sonst nicht erlaubt |
 | `mcu` | ja | `RP2040`, `RP2350`, `ESP32`, `ESP32-S3` |
-| `network` | ja | Anschlüsse zur Steuerungsebene, mindestens einer: `knx-tp`, `knx-rf`, `lan`, `wlan`, `spe`. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss |
+| `network` | ja | Anschlüsse zur Steuerungsebene, mindestens einer: `knx-tp`, `knx-rf`, `lan`, `wlan`. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss |
 | `power` | ja | mögliche Versorgungen, jede reicht allein: `knx-tp` (KNX-Bus TP), `dc`, `ac`, `poe`, `usb` |
 | `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Hardware, unabhängig von den Applikationen; `deprecated` = nicht mehr erhältlich oder abgelöst |
 | `availability` | ja | Bezugsform, wie das Gerät angeboten wird oder wurde, mindestens einer von `opensource` (EDA/CAD-Quellen unter offener Lizenz), `kit` (Bausatz), `pcb` (Platine), `device` (fertig aufgebautes Gerät); bleibt bei einem nicht mehr erhältlichen Gerät stehen, das sagt `status: deprecated` |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
 | `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "name"?, "description"? } }`, Sprachcode nach ISO 639-1, nicht `de` |
 | `links` | nein | `source` (Bezugsquelle), `forum` (Thread im knx-user-forum), `hardware` (Repo, Schaltplan), `wiki` (nur wenn abweichend von `https://device.openknx.de/<id>`; fehlt dort die Weiterleitung, hat das Gerät keinen Wiki-Link) |
+
+## Kategorien
+
+`category` bestimmt, unter welcher Überschrift das Gerät in der Geräteübersicht im Wiki steht.
+
+| `category` | Überschrift im Wiki | Beispiele |
+| --- | --- | --- |
+| `universal` | Universal- / Logikmodule | REG1-Base, REG1-LAN-Base |
+| `gateway` | Gateways und Koppler (bei Drittanbietern: Gateways, Koppler und Busspannungsversorgungen) | REG1-Dali, REG1-LAN-TP-Base, UP1-GW-IR |
+| `sensor` | Sensormodule | UP1-SEN-8x, REG1-SEN-Multi, AB-PRE |
+| `actuator` | Aktormodule | REG1-SA-4xSELV |
+| `binary-input` | Binäreingänge | |
+| `control` | Taster und Bediengeräte | UP1-TAS-4x, AB-BUT-GIR |
+| `other` | Sonstige | PiPico-BCU-Connector |
+
+Geräte mit `status` `deprecated` stehen auf der Seite der OpenKNX-Geräte unter „alte Geräte“; das ergibt sich aus
+dem Status, nicht aus `category`.
 
 ## Gerätenummer (`DEVICE_NO`)
 
