@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "SMARTMF-GC",
   "name": "Smart-MF GardenControl",
-  "no": "0x5001",
+  "no": "0x230D",
   "vendor": "Smart-MF",
   "maintainer": "Smart-MF",
   "category": "actuator",
