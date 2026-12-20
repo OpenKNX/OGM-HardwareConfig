@@ -23,7 +23,7 @@
 
 #ifdef DEVICE_AB_BUT_GIR
     #define DEVICE_ID "AB-BUT-GIR"
-    #define DEVICE_NO 0x5104
+    #define DEVICE_NO 0x2400
     #define DEVICE_NAME "AB-SmartHouse Push Buttons for Gira"
     #define INFO_LED_PIN 11
     #define INFO_LED_PIN_ACTIVE_ON HIGH
@@ -81,7 +81,7 @@
 #ifdef DEVICE_AB_PRE
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE"
-    #define DEVICE_NO 0x5101
+    #define DEVICE_NO 0x2401
     #define HARDWARE_NAME "AB-PRE"
     #define DEVICE_NAME "AB-SmartHouse Presence MultiSensor"
 #endif
@@ -89,7 +89,7 @@
 #ifdef DEVICE_AB_PRE_MR16
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE-MR16"
-    #define DEVICE_NO 0x5102
+    #define DEVICE_NO 0x2402
     #define HARDWARE_NAME "AB-PRE-MR16"
     #define DEVICE_NAME "AB-SmartHouse Presence MR16"
 #endif
@@ -97,7 +97,7 @@
 #ifdef DEVICE_AB_PRE_WALL
     #define DEVICE_AB_PRE_BASE
     #define DEVICE_ID "AB-PRE-WALL"
-    #define DEVICE_NO 0x5103
+    #define DEVICE_NO 0x2403
     #define HARDWARE_NAME "AB-PRE-WALL"
     #define DEVICE_NAME "AB-SmartHouse Presence Wall"
 #endif
@@ -350,7 +350,7 @@
 
 #ifdef DEVICE_AB_ACC
     #define DEVICE_ID "AB-ACC"
-    #define DEVICE_NO 0x5105
+    #define DEVICE_NO 0x2407
     #define DEVICE_NAME "AB-SmartHouse Access Control"
     #define INFO_LED_PIN 11
     #define INFO_LED_PIN_ACTIVE_ON HIGH

@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "AB-PRE",
   "name": "AB-SmartHouse Presence MultiSensor",
-  "no": "0x5101",
+  "no": "0x2401",
   "vendor": "AB-SmartHouse",
   "maintainer": "mumpf",
   "category": "sensor",

@@ -31,43 +31,7 @@
  */
 
 /**
- Device Hardware ID Structure:
- 
- Bits 15-12: Main Group (4 bits = 16 main groups)
- Bits 11-8:  Subgroup   (4 bits = 16 subgroups)
- Bits 7-0:   Variant    (8 bits = 256 variants)
-
- Format: 0xHUVV
-         H = Main Group
-         U = Subgroup
-         VV = Variant
-  Example: 0x1201 = Main Group 1, Subgroup 2, Variant 1
-
-
-  Main Group 0x1 = OpenKNX (0x1000-0x1FFF)
-├─ 0x10 = REG1  (0x1000-0x10FF) → 256 variants
-├─ 0x11 = REG2  (0x1100-0x11FF) → 256 variants
-│  ├─ 0x110x = REG2 PiPico    (0x1100-0x110F) → Base, DD, RTC, Meter, ETH
-│  ├─ 0x111x = REG2 PiPico W  (0x1110-0x111F) → WiFi variants
-│  ├─ 0x112x = REG2 PiPico2   (0x1120-0x112F) → RP2350 variants
-│  └─ 0x113x = REG2 PiPico2 W (0x1130-0x113F) → RP2350 WiFi variants
-├─ 0x12 = UP1   (0x1200-0x12FF) → 256 variants
-├─ 0x13 = XIAO  (0x1300-0x13FF) → 256 variants
-│  ├─ 0x130x = XIAO RP2040   (0x1300-0x130F) → KNeoPix, Mini
-│  ├─ 0x131x = XIAO RP2350   (0x1310-0x131F) → KNeoPix
-│  ├─ 0x132x = XIAO ESP32S3  (0x1320-0x132F) → KNeoPix, Mini
-│  ├─ 0x133x = XIAO ESP32C6  (0x1330-0x133F) → KNeoPix, Mini (future)
-│  └─ 0x135x = XIAO ESP32C3  (0x1350-0x135F) → KNeoPix, Mini
-└─ ... to 0x1F (16 subgroups)
-
-Main Group 0x2 = OpenKNX-Ready (0x2000-0x2FFF)
-├─ 0x20 = Partner A
-├─ 0x21 = Partner B
-└─ ...
-Main Group 0x3 = Community Devices (0x3000-0x3FFF)
-├─ 0x30 = Device A
-├─ 0x31 = Device B
-└─ ...
+ DEVICE_NO / DEVICE_HW_ID numbering scheme (0xHUVV): see devices/README.md
  */
 
 

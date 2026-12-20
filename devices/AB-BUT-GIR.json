@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "AB-BUT-GIR",
   "name": "AB-SmartHouse Push Buttons for Gira",
-  "no": "0x5104",
+  "no": "0x2400",
   "vendor": "AB-SmartHouse",
   "maintainer": "mumpf",
   "category": "control",

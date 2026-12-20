@@ -46,8 +46,9 @@ Ein Gerät bekommt eine Datei in `devices/`, wenn alle drei gelten:
 - Es ist oder war erhältlich: als Bausatz, Platine, Fertiggerät oder mit offenen Quellen.
 - Es gibt ein Firmware-Release, dessen Binary seine `DEVICE_ID` meldet.
 
-Die Gerätenummer `DEVICE_NO`: Ein OpenKNX-Gerät mit Artikelnummer im Shop trägt diese in Hex-Schreibweise. Sonst im
-Pull Request nach einer Nummer fragen; der Maintainer vergibt sie. Eine Nummer wird nie geändert und nie neu vergeben.
+Die Gerätenummer `DEVICE_NO` folgt dem Schema in
+[devices/README.md](../devices/README.md#gerätenummer-device_no): die nächste freie Nummer in der Untergruppe des
+Herstellers. Eine Nummer wird nie geändert und nie neu vergeben.
 
 `links.wiki` nur eintragen, wenn `https://device.openknx.de/<DEVICE_ID>` nicht auf die Wiki-Seite weiterleitet.
 

@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "AB-ACC",
   "name": "AB-SmartHouse Access Control",
-  "no": "0x5105",
+  "no": "0x2407",
   "vendor": "AB-SmartHouse",
   "maintainer": "mumpf",
   "category": "control",

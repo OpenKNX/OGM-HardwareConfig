@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "AB-PRE-MR16",
   "name": "AB-SmartHouse Presence MR16",
-  "no": "0x5102",
+  "no": "0x2402",
   "vendor": "AB-SmartHouse",
   "maintainer": "mumpf",
   "category": "sensor",

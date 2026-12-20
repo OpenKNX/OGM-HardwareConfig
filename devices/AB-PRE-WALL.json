@@ -4,7 +4,7 @@
   "OpenKnxFormatVersion": "v1",
   "id": "AB-PRE-WALL",
   "name": "AB-SmartHouse Presence Wall",
-  "no": "0x5103",
+  "no": "0x2403",
   "vendor": "AB-SmartHouse",
   "maintainer": "mumpf",
   "category": "sensor",
