@@ -1,0 +1,47 @@
+# Stößt nach einer Änderung an Geräten oder Applikationen auf v1 den Katalog-Build in OpenKNX.github.io an.
+# GitHub App der Organisation, nur auf OpenKNX.github.io installiert, Contents: Read and write;
+# Variable CATALOG_APP_CLIENT_ID (Client ID der App), Secret CATALOG_APP_KEY (Private Key).
+# Bei einem Fehler nur eine Warnung; der Katalog-Build dort läuft zusätzlich alle 2 Stunden.
+
+name: Catalog-Dispatch
+
+on:
+  push:
+    branches:
+      - v1
+    paths:
+      - "devices/**"
+      - "applications/**"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    name: Katalog-Build anstoßen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Token der GitHub App
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.CATALOG_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CATALOG_APP_KEY }}
+          owner: OpenKNX
+          repositories: OpenKNX.github.io
+
+      - name: repository_dispatch an OpenKNX.github.io
+        env:
+          TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Kein Token der GitHub App, der Katalog wird erst beim nächsten Zeitplan-Lauf aktualisiert"
+            exit 0
+          fi
+          curl -fsS -m 60 -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/OpenKNX/OpenKNX.github.io/dispatches \
+            -d '{"event_type":"device-registry"}' \
+            || echo "::warning::Dispatch an OpenKNX.github.io fehlgeschlagen, der Katalog wird erst beim nächsten Zeitplan-Lauf aktualisiert"
