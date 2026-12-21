@@ -13,11 +13,10 @@
   "mcu": "RP2040",
   "network": ["knx-tp"],
   "power": ["knx-tp"],
-  "status": "stable",
-  "availability": ["opensource", "kit", "pcb"],
+  "status": "deprecated",
+  "availability": ["opensource"],
   "description": "KNX-TP Reiheneinbaugerät für 35mm Hutschiene.\nREG1-App-Dali Erweiterung für den Einsatz als KNX / Dali Gateway.",
   "links": {
-    "source": "https://muster.ing-dom.de/KNX-Geraete/OpenKNX-REG1-Dali-Komplettbausatz.html",
     "forum": "https://knx-user-forum.de/forum/projektforen/openknx/1914525-beta-openknx-dali-gateway-powered-by-reg1",
     "hardware": "https://github.com/OpenKNX/OpenKNX-REG1"
   }
