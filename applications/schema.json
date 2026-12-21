@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/OpenKNX/OGM-HardwareConfig/blob/v1/applications/schema.json",
   "title": "OpenKNX Applikationsliste: applications/<name>.json",
-  "description": "Eine Datei je Applikation; mehrere Applikationen eines Repos haben je eine Datei mit demselben repo. Basismodus (catalog: basic): nur Grunddaten, keine Varianten. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = name + .json, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, kein name nur in Groß-/Kleinschreibung verschieden, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common.",
+  "description": "Eine Datei je Applikation; mehrere Applikationen eines Repos haben je eine Datei mit demselben repo. Basismodus (catalog: basic): nur Grunddaten und Varianten, keine Releases. Nicht im Schema prüfbar und deshalb Aufgabe von scripts/registry/check_applications.py: Dateiname = name + .json, Repo existiert, maintainer ist ein vorhandenes GitHub-Konto, kein name nur in Groß-/Kleinschreibung verschieden, jede AppId in höchstens einer Applikation mit vollem Eintrag (außer zwischen einer Applikation und der in ihrem supersededBy genannten), Warnung, wenn eine AppId eines Eintrags im Basismodus auch in einem anderen steht, supersededBy nennt eine vorhandene Applikation, Warnung bei OpenKnxId 0xAF. Den Abgleich mit op:ETS im Repo übernehmen Release-Build und Prüflauf in OGM-Common.",
   "type": "object",
   "required": [
     "$schema",
@@ -39,7 +39,8 @@
         "name",
         "productName",
         "publisher",
-        "maintainer"
+        "maintainer",
+        "variants"
       ],
       "properties": {
         "name": {
@@ -143,7 +144,7 @@
           }
         },
         "variants": {
-          "description": "Je AppId (OpenKnxId << 8 | ApplicationNumber, vierstellig hex, Großbuchstaben) eine Variante mit eigener Haupt-XML, auch ohne Release. Interne Entwickler-IDs (OpenKnxId 0xAF) gehören nicht hierher. Name und Anzeigetext der Variante stehen nicht hier, sondern als BuildSuffix und BuildSuffixText in op:ETS. Beta ist keine Variante.",
+          "description": "Je AppId (OpenKnxId << 8 | ApplicationNumber, vierstellig hex, Großbuchstaben) eine Variante mit eigener Haupt-XML, auch ohne Release. Interne Entwickler-IDs (OpenKnxId 0xAF) gehören nicht hierher. Name und Anzeigetext der Variante stehen nicht hier, sondern als BuildSuffix und BuildSuffixText in op:ETS. Beta ist keine Variante. Im Basismodus je AppId ein leeres Objekt.",
           "type": "object",
           "minProperties": 1,
           "propertyNames": {
@@ -158,9 +159,6 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": [
-              "type"
-            ],
             "properties": {
               "type": {
                 "description": "Typ der Variante: release oder dev; dev genau dann, wenn BuildSuffix der Variante auf -Dev endet.",
@@ -178,7 +176,7 @@
           "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
         },
         "catalog": {
-          "description": "basic = Basismodus: nur Grunddaten im Katalog, keine Varianten und Releases. Fehlt das Feld, gilt der volle Eintrag.",
+          "description": "basic = Basismodus: nur Grunddaten und AppIds (variants ohne type) im Katalog, keine Releases. Fehlt das Feld, gilt der volle Eintrag.",
           "const": "basic"
         }
       },
@@ -191,16 +189,30 @@
         "properties": {
           "category": false,
           "status": false,
-          "variants": false,
-          "supersededBy": false
+          "supersededBy": false,
+          "variants": {
+            "additionalProperties": {
+              "properties": {
+                "type": false
+              }
+            }
+          }
         }
       },
       "else": {
         "required": [
           "category",
-          "status",
-          "variants"
-        ]
+          "status"
+        ],
+        "properties": {
+          "variants": {
+            "additionalProperties": {
+              "required": [
+                "type"
+              ]
+            }
+          }
+        }
       }
     },
     "productName": {

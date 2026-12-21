@@ -6,14 +6,15 @@ Fehler (Exit-Code 1):
   3. Das Repo gibt es nicht, es ist nicht öffentlich oder heißt anders (umbenannt).
   4. Das GitHub-Konto maintainer gibt es nicht, oder die Schreibweise weicht vom Konto ab.
   5. Zwei name unterscheiden sich nur in Groß-/Kleinschreibung (gleiche name schließt schon 2 aus).
-  6. Eine AppId steht in mehr als einer Applikation, außer zwischen einer Applikation und der in ihrem supersededBy
-     genannten. Einträge im Basismodus (catalog: basic) zählen nicht mit.
+  6. Eine AppId steht in mehr als einer Applikation mit vollem Eintrag, außer zwischen einer Applikation und der in
+     ihrem supersededBy genannten.
   7. supersededBy nennt keine Applikation mit vollem Eintrag, oder diese hat keine AppId der Applikation.
   3 und 4 fragen die GitHub-API ab (mit GITHUB_TOKEN, falls gesetzt); ist sie nicht erreichbar, ist das in der CI ein
   Fehler, lokal nur ein Hinweis. --offline überspringt beide.
 
 Warnung (kein Fehler):
   8. Eine AppId hat die OpenKnxId 0xAF (interne Entwickler-ID).
+  9. Eine AppId eines Eintrags im Basismodus (catalog: basic) steht auch in einem anderen Eintrag.
 
 Aufruf: python scripts/registry/check_applications.py [--repo .] [--offline]
 Braucht das Python-Paket jsonschema.
@@ -160,9 +161,9 @@ def main():
         elif not set(app["variants"]) & set(full_by_name[target]["variants"]):
             error(path, f"supersededBy \"{target}\": {target} übernimmt keine AppId von {app['name']}")
 
-    # 6. AppId eindeutig, 8. interne IDs
+    # 6. AppId eindeutig, 8. interne IDs, 9. Basismodus
     owners = {}
-    for path, app in full:
+    for path, app, _ in apps:
         for appid in app["variants"]:
             owners.setdefault(appid, []).append((path, app))
             if appid.startswith("0xAF"):
@@ -170,7 +171,10 @@ def main():
     for appid, entries in sorted(owners.items()):
         for i, (path, app) in enumerate(entries):
             for other_path, other in entries[:i]:
-                if app.get("supersededBy") != other["name"] and other.get("supersededBy") != app["name"]:
+                if "catalog" in app or "catalog" in other:
+                    warning(path, f"{app['name']}: AppId {appid} steht auch bei {other['name']} ({other_path}), "
+                                  "Eintrag im Basismodus")
+                elif app.get("supersededBy") != other["name"] and other.get("supersededBy") != app["name"]:
                     error(path, f"{app['name']}: AppId {appid} steht auch bei {other['name']} ({other_path})")
 
     print(f"{len(files)} Applikationsdateien geprüft, {len(errors)} Fehler, "

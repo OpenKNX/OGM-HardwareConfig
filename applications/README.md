@@ -44,13 +44,13 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
 | `publisher` | ja | Herausgeber der Applikation, zugleich Anzeigename, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. Bei einem Hersteller von Geräten wie dessen `vendor` geschrieben; ein neuer Herausgeber wird im PR geprüft |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |
-| `category` | ja | `universal`, `sensor`, `actuator`, `gateway`, `network`, `control`, `other`, siehe [Kategorien](#kategorien) |
-| `status` | ja | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |
+| `category` | ja (nicht im Basismodus) | `universal`, `sensor`, `actuator`, `gateway`, `network`, `control`, `other`, siehe [Kategorien](#kategorien) |
+| `status` | ja (nicht im Basismodus) | `planned`, `alpha`, `beta`, `stable`, `deprecated`; Reifegrad der Applikation, nicht einer Version |
 | `maintainer` | ja | GitHub-Benutzername des Verantwortlichen in der Schreibweise des Kontos |
 | `links` | nein | `wiki`, `forum` als https-URL, `docs` als `.md`-Pfad relativ zum Repo |
 | `translations` | nein | Reserve für eine spätere Übersetzung, vorerst nicht befüllt: `{ "<Sprachcode>": { "productName"?, "description"? } }`, ISO 639-1, nicht `de` |
-| `variants` | ja | je AppId (`0x` + vier Hexziffern in Großbuchstaben wie in `knxprod.h`) ein Objekt mit `type`: `release` oder `dev` |
-| `supersededBy` | nein | `name` der Nachfolger-Applikation |
+| `variants` | ja | je AppId (`0x` + vier Hexziffern in Großbuchstaben wie in `knxprod.h`) ein Objekt mit `type`: `release` oder `dev`; im Basismodus ein leeres Objekt |
+| `supersededBy` | nein (nicht im Basismodus) | `name` der Nachfolger-Applikation |
 | `catalog` | nein | `basic` für den Basismodus |
 
 ## Kategorien
@@ -90,13 +90,16 @@ Maßgeblich ist die Hauptfunktion.
 
 ## Basismodus
 
-Für externe Applikationen im OpenKNX ID-Bereich. Erlaubt sind nur `repo`, `name`, `productName`, `publisher`,
-`maintainer`, `catalog`, `description`, `links`, `translations`.
+Für externe Applikationen im OpenKNX ID-Bereich. Der Eintrag ordnet der Applikation ihre AppIds zu, damit die
+Toolbox sie auf einem Gerät erkennt. Erlaubt sind nur `repo`, `name`, `productName`, `publisher`, `maintainer`,
+`catalog`, `variants`, `description`, `links`, `translations`. In `variants` steht je AppId ein leeres Objekt ohne
+`type`: `"variants": { "0xA304": {} }`.
 
 Folgen im Katalog (catalog.openknx.de):
 
-- `applications.json` enthält die Applikation nur mit diesen Grunddaten und `"catalog": "basic"`, ohne `variants`,
-  `category` und `status`.
+- `applications.json` enthält die Applikation nur mit diesen Grunddaten, `"catalog": "basic"` und `variants` mit
+  allen AppIds, ohne `category` und `status`. Je AppId steht dort ein leeres Objekt; `buildSuffixText` fehlt, weil
+  er aus den Releases käme.
 - Die Releases des Repos werden nicht gelesen; `releases.json` enthält keine Releases der Applikation.
 - In `devices.json` steht die Applikation bei keinem Gerät.
 
@@ -110,8 +113,8 @@ Bei jedem Pull Request prüft `.github/workflows/application-registry.yml` mit
 3. Das Repo existiert, ist öffentlich und heißt genau so (GitHub-API).
 4. Das GitHub-Konto `maintainer` existiert und schreibt sich genau so.
 5. Keine zwei `name` unterscheiden sich nur in Groß-/Kleinschreibung.
-6. Jede AppId steht nur in einer Applikation, außer zwischen einer Applikation und der in ihrem `supersededBy`
-   genannten. Einträge im Basismodus zählen nicht mit.
+6. Jede AppId steht nur in einer Applikation mit vollem Eintrag, außer zwischen einer Applikation und der in ihrem
+   `supersededBy` genannten.
 7. `supersededBy` nennt eine Applikation, die hier steht, nicht im Basismodus ist und eine AppId der Applikation übernimmt.
 
 Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korrigiert im selben PR.
@@ -119,6 +122,7 @@ Schlägt die Prüfung fehl, zeigt der Pull Request die Meldungen; der Autor korr
 Nur als Warnung, die Prüfung bleibt grün:
 
 8. Eine AppId hat die `OpenKnxId` 0xAF (interne Entwickler-ID).
+9. Eine AppId eines Eintrags im Basismodus steht auch in einem anderen Eintrag.
 
 Ob die Einträge zu `op:ETS` im Applikations-Repo passen, prüft der Release-Build und ohne Build der Prüflauf
 `lib/OGM-Common/scripts/setup/reusable/Build-ReleaseJson.ps1 Check` im Applikations-Repo.
