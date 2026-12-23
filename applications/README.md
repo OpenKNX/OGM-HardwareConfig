@@ -40,7 +40,7 @@ catalog.openknx.de kommen. Eine Applikation ohne Datei hier erscheint dort nicht
 | `$schema` | ja | `./schema.json` (Prüfung im Editor) |
 | `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Application`, `v1.0.0` |
 | `repo` | ja | volle URL des GitHub-Repos, `https://github.com/<owner>/<repo>` |
-| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` (Trenner im Binary-Namen) |
+| `name` | ja | technischer Name ohne Präfix, Schlüssel der Applikation, zugleich Dateiname; das Repo heißt im Regelfall `OAM-<name>`; ohne `_` |
 | `productName` | ja | deutscher Anzeigename, genau der `ProductName` in `op:ETS` (für alle Varianten gleich); ein anderer ProductName ist eine eigene Applikation |
 | `publisher` | ja | Herausgeber der Applikation, zugleich Anzeigename, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. Bei einem Hersteller von Geräten wie dessen `vendor` geschrieben; ein neuer Herausgeber wird im PR geprüft |
 | `description` | nein | Deutsch, höchstens 400 Zeichen und 4 Zeilen |

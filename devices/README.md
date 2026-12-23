@@ -23,7 +23,7 @@ danach das Bild dort per PR einreichen.
 | --- | --- | --- |
 | `$schema` | ja | `./schema.json` (Prüfung im Editor) |
 | `OpenKnxContentType`, `OpenKnxFormatVersion` | ja | `OpenKNX/Device`, `v1.0.0` |
-| `id` | ja | `DEVICE_ID`, gleich dem Dateinamen; `A-Z a-z 0-9 -`, ohne `_` (Trenner im Binary-Namen, siehe `applications/README.md`) |
+| `id` | ja | `DEVICE_ID`, gleich dem Dateinamen; `A-Z a-z 0-9 -`, ohne `_` |
 | `name` | ja | genau der `DEVICE_NAME` aus dem Header |
 | `no` | ja | Gerätenummer, genau die `DEVICE_NO` aus dem Header, als Text vierstellig hexadezimal mit Großbuchstaben, z. B. `"0x0340"` (siehe unten) |
 | `vendor` | ja | Hersteller, zugleich Anzeigename, in seiner Schreibweise, z. B. `"OpenKNX"`, `"Smart-MF"`; höchstens 40 Zeichen. `publisher` seiner Applikationen schreibt ihn gleich; ein neuer Hersteller wird im PR geprüft |

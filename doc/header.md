@@ -27,8 +27,8 @@ Eine neue Datei bekommt ein `#include` in `include/HardwareConfig.h`.
 
 ## Regeln
 
-- **`DEVICE_ID`:** `A-Z a-z 0-9 -`, kein `_` (Trenner im Binary-Namen `<name>_<deviceId>[_<info>]`). Höchstens
-  16 Zeichen empfohlen. Geräte anderer Hersteller beginnen mit einem einheitlichen Präfix, z. B. `SMARTMF-`, `AB-`.
+- **`DEVICE_ID`:** `A-Z a-z 0-9 -`, kein `_`. Höchstens 16 Zeichen empfohlen. Geräte anderer Hersteller
+  beginnen mit einem einheitlichen Präfix, z. B. `SMARTMF-`, `AB-`.
 - **Makro:** aus der `DEVICE_ID`, Kleinbuchstaben zu Großbuchstaben, `-` zu `_`, davor `DEVICE_`:
   `SMARTMF-Modbus-RTU-3BE` → `DEVICE_SMARTMF_MODBUS_RTU_3BE`.
 - **`DEVICE_NAME`:** ASCII, möglichst ohne Klammern, höchstens 32 Zeichen empfohlen. Steht ein Gerät in der Registry,
