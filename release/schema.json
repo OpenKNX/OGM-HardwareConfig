@@ -76,7 +76,7 @@
         "required": ["name", "processor", "upload", "firmware"],
         "properties": {
           "name": {
-            "description": "Schlüssel des Binarys über die Versionen; Konvention <name>_<deviceId>[_<info>].",
+            "description": "Schlüssel des Binarys über die Versionen. Empfohlen (firmwareName [auto] oder [auto]_<info> in Build-Step.ps1): DEVICE_NAME, ggf. mit (<info>) dahinter, z. B. OpenKNX REG1 Multisensor LAN (WIFI). Frühere Konvention: <name>_<deviceId>[_<info>]. deviceId ist kein Schlüssel: zu einem Gerät kann es mehrere Firmwares geben.",
             "type": "string",
             "minLength": 1
           },

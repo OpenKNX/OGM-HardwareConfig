@@ -77,11 +77,13 @@ Maßgeblich ist die Hauptfunktion.
 - **Varianten:** eine AppId mit eigener Haupt-XML, unterschieden über `BuildSuffix` in `op:ETS` bei gleichem
   `ProductName`. `type` ist `dev` genau dann, wenn `BuildSuffix` auf `-Dev` endet. Beta ist keine Variante, sondern
   eine Version, deren `ApplicationName` in `op:ETS` auf `-Beta` endet.
-- **Binary-Namen:** Firmware-Builds im Release heißen `<name>_<deviceId>[_<info>]` (Argument `firmwareName` von
-  `Build-Step.ps1`, ohne `firmware-` und ohne eigenes `productName`), z. B. `Meter_REG1-Base`. `<info>` nur aus
-  `A-Z a-z 0-9 -`: bei der Variante Release ein optionaler Zusatz für mehrere Builds für dasselbe Gerät
-  (`Meter_REG1-LAN-SEN-Multi_WIFI`), bei jeder anderen Variante Pflicht und mit deren Namen am Ende
-  (`Meter_REG1-Base_Dev`, `Meter_REG1-Base_BlueLEDS-Dev`). Der Release-Build meldet andere Namen als Hinweis.
+- **Binary-Namen:** Empfohlen ist `[auto]` als `firmwareName` von `Build-Step.ps1`: `name` ist dann der `DEVICE_NAME`,
+  das Verzeichnis der `DEVICE_NAME` als Dateiname und die Datei heißt `firmware-<deviceId>`, z. B.
+  `OpenKNX REG1 Basismodul` in `OpenKNX-REG1-Basismodul/firmware-REG1-Base.uf2`. Für mehrere Builds für dasselbe Gerät
+  gibt es `[auto]_<info>` (`<info>` nur aus `A-Z a-z 0-9 -`): Verzeichnis und Datei enden dann auf `_<info>`, `name` auf
+  ` (<info>)`. Die Variante ist nicht Teil der Namen, sie steht in `appId` und `type`. Bestehende Namen nach der früheren
+  Konvention `<name>_<deviceId>[_<info>]`, z. B. `Meter_REG1-Base`, bleiben bis zur Umstellung gültig; der Release-Build
+  meldet Namen, die von `[auto]` abweichen, als Warnung.
 - **Nachfolger:** Übernimmt eine Applikation die AppIds einer anderen (damit die ETS ein Update anbietet), trägt die
   alte `supersededBy` mit dem `name` der neuen. Dann darf die AppId in beiden Dateien stehen. Ohne übernommene AppId
   gibt es kein `supersededBy`; eine eingestellte Applikation hat dann nur `status` `deprecated`.
