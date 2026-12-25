@@ -1,0 +1,18 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Device",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "id": "SHELLY-PLUG-S-GEN3",
+  "name": "Shelly Plug S MTR Gen3",
+  "no": "0x2511",
+  "vendor": "Shelly",
+  "maintainer": "andrewagner86",
+  "category": "actuator",
+  "formFactor": { "type": "other" },
+  "mcu": "ESP32-C3",
+  "network": ["wlan"],
+  "power": ["ac"],
+  "status": "alpha",
+  "availability": ["device"],
+  "description": "Zwischenstecker mit einem Relais (bis 12 A), Leistungsmessung (BL0942), Taste und RGB-LED-Ring. Mit OpenKNX-Firmware ein KNX-IP-Gerät über WLAN, Installation ohne Öffnen über den OpenKNX-Firmware-Loader."
+}
