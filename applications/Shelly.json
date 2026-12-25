@@ -1,0 +1,17 @@
+{
+  "$schema": "./schema.json",
+  "OpenKnxContentType": "OpenKNX/Application",
+  "OpenKnxFormatVersion": "v1.0.0",
+  "repo": "https://github.com/OpenKNX/OAM-Shelly",
+  "name": "Shelly",
+  "productName": "Shelly",
+  "publisher": "OpenKNX",
+  "description": "Shelly-Geräte (Gen2 bis Gen4) mit OpenKNX-Firmware als KNX-IP-Geräte über WLAN: Schaltaktor, Leistungsmessung, Binäreingänge, Jalousiensteuerung, BLE-Sensoren, Logik und Funktionsblöcke.",
+  "category": "actuator",
+  "status": "alpha",
+  "maintainer": "andrewagner86",
+  "variants": {
+    "0xA655": { "type": "release" },
+    "0xAF55": { "type": "dev" }
+  }
+}
