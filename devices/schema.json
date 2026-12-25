@@ -88,7 +88,7 @@
       ]
     },
     "mcu": {
-      "enum": ["RP2040", "RP2350", "ESP32", "ESP32-S3"]
+      "enum": ["RP2040", "RP2350", "ESP32", "ESP32-S3", "ESP32-C3", "ESP32-C6"]
     },
     "network": {
       "description": "Anschlüsse zur Steuerungsebene. knx-tp, knx-rf = KNX-Bus; lan, wlan = IP-fähig. KNX/IP ist ein Firmware-Feature und braucht einen IP-fähigen Anschluss. Der Aggregator leitet daraus ip (true/false) ab.",
